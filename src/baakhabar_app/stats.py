@@ -5,7 +5,7 @@ import json
 import pandas as pd
 
 from .config import OUTPUTS
-from soundsense_panns import MN40_DIR, backend
+from baakhabar_panns import MN40_DIR, backend
 
 PANNS = OUTPUTS / "panns_v1"
 GUI_SUMMARY = PANNS / "gui_accuracy_summary.json"

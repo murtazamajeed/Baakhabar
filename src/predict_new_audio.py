@@ -12,7 +12,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 MODEL_PATH = (
     PROJECT_ROOT / "models" /
-    "soundsense_svm_final.joblib"
+    "baakhabar_svm_final.joblib"
 )
 
 
@@ -81,7 +81,7 @@ def predict_audio(audio_path):
     )[0]
 
     # Display results
-    print("\n========== SOUNDSENSE AI ==========")
+    print("\n========== BAAKHABAR ==========")
 
     print("Audio file:", audio_path.name)
     print("Sampling rate:", sample_rate)
@@ -96,7 +96,7 @@ def predict_audio(audio_path):
 if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(
-        description="SoundSense AI audio prediction"
+        description="Baakhabar audio prediction"
     )
 
     parser.add_argument(

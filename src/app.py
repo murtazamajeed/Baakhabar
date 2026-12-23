@@ -1,5 +1,5 @@
 """
-SoundSense AI - desktop GUI.
+Baakhabar - desktop GUI.
 
 Tab 1 "Audio File": choose a file; it is analysed by
     src/predict_audio_panns.py (run as a subprocess).
@@ -25,10 +25,10 @@ from tkinter import filedialog, messagebox, ttk
 ROOT = Path(__file__).resolve().parent.parent
 PREDICT_SCRIPT = ROOT / "src" / "predict_audio_panns.py"
 sys.path.insert(0, str(ROOT / "src"))
-from soundsense_panns import (  # noqa: E402
+from baakhabar_panns import (  # noqa: E402
     BACKGROUND_GROUPS, WIND_HIGHPASS_HZ, apply_ignore,
 )
-from soundsense_panns import backend, model_name  # noqa: E402
+from baakhabar_panns import backend, model_name  # noqa: E402
 
 BG = "#f3f6fa"
 CARD = "white"
@@ -109,10 +109,10 @@ def pretty(name):
     return name.replace("_", " ").title()
 
 
-class SoundSenseApp:
+class BaakhabarApp:
     def __init__(self, root):
         self.root = root
-        self.root.title("SOUNDSENSE AI | Audio Recognition")
+        self.root.title("BAAKHABAR | Audio Recognition")
         self.root.geometry("860x940")
         if os.name == "nt":
             try:
@@ -184,7 +184,7 @@ class SoundSenseApp:
         header = tk.Frame(self.root, bg="#163b69", height=100)
         header.pack(fill="x")
         header.pack_propagate(False)
-        tk.Label(header, text="SOUNDSENSE AI", bg="#163b69", fg="white",
+        tk.Label(header, text="BAAKHABAR", bg="#163b69", fg="white",
                  font=("Segoe UI", 22, "bold")).pack(anchor="w", padx=35,
                                                      pady=(18, 2))
         tk.Label(header, text="Environmental Sound Classification System",
@@ -868,5 +868,5 @@ class SoundSenseApp:
 
 if __name__ == "__main__":
     window = tk.Tk()
-    app = SoundSenseApp(window)
+    app = BaakhabarApp(window)
     window.mainloop()

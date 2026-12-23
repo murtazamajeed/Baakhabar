@@ -263,7 +263,7 @@ joblib.dump(model, model_path)
 
 with open(report_path, "w", encoding="utf-8") as file:
 
-    file.write("SOUNDSENSE AI - ALL 50 SVM BASELINE\n")
+    file.write("BAAKHABAR - ALL 50 SVM BASELINE\n")
     file.write("====================================\n\n")
 
     file.write(f"Training recordings: {len(X_train)}\n")

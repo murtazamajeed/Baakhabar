@@ -112,7 +112,7 @@ def identify_group(row, domain, columns, index):
 def main():
 
     print("=" * 65)
-    print("SOUNDSENSE AI - GROUP LEAKAGE AUDIT")
+    print("BAAKHABAR - GROUP LEAKAGE AUDIT")
     print("=" * 65)
 
     if not DATA_FILE.exists():
@@ -303,7 +303,7 @@ def main():
 
     # Final report
     report = [
-        "SOUNDSENSE AI - GROUP LEAKAGE AUDIT",
+        "BAAKHABAR - GROUP LEAKAGE AUDIT",
         "=" * 65,
         f"Training records: {len(df)}",
         f"Unique source groups: {df['group_id'].nunique()}",

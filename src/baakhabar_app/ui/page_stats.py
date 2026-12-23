@@ -12,7 +12,7 @@ from ..categories import group_of
 from ..config import pretty
 from . import theme
 from .widgets import StatCard, TopBars, _plot_widget, card, label
-from soundsense_panns import backend
+from baakhabar_panns import backend
 
 pal = lambda: theme.PALETTES[theme.CURRENT]  # noqa: E731
 

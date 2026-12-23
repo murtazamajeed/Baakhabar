@@ -13,8 +13,8 @@ from PySide6.QtWidgets import (QFileDialog, QGridLayout, QHBoxLayout,
 
 from .. import config
 from ..config import pretty
-from soundsense_extra import TAUGHT, UNKNOWN
-from soundsense_panns import PANNS_SR, load_audio_file, model_name
+from baakhabar_extra import TAUGHT, UNKNOWN
+from baakhabar_panns import PANNS_SR, load_audio_file, model_name
 from .dialogs import teach_sound, wrong_answer
 from ..engine import file_info, filter_ranking
 from ..spectrogram import envelope, mel_spectrogram_db
@@ -464,7 +464,7 @@ class AnalyzePage(QWidget):
     def _export_path(self, ext, title):
         config.EXPORTS_DIR.mkdir(parents=True, exist_ok=True)
         default = config.EXPORTS_DIR / f"{Path(self.result['name']).stem}" \
-                                       f"_soundsense.{ext}"
+                                       f"_baakhabar.{ext}"
         path, _ = QFileDialog.getSaveFileName(self, title, str(default),
                                               f"*.{ext}")
         return path
@@ -534,7 +534,7 @@ class AnalyzePage(QWidget):
         acc = self.app.headline_text()
         doc = QTextDocument()
         doc.setHtml(f"""
-<h1 style="color:#2f6fe4">SoundSense AI - Analysis Report</h1>
+<h1 style="color:#2f6fe4">Baakhabar - Analysis Report</h1>
 <p><b>File:</b> {html.escape(r['name'])}<br>
 <b>Analysed:</b> {r['analyzed_at']}<br>
 <b>Duration:</b> {r['duration']:.2f} s<br>

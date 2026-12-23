@@ -8,7 +8,7 @@ CV = ROOT / "outputs/fsd_augmented_v1/augmented_svm_tuning_cv_results.csv"
 OUT = ROOT / "outputs/fsd_augmented_v1"
 
 print("=" * 65)
-print("SOUNDSENSE AI - DOMAIN BALANCE AND TUNING AUDIT")
+print("BAAKHABAR - DOMAIN BALANCE AND TUNING AUDIT")
 print("=" * 65)
 
 df = pd.read_csv(DATA)

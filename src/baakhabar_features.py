@@ -1,5 +1,5 @@
 """
-SoundSense AI - canonical 93-feature extractor.
+Baakhabar - canonical 93-feature extractor.
 
 This is the single source of truth for the feature schema used by the
 final model. It reproduces exactly the computation already used to build

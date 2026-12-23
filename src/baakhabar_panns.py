@@ -1,5 +1,5 @@
 """
-SoundSense AI - shared PANNs CNN14 helpers.
+Baakhabar - shared PANNs CNN14 helpers.
 
 Audio preparation here is identical to src/extract_panns_embeddings.py
 (the script that produced the training embeddings):
@@ -12,8 +12,8 @@ from pathlib import Path
 
 import numpy as np
 
-import soundsense_extra
-from soundsense_extra import extra_scores, merge
+import baakhabar_extra
+from baakhabar_extra import extra_scores, merge
 
 ROOT = Path(__file__).resolve().parents[1]
 EMB_DIR = ROOT / "data" / "processed" / "embeddings"
@@ -26,10 +26,10 @@ PANNS_SR = 32000
 MIN_SECONDS = 1.0
 EMBED_DIM = 2048
 
-FINAL_MODEL = ROOT / "models" / "final" / "soundsense_panns_lr.joblib"
+FINAL_MODEL = ROOT / "models" / "final" / "baakhabar_panns_lr.joblib"
 
 # The app uses the MN40 model when its weights are installed (more accurate
-# and faster, see README) and CNN14 otherwise. SOUNDSENSE_MODEL=cnn14 forces
+# and faster, see README) and CNN14 otherwise. BAAKHABAR_MODEL=cnn14 forces
 # the old one.
 MN40_CHECKPOINT = PANNS_DIR / "mn40_as_ext_mAP_487.pt"
 MN40_DIR = ROOT / "data" / "processed" / "mn40"
@@ -38,7 +38,7 @@ MN40_CLASSIFIER = MN40_DIR / "classifier.npz"
 
 def backend():
     """"mn40" or "cnn14"."""
-    forced = os.environ.get("SOUNDSENSE_MODEL", "").lower()
+    forced = os.environ.get("BAAKHABAR_MODEL", "").lower()
     if forced in ("mn40", "cnn14"):
         return forced
     ready = (MN40_CHECKPOINT.is_file()
@@ -122,7 +122,7 @@ class PannsEmbedder:
                 raise FileNotFoundError(
                     f"MN40 weights missing: {MN40_CHECKPOINT}\n"
                     "Run: python src/download_mn40.py")
-            from soundsense_mn40 import Mn40
+            from baakhabar_mn40 import Mn40
             self.mn40 = Mn40(MN40_CHECKPOINT)
             with np.load(MN40_CLASSIFIER, allow_pickle=False) as d:
                 ref = d["reference"].astype(np.float32)
@@ -138,7 +138,7 @@ class PannsEmbedder:
         if not LABELS_CSV.is_file():
             raise FileNotFoundError(f"PANNs label file missing: {LABELS_CSV}")
         self._reference = ref / np.linalg.norm(ref, axis=1, keepdims=True)
-        soundsense_extra.use_profile(self.backend)
+        baakhabar_extra.use_profile(self.backend)
 
     def _infer(self, audio_32k):
         """(embedding, 527 AudioSet scores)."""

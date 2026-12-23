@@ -1,5 +1,5 @@
 """
-SoundSense AI - train the final PANNs-embedding classifier.
+Baakhabar - train the final PANNs-embedding classifier.
 
 Selected via grouped CV only (src/compare_panns_models.py, primary
 protocol = uploader-level folds):
@@ -9,7 +9,7 @@ protocol = uploader-level folds):
 C=0.03 and C=0.1 are tied (macro F1 0.8388 vs 0.8384); the comparison
 script's rule (best uploader-fold macro F1) picked C=0.03.
 
-Output: models/final/soundsense_panns_lr.joblib (+ _metadata.json)
+Output: models/final/baakhabar_panns_lr.joblib (+ _metadata.json)
 Usage:  python src/train_final_panns.py [--force]
 """
 
@@ -29,7 +29,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from soundsense_panns import (  # noqa: E402
+from baakhabar_panns import (  # noqa: E402
     EMBED_DIM, FINAL_MODEL, MIN_SECONDS, PANNS_SR, load_embeddings,
 )
 
@@ -37,7 +37,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TRAIN_PATH = (ROOT / "data" / "processed" / "experiments" / "fsd_augmented_v1"
               / "combined_train.csv")
 CV_REPORT = ROOT / "outputs" / "panns_v1" / "cv_model_comparison.csv"
-META_PATH = FINAL_MODEL.with_name("soundsense_panns_lr_metadata.json")
+META_PATH = FINAL_MODEL.with_name("baakhabar_panns_lr_metadata.json")
 LR_PARAMS = {"C": 0.03, "max_iter": 3000, "class_weight": "balanced"}
 
 
@@ -70,7 +70,7 @@ def main():
     cv = (pd.read_csv(CV_REPORT).to_dict(orient="records")
           if CV_REPORT.is_file() else None)
     META_PATH.write_text(json.dumps({
-        "model_name": "SoundSense PANNs CNN14 + Logistic Regression",
+        "model_name": "Baakhabar PANNs CNN14 + Logistic Regression",
         "created_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "pipeline": "PANNs CNN14 embedding (2048-D) -> StandardScaler -> "
                     "LogisticRegression",

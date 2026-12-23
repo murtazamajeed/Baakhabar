@@ -1,5 +1,5 @@
 """
-SoundSense AI - extract pretrained PANNs CNN14 embeddings (2048-D).
+Baakhabar - extract pretrained PANNs CNN14 embeddings (2048-D).
 
 For every clip in the existing experiment CSVs (same rows, same order):
     data/processed/experiments/fsd_augmented_v1/combined_train.csv

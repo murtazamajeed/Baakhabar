@@ -7,11 +7,11 @@ ROOT = Path(__file__).resolve().parents[1]
 PROCESSED = ROOT / "data" / "processed"
 AUDIO_ROOT = ROOT / "data" / "raw" / "FSD50K" / "audio_selected"
 
-OUTPUT_TRAIN = PROCESSED / "soundsense_fsd50k_train_manifest.csv"
-OUTPUT_VAL = PROCESSED / "soundsense_fsd50k_val_manifest.csv"
-OUTPUT_ALL = PROCESSED / "soundsense_fsd50k_combined_manifest.csv"
-OUTPUT_SUMMARY = PROCESSED / "soundsense_fsd50k_category_summary.csv"
-OUTPUT_REPORT = ROOT / "outputs" / "soundsense_fsd50k_manifest_report.txt"
+OUTPUT_TRAIN = PROCESSED / "baakhabar_fsd50k_train_manifest.csv"
+OUTPUT_VAL = PROCESSED / "baakhabar_fsd50k_val_manifest.csv"
+OUTPUT_ALL = PROCESSED / "baakhabar_fsd50k_combined_manifest.csv"
+OUTPUT_SUMMARY = PROCESSED / "baakhabar_fsd50k_category_summary.csv"
+OUTPUT_REPORT = ROOT / "outputs" / "baakhabar_fsd50k_manifest_report.txt"
 
 COLUMNS = [
     "clip_id",
@@ -237,7 +237,7 @@ def main():
     OUTPUT_REPORT.parent.mkdir(parents=True, exist_ok=True)
 
     report = [
-        "SOUNDSENSE AI - FSD50K MANIFEST REPORT",
+        "BAAKHABAR - FSD50K MANIFEST REPORT",
         "======================================",
         f"Training: {len(train_rows)}",
         f"Validation: {len(val_rows)}",

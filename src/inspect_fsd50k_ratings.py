@@ -12,7 +12,7 @@ RATINGS_FILE = (
 
 MANIFEST_FILE = (
     ROOT / "data" / "processed" /
-    "soundsense_fsd50k_combined_manifest.csv"
+    "baakhabar_fsd50k_combined_manifest.csv"
 )
 
 

@@ -6,7 +6,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from soundsense_panns import MN40_CHECKPOINT  # noqa: E402
+from baakhabar_panns import MN40_CHECKPOINT  # noqa: E402
 
 URL = ("https://github.com/fschmid56/EfficientAT/releases/download/v0.0.1/"
        "mn40_as_ext_mAP_487.pt")

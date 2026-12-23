@@ -11,7 +11,7 @@ from sklearn.metrics import accuracy_score, f1_score
 
 
 # ============================================================
-# SOUNDSENSE AI
+# BAAKHABAR
 # CLASS-DOMAIN BALANCED SVM EXPERIMENT
 # ============================================================
 
@@ -331,7 +331,7 @@ def main():
     warnings.filterwarnings("ignore")
 
     print("=" * 65)
-    print("SOUNDSENSE AI - CLASS-DOMAIN BALANCED SVM EXPERIMENT")
+    print("BAAKHABAR - CLASS-DOMAIN BALANCED SVM EXPERIMENT")
     print("=" * 65)
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -532,7 +532,7 @@ def main():
 
     report_lines.append("=" * 65)
     report_lines.append(
-        "SOUNDSENSE AI - CLASS-DOMAIN BALANCED SVM REPORT"
+        "BAAKHABAR - CLASS-DOMAIN BALANCED SVM REPORT"
     )
     report_lines.append("=" * 65)
 

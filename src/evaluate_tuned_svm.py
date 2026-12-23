@@ -34,7 +34,7 @@ def get_label_column(df):
     raise ValueError(f"Label column not found. Columns: {list(df.columns)}")
 
 print("=" * 65)
-print("SOUNDSENSE AI - ORIGINAL VS TUNED SVM EVALUATION")
+print("BAAKHABAR - ORIGINAL VS TUNED SVM EVALUATION")
 print("=" * 65)
 
 models = {}

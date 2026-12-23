@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 MANIFEST = (
     ROOT / "data" / "processed" /
-    "soundsense_fsd50k_combined_manifest.csv"
+    "baakhabar_fsd50k_combined_manifest.csv"
 )
 
 RATINGS_FILE = (

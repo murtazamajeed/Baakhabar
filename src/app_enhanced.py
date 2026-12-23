@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 MODEL_PATH = (
     ROOT / "models" /
-    "soundsense_random_forest_enhanced_all50_final.joblib"
+    "baakhabar_random_forest_enhanced_all50_final.joblib"
 )
 
 METADATA_PATH = (
@@ -39,12 +39,12 @@ EXPECTED_FEATURES = 93
 # ==========================================
 
 st.set_page_config(
-    page_title="SoundSense AI",
+    page_title="Baakhabar",
     page_icon="",
     layout="centered"
 )
 
-st.title("SoundSense AI")
+st.title("Baakhabar")
 
 st.subheader("Environmental Sound Recognition")
 
@@ -334,10 +334,10 @@ if uploaded_file is not None:
 
 st.divider()
 
-st.subheader("About SoundSense AI")
+st.subheader("About Baakhabar")
 
 st.write(
-    "SoundSense AI uses Machine Learning to classify "
+    "Baakhabar uses Machine Learning to classify "
     "environmental audio into 50 supported sound categories."
 )
 
@@ -347,5 +347,5 @@ st.caption(
 )
 
 st.caption(
-    "SoundSense AI | Enhanced Random Forest | 93 Audio Features"
+    "Baakhabar | Enhanced Random Forest | 93 Audio Features"
 )

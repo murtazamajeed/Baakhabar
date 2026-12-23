@@ -18,7 +18,7 @@ REPORT = OUT / "targeted_audio_review_report.txt"
 def main():
 
     print("=" * 65)
-    print("SOUNDSENSE AI - AUDIO VALIDATION AND REVIEW PREPARATION")
+    print("BAAKHABAR - AUDIO VALIDATION AND REVIEW PREPARATION")
     print("=" * 65)
 
     if not MANIFEST.exists():
@@ -192,7 +192,7 @@ def main():
     failed = len(validation) - passed
 
     report = [
-        "SOUNDSENSE AI - TARGETED AUDIO REVIEW REPORT",
+        "BAAKHABAR - TARGETED AUDIO REVIEW REPORT",
         "=" * 65,
         f"Selected audio files: {len(df)}",
         f"Readable WAV files: {passed}",

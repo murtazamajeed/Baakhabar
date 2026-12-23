@@ -14,8 +14,8 @@ from pathlib import Path
 import numpy as np
 
 from . import config  # noqa: F401
-from soundsense_panns import PANNS_SR  # noqa: E402
-from soundsense_extra import merge  # noqa: E402
+from baakhabar_panns import PANNS_SR  # noqa: E402
+from baakhabar_extra import merge  # noqa: E402
 
 SILENCE_RMS = 0.003
 

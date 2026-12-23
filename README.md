@@ -1,4 +1,4 @@
-# SoundSense AI
+# Baakhabar
 
 Environmental sound classification into 50 ESC-50 categories, from an
 audio file or live from the microphone.
@@ -22,11 +22,11 @@ new libraries are needed:
 pip install -r requirements.txt
 # the label file from "PANNs setup" below is still needed
 python src/download_mn40.py          # 274 MB, once
-python src/soundsense_gui.py
+python src/baakhabar_gui.py
 ```
 
 Without those weights the app uses CNN14 as described below.
-`$env:SOUNDSENSE_MODEL="cnn14"` forces CNN14.
+`$env:BAAKHABAR_MODEL="cnn14"` forces CNN14.
 
 | Test | CNN14 (before) | MN40 |
 |---|---|---|
@@ -69,7 +69,7 @@ python src/live_detect.py --device 2 --window 4 --hop 1 --log outputs\live_log.c
 
 # Professional desktop app (PySide6) - main GUI
 pip install PySide6 pyqtgraph
-python src/soundsense_gui.py
+python src/baakhabar_gui.py
 
 # Older simple GUI (Tkinter): "Audio File" tab + "Live Mic" tab
 python src/download_category_images.py   # once: one photo per category
@@ -91,7 +91,7 @@ curl.exe -L -o "$HOME\panns_data\Cnn14_mAP=0.431.pth" "https://zenodo.org/record
 python src/extract_panns_embeddings.py     # audio -> data/processed/embeddings/*.npz (resumable, ~40 min CPU)
 python src/build_uploader_group_folds.py   # stricter CV folds
 python src/compare_panns_models.py         # grouped CV, all models -> outputs/panns_v1/
-python src/train_final_panns.py            # -> models/final/soundsense_panns_lr.joblib
+python src/train_final_panns.py            # -> models/final/baakhabar_panns_lr.joblib
 python src/evaluate_final_panns.py         # held-out -> outputs/panns_v1/heldout/
 
 # Baseline (93 features + SVM)
@@ -168,7 +168,7 @@ Honest notes:
 
 | Purpose | Script |
 |---|---|
-| PANNs helpers (audio prep, embedder, classifier) | `src/soundsense_panns.py` |
+| PANNs helpers (audio prep, embedder, classifier) | `src/baakhabar_panns.py` |
 | Embedding extraction | `src/extract_panns_embeddings.py` |
 | Uploader-level folds | `src/build_uploader_group_folds.py` |
 | Grouped CV comparison | `src/compare_panns_models.py` |
@@ -176,7 +176,7 @@ Honest notes:
 | File prediction | `src/predict_audio_panns.py` |
 | Live microphone | `src/live_detect.py` |
 | GUI | `src/app.py` (file tab calls `predict_audio_panns.py`; live tab uses `LiveDetector`) |
-| Baseline 93 features | `src/soundsense_features.py`, `src/train_final_svm.py`, `src/evaluate_final_svm.py`, `src/predict_enhanced_audio.py` |
+| Baseline 93 features | `src/baakhabar_features.py`, `src/train_final_svm.py`, `src/evaluate_final_svm.py`, `src/predict_enhanced_audio.py` |
 | Data preparation and audits | `src/build_fsd50k_quality_manifests.py`, `src/build_fsd_augmented_experiment_dataset.py`, `src/audit_group_leakage.py`, `src/compare_grouped_svm_models.py` |
 
 ## Legacy scripts (kept for history, not part of the final pipeline)
@@ -195,7 +195,7 @@ Honest notes:
   `build_targeted_audio_review.py`, `prepare_audio_human_review.py`,
   `run_human_audio_review.py`
 
-## Desktop application (src/soundsense_gui.py)
+## Desktop application (src/baakhabar_gui.py)
 
 PySide6 + pyqtgraph, dark/light theme (button in the header), data stored in `app_data/`
 (settings.json, history.db, recordings/, exports/).
@@ -232,12 +232,12 @@ Both tabs have a "Background filters" panel (shared between the tabs):
 ## Extra sounds (beyond the 50)
 
 The thresholds in the next sections are the CNN14 ones. With MN40 they are
-set in `PROFILES` in `src/soundsense_extra.py`, and teaching matches at 0.65
+set in `PROFILES` in `src/baakhabar_extra.py`, and teaching matches at 0.65
 similarity (3 examples: 84% matched, 0.5% wrong matches).
 
 CNN14 also scores 527 AudioSet labels (from YouTube audio). Labels that do
 not duplicate the 50 categories and are not vague are reported when their
-score is at least 0.5 (`src/soundsense_extra.py`), including human voice,
+score is at least 0.5 (`src/baakhabar_extra.py`), including human voice,
 vehicles, music and alarms. Their accuracy has **not** been measured in
 this project, and their scores are not probabilities that add up to 100%.
 All accuracy figures elsewhere in this README refer to the 50 categories only.
@@ -263,7 +263,7 @@ missed: piano, drums, screaming and singing are weak.
 
 If CNN14 reports no extra sound and the audio is not close to the training
 clips of the 50 categories, the app says it is unknown to this application
-(`UNKNOWN_BELOW` in `src/soundsense_extra.py`). Measured by hiding 10 of the
+(`UNKNOWN_BELOW` in `src/baakhabar_extra.py`). Measured by hiding 10 of the
 50 categories at a time: about half of unseen sounds are caught, and roughly
 4-8% of held-out known clips are wrongly called unknown. Microphone audio may differ.
 

@@ -1,5 +1,5 @@
 """
-SoundSense AI - accuracy summary shown in the GUI.
+Baakhabar - accuracy summary shown in the GUI.
 
 Overall accuracy: held-out results of the final PANNs model
     (outputs/panns_v1/heldout/heldout_metrics.csv).

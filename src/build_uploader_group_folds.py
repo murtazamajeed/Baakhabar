@@ -1,5 +1,5 @@
 """
-SoundSense AI - stricter group-aware CV folds (uploader level).
+Baakhabar - stricter group-aware CV folds (uploader level).
 
 The earlier folds (grouped_cv_fold_assignments.csv) group ESC-50 clips by
 Freesound source ID but FSD50K clips only by clip ID. Clips uploaded by

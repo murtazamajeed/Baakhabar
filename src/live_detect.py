@@ -1,5 +1,5 @@
 """
-SoundSense AI - live sound detection from the microphone (PANNs model).
+Baakhabar - live sound detection from the microphone (PANNs model).
 
 Every --hop seconds the last --window seconds of microphone audio are
 classified into one of the 50 categories and printed with probabilities.
@@ -35,10 +35,10 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from soundsense_panns import (  # noqa: E402
+from baakhabar_panns import (  # noqa: E402
     PANNS_SR, PannsEmbedder, highpass, load_classifier,
 )
-from soundsense_extra import merge  # noqa: E402
+from baakhabar_extra import merge  # noqa: E402
 
 SILENCE_RMS = 0.003       # below this the window is reported as quiet
 LOW_CONFIDENCE = 0.50
@@ -159,7 +159,7 @@ class LiveDetector:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="SoundSense AI live detector")
+    parser = argparse.ArgumentParser(description="Baakhabar live detector")
     parser.add_argument("--device", default=None,
                         help="Input device index or name (default: system).")
     parser.add_argument("--list-devices", action="store_true")

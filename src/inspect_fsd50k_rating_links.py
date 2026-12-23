@@ -3,7 +3,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-manifest_path = ROOT / "data" / "processed" / "soundsense_fsd50k_combined_manifest.csv"
+manifest_path = ROOT / "data" / "processed" / "baakhabar_fsd50k_combined_manifest.csv"
 vocab_matches = list((ROOT / "data" / "raw" / "FSD50K").rglob("vocabulary.csv"))
 
 print("========== FSD50K LABEL LINK INSPECTION ==========")

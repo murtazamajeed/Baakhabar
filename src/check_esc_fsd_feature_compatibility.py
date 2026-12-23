@@ -239,7 +239,7 @@ def main():
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 
     report = [
-        "SOUNDSENSE AI FEATURE COMPATIBILITY REPORT",
+        "BAAKHABAR FEATURE COMPATIBILITY REPORT",
         "==========================================",
         f"ESC-50 training: {esc_train_count}",
         f"FSD50K training: {results['FSD50K_TRAIN']['rows']}",

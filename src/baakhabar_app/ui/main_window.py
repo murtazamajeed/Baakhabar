@@ -12,8 +12,8 @@ from PySide6.QtWidgets import (QApplication, QFrame, QHBoxLayout, QLabel,
 
 from .. import APP_NAME, APP_VERSION, config, stats
 from ..categories import EXTRA_NAMES
-from soundsense_extra import TAUGHT, UNKNOWN  # noqa: E402
-from soundsense_panns import model_name  # noqa: E402
+from baakhabar_extra import TAUGHT, UNKNOWN  # noqa: E402
+from baakhabar_panns import model_name  # noqa: E402
 from ..config import Settings, pretty
 from ..engine import Engine
 from ..history import History
@@ -62,7 +62,7 @@ class MainWindow(QMainWindow):
         self.history = History()
         self.engine = Engine()
         self.filters = FilterState(self.settings)
-        from soundsense_panns import BACKGROUND_GROUPS
+        from baakhabar_panns import BACKGROUND_GROUPS
         self.groups = BACKGROUND_GROUPS
         self.headline = stats.headline()
         self.per_class = stats.per_class()
@@ -97,7 +97,7 @@ class MainWindow(QMainWindow):
         brand_row.addWidget(logo)
         bt = QVBoxLayout()
         bt.setSpacing(0)
-        bt.addWidget(label("SoundSense AI", "Brand"))
+        bt.addWidget(label("Baakhabar", "Brand"))
         bt.addWidget(label("Sound recognition", "BrandSub"))
         brand_row.addLayout(bt)
         brand_row.addStretch(1)

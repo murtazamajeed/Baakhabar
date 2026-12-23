@@ -1,6 +1,6 @@
-SOUNDSENSE AI - HELD-OUT EVALUATION: PANNs MODEL
+BAAKHABAR - HELD-OUT EVALUATION: PANNs MODEL
 ======================================================================
-Final model: models/final/soundsense_panns_lr.joblib
+Final model: models/final/baakhabar_panns_lr.joblib
 Selected with grouped CV only; these sets not used for selection.
 macro_f1_supported_classes: over classes present in that set.
 macro_f1_all50: over all 50 classes (absent classes count as 0).

@@ -114,7 +114,7 @@ def get_svc_step(model):
 
 def main():
     print("=" * 65)
-    print("SOUNDSENSE AI - GROUP-AWARE SVM MODEL COMPARISON")
+    print("BAAKHABAR - GROUP-AWARE SVM MODEL COMPARISON")
     print("=" * 65)
 
     for path in [
@@ -487,7 +487,7 @@ def main():
     predictions_df.to_csv(predictions_path, index=False)
 
     lines = [
-        "SOUNDSENSE AI - GROUP-AWARE SVM MODEL COMPARISON",
+        "BAAKHABAR - GROUP-AWARE SVM MODEL COMPARISON",
         "=" * 65,
         "",
         "Protocol:",

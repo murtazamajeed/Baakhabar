@@ -17,7 +17,7 @@ from sklearn.model_selection import StratifiedGroupKFold
 
 
 # ============================================================
-# SOUNDSENSE AI - GROUP-AWARE SVM CROSS-VALIDATION
+# BAAKHABAR - GROUP-AWARE SVM CROSS-VALIDATION
 # ============================================================
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,7 +43,7 @@ N_SPLITS = 3
 RANDOM_STATE = 42
 
 print("=" * 70)
-print("SOUNDSENSE AI - GROUP-AWARE SVM EVALUATION")
+print("BAAKHABAR - GROUP-AWARE SVM EVALUATION")
 print("=" * 70)
 
 
@@ -531,7 +531,7 @@ pooled_balanced_accuracy = balanced_accuracy_score(
 )
 
 summary_lines = [
-    "SOUNDSENSE AI - GROUP-AWARE SVM EVALUATION",
+    "BAAKHABAR - GROUP-AWARE SVM EVALUATION",
     "=" * 55,
     f"Total records: {len(df)}",
     f"Unique source groups: {group_count}",

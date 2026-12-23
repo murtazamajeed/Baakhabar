@@ -10,7 +10,7 @@ from PySide6.QtWidgets import QHBoxLayout, QLabel, QScrollArea, QVBoxLayout, \
 
 from .. import APP_NAME, APP_VERSION, config
 from .widgets import card, label
-from soundsense_panns import model_name
+from baakhabar_panns import model_name
 
 
 def _versions():

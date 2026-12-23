@@ -13,7 +13,7 @@ from sklearn.svm import SVC
 ROOT = Path(__file__).resolve().parents[1]
 
 FEATURES_PATH = ROOT / "data" / "processed" / "mfcc_features.csv"
-MODEL_PATH = ROOT / "models" / "soundsense_svm_final.joblib"
+MODEL_PATH = ROOT / "models" / "baakhabar_svm_final.joblib"
 REPORT_PATH = ROOT / "outputs" / "final_model_training_report.txt"
 
 
@@ -79,7 +79,7 @@ joblib.dump(model, MODEL_PATH)
 
 # Create a training report
 report = [
-    "SOUNDSENSE AI - FINAL SVM MODEL",
+    "BAAKHABAR - FINAL SVM MODEL",
     "================================",
     f"Training recordings: {len(rows)}",
     f"Features per recording: {X.shape[1]}",

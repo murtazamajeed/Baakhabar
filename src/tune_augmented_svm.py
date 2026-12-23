@@ -36,7 +36,7 @@ SEARCH_ITERATIONS = 12
 def main():
 
     print("=" * 65)
-    print("SOUNDSENSE AI - AUGMENTED SVM OPTIMIZATION")
+    print("BAAKHABAR - AUGMENTED SVM OPTIMIZATION")
     print("=" * 65)
 
     # --------------------------------------------------------
@@ -206,7 +206,7 @@ def main():
     # --------------------------------------------------------
 
     report = [
-        "SOUNDSENSE AI - SVM OPTIMIZATION REPORT",
+        "BAAKHABAR - SVM OPTIMIZATION REPORT",
         "=" * 60,
         "",
         "Training data only: combined_train.csv",

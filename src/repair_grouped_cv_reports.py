@@ -37,7 +37,7 @@ def normalize_domain(value):
 def main():
 
     print("=" * 65)
-    print("SOUNDSENSE AI - GROUPED CV REPORT RECOVERY")
+    print("BAAKHABAR - GROUPED CV REPORT RECOVERY")
     print("=" * 65)
 
     if not PREDICTIONS.exists():
@@ -243,7 +243,7 @@ def main():
     )
 
     summary_lines = [
-        "SOUNDSENSE AI - GROUPED SVM EVALUATION SUMMARY",
+        "BAAKHABAR - GROUPED SVM EVALUATION SUMMARY",
         "=" * 65,
         "",
         "Pooled out-of-fold results:",

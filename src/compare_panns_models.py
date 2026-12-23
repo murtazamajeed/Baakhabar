@@ -1,5 +1,5 @@
 """
-SoundSense AI - grouped CV comparison: 93-feature SVM vs PANNs embeddings.
+Baakhabar - grouped CV comparison: 93-feature SVM vs PANNs embeddings.
 
 Fold protocols (both reported, uploader folds are PRIMARY):
     clip_folds     : outputs/fsd_augmented_v1/grouped_cv_fold_assignments.csv
@@ -28,8 +28,8 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from soundsense_features import FEATURE_NAMES  # noqa: E402
-from soundsense_panns import load_embeddings  # noqa: E402
+from baakhabar_features import FEATURE_NAMES  # noqa: E402
+from baakhabar_panns import load_embeddings  # noqa: E402
 
 warnings.filterwarnings("ignore", category=UserWarning)
 
@@ -162,7 +162,7 @@ def main():
             "ESC50_macro_f1_supported", "FSD50K_CORE_PP_macro_f1_supported",
             "ece_top1"]
     report = [
-        "SOUNDSENSE AI - GROUPED CV: 93-FEATURE SVM vs PANNs EMBEDDINGS",
+        "BAAKHABAR - GROUPED CV: 93-FEATURE SVM vs PANNs EMBEDDINGS",
         "=" * 70,
         "Primary protocol: uploader_folds (FSD50K grouped by uploader).",
         "Held-out ESC-50 fold 5 / FSD50K validation NOT used.",

@@ -1,7 +1,7 @@
 """
-SoundSense AI - one-time held-out evaluation of the final SVM.
+Baakhabar - one-time held-out evaluation of the final SVM.
 
-Evaluates models/final/soundsense_final_svm.joblib on:
+Evaluates models/final/baakhabar_final_svm.joblib on:
     - ESC-50 fold 5 test           (400 recordings, all 50 classes)
     - FSD50K CORE_PP validation    (393 recordings, subset of classes)
 
@@ -37,7 +37,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from soundsense_features import FEATURE_NAMES  # noqa: E402
+from baakhabar_features import FEATURE_NAMES  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data" / "processed" / "experiments" / "fsd_augmented_v1"
@@ -46,7 +46,7 @@ EVAL_SETS = {
     "ESC50_fold5_test": DATA_DIR / "esc50_fold5_test.csv",
     "FSD50K_validation": DATA_DIR / "fsd50k_validation.csv",
 }
-MODEL_PATH = ROOT / "models" / "final" / "soundsense_final_svm.joblib"
+MODEL_PATH = ROOT / "models" / "final" / "baakhabar_final_svm.joblib"
 OUT_DIR = ROOT / "outputs" / "final_model"
 
 # FSD50K validation covers only some classes; predictions of other classes
@@ -167,7 +167,7 @@ def main():
     ]].round(4)
 
     text = [
-        "SOUNDSENSE AI - FINAL HELD-OUT EVALUATION",
+        "BAAKHABAR - FINAL HELD-OUT EVALUATION",
         "=" * 65,
         f"Final model: {MODEL_PATH.relative_to(ROOT)}",
         "Model selection used grouped CV only, not these sets.",

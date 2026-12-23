@@ -1,6 +1,6 @@
-SOUNDSENSE AI - FINAL HELD-OUT EVALUATION
+BAAKHABAR - FINAL HELD-OUT EVALUATION
 =================================================================
-Final model: models/final/soundsense_final_svm.joblib
+Final model: models/final/baakhabar_final_svm.joblib
 Model selection used grouped CV only, not these sets.
 Caveat: these sets were viewed once before in evaluate_tuned_svm.py.
 Reference model = original C=1 config, retrained here for context.

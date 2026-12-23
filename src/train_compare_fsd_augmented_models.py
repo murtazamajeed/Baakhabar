@@ -584,7 +584,7 @@ report_path = (
 )
 
 report_lines = [
-    "SOUNDSENSE AI - CONTROLLED TRAINING EXPERIMENT",
+    "BAAKHABAR - CONTROLLED TRAINING EXPERIMENT",
     "=" * 65,
     "",
     "ESC-only and augmented models trained separately.",

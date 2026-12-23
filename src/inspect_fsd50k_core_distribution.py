@@ -48,7 +48,7 @@ def count_categories(filename):
 
 
 print("=" * 65)
-print("SOUNDSENSE AI - FSD50K CORE CLASS DISTRIBUTION AUDIT")
+print("BAAKHABAR - FSD50K CORE CLASS DISTRIBUTION AUDIT")
 print("=" * 65)
 
 core_train = count_categories("fsd50k_core_pp_train.csv")

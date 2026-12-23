@@ -13,7 +13,7 @@ from sklearn.metrics import accuracy_score, f1_score
 
 
 # ================================================================
-# SOUNDSENSE AI
+# BAAKHABAR
 # DOMAIN-BALANCED SVM EXPERIMENT
 #
 # Original tuned SVM vs Domain-weighted tuned SVM
@@ -698,7 +698,7 @@ def save_results(
     report = []
 
     report.append(
-        "SOUNDSENSE AI - DOMAIN-BALANCED SVM EXPERIMENT"
+        "BAAKHABAR - DOMAIN-BALANCED SVM EXPERIMENT"
     )
 
     report.append("=" * 65)
@@ -833,7 +833,7 @@ def save_results(
 def main():
 
     print("=" * 65)
-    print("SOUNDSENSE AI - DOMAIN-BALANCED SVM EXPERIMENT")
+    print("BAAKHABAR - DOMAIN-BALANCED SVM EXPERIMENT")
     print("=" * 65)
 
     OUTPUT_DIR.mkdir(

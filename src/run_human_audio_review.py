@@ -90,7 +90,7 @@ def main():
         raise RuntimeError("This reviewer requires Windows.")
 
     print("=" * 65)
-    print("SOUNDSENSE AI - HUMAN AUDIO LABEL REVIEW")
+    print("BAAKHABAR - HUMAN AUDIO LABEL REVIEW")
     print("=" * 65)
 
     if not INPUT.exists():

@@ -1,8 +1,8 @@
 """
-SoundSense AI - command-line prediction for one audio file.
+Baakhabar - command-line prediction for one audio file.
 
-Uses the final model (models/final/soundsense_final_svm.joblib) and the
-canonical feature extractor (src/soundsense_features.py).
+Uses the final model (models/final/baakhabar_final_svm.joblib) and the
+canonical feature extractor (src/baakhabar_features.py).
 
 Usage (PowerShell, from the project folder):
     python src/predict_enhanced_audio.py "path\\to\\audio.wav"
@@ -25,12 +25,12 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from soundsense_features import (  # noqa: E402
+from baakhabar_features import (  # noqa: E402
     FEATURE_NAMES, N_SEGMENTS, SAMPLE_RATE, extract_features, load_audio,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_MODEL = ROOT / "models" / "final" / "soundsense_final_svm.joblib"
+DEFAULT_MODEL = ROOT / "models" / "final" / "baakhabar_final_svm.joblib"
 SUPPORTED_EXTENSIONS = {".wav", ".flac", ".ogg", ".mp3"}
 EXPECTED_CLASSES = 50
 
@@ -74,7 +74,7 @@ def rank_categories(model, classes, features, top_k):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="SoundSense AI - 50 category audio prediction")
+        description="Baakhabar - 50 category audio prediction")
     parser.add_argument("audio_path", help="Path to a WAV/FLAC/OGG/MP3 file.")
     parser.add_argument("--model", default=str(DEFAULT_MODEL),
                         help="Path to a trained .joblib pipeline.")
@@ -90,7 +90,7 @@ def main():
                 f"Use one of: {', '.join(sorted(SUPPORTED_EXTENSIONS))}")
         top_k = min(max(args.top, 1), 10)
 
-        print("\n========== SOUNDSENSE AI ==========")
+        print("\n========== BAAKHABAR ==========")
         model, classes = load_model(args.model)
         print("Model:", Path(args.model).name)
 

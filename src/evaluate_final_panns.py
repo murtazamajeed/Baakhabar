@@ -1,5 +1,5 @@
 """
-SoundSense AI - one-time held-out evaluation of the final PANNs model.
+Baakhabar - one-time held-out evaluation of the final PANNs model.
 
 Sets: ESC-50 fold 5 test (400) and FSD50K CORE_PP validation (393).
 Neither was used to select or train the model.
@@ -25,8 +25,8 @@ from sklearn.svm import SVC
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from evaluate_final_svm import esc_source_id, metrics  # noqa: E402
 from compare_panns_models import expected_calibration_error  # noqa: E402
-from soundsense_features import FEATURE_NAMES  # noqa: E402
-from soundsense_panns import load_classifier, load_embeddings  # noqa: E402
+from baakhabar_features import FEATURE_NAMES  # noqa: E402
+from baakhabar_panns import load_classifier, load_embeddings  # noqa: E402
 
 warnings.filterwarnings("ignore", category=UserWarning)
 
@@ -109,9 +109,9 @@ def main():
             "macro_f1_supported_classes", "macro_f1_all50", "weighted_f1",
             "top3_accuracy", "ece_top1"]
     text = [
-        "SOUNDSENSE AI - HELD-OUT EVALUATION: PANNs MODEL",
+        "BAAKHABAR - HELD-OUT EVALUATION: PANNs MODEL",
         "=" * 70,
-        "Final model: models/final/soundsense_panns_lr.joblib",
+        "Final model: models/final/baakhabar_panns_lr.joblib",
         "Selected with grouped CV only; these sets not used for selection.",
         "macro_f1_supported_classes: over classes present in that set.",
         "macro_f1_all50: over all 50 classes (absent classes count as 0).",

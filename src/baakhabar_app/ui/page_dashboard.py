@@ -10,7 +10,7 @@ from PySide6.QtWidgets import (QGridLayout, QHBoxLayout, QHeaderView,
 from .. import config
 from ..config import pretty
 from . import theme
-from soundsense_panns import model_name
+from baakhabar_panns import model_name
 from .widgets import StatCard, card, label
 
 

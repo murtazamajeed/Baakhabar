@@ -104,7 +104,7 @@ def resolve_audio(filename, domain, audio_index):
 
 def main():
     print("=" * 70)
-    print("SOUNDSENSE AI - TARGETED AUDIO REVIEW PACK")
+    print("BAAKHABAR - TARGETED AUDIO REVIEW PACK")
     print("=" * 70)
 
     for path in [ERRORS_FILE, CONFUSIONS_FILE, CLASSWISE_FILE]:

@@ -19,12 +19,12 @@ DATASET_PATH = (
     / "enhanced_temporal_features_all50.csv"
 )
 MODEL_PATH = (
-    ROOT / "models" / "soundsense_random_forest_enhanced_all50_final.joblib"
+    ROOT / "models" / "baakhabar_random_forest_enhanced_all50_final.joblib"
 )
 METADATA_PATH = (
     ROOT
     / "models"
-    / "soundsense_random_forest_enhanced_all50_final_metadata.json"
+    / "baakhabar_random_forest_enhanced_all50_final_metadata.json"
 )
 REPORT_PATH = ROOT / "outputs" / "final_model_enhanced_all50_report.txt"
 CV_REPORT_PATH = ROOT / "outputs" / "cross_validation_enhanced_all50_report.txt"
@@ -265,7 +265,7 @@ def main() -> None:
     print("Model training completed.")
 
     metadata = {
-        "model_name": "SoundSense AI Enhanced All-50 Final Random Forest",
+        "model_name": "Baakhabar Enhanced All-50 Final Random Forest",
         "algorithm": "RandomForestClassifier",
         "number_of_recordings_used": int(X.shape[0]),
         "number_of_categories": len(categories),
@@ -276,7 +276,7 @@ def main() -> None:
     }
 
     report_lines = [
-        "SOUNDSENSE AI - FINAL ENHANCED ALL-50 RANDOM FOREST",
+        "BAAKHABAR - FINAL ENHANCED ALL-50 RANDOM FOREST",
         "=" * 58,
         "Dataset validation: passed",
         f"Training recordings: {X.shape[0]}",

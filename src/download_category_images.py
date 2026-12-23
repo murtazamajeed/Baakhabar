@@ -1,5 +1,5 @@
 """
-SoundSense AI - download one photo per sound category for the GUI.
+Baakhabar - download one photo per sound category for the GUI.
 
 Photos come from Wikimedia Commons (all freely licensed). For each of the
 50 categories the script searches Commons with a hand-written query,
@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "assets" / "category_images"
 CREDITS = OUT_DIR / "credits.csv"
 API = "https://commons.wikimedia.org/w/api.php"
-HEADERS = {"User-Agent": "SoundSenseAI-student-project/1.0 "
+HEADERS = {"User-Agent": "Baakhabar-student-project/1.0 "
                          "(educational; python-requests)"}
 SIZE = 400  # longest side in pixels
 

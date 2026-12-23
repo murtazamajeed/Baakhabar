@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 PROCESSED = ROOT / "data" / "processed"
 
-MANIFEST = PROCESSED / "soundsense_fsd50k_combined_manifest.csv"
+MANIFEST = PROCESSED / "baakhabar_fsd50k_combined_manifest.csv"
 
 DETAILS = PROCESSED / "fsd50k_label_quality_details.csv"
 
@@ -249,7 +249,7 @@ def main():
     )
 
     report_lines = [
-        "SOUNDSENSE AI - FSD50K QUALITY MANIFEST REPORT",
+        "BAAKHABAR - FSD50K QUALITY MANIFEST REPORT",
         "==============================================",
         f"Original recordings: {len(manifest_rows)}",
         f"Core PP training: {len(core_train)}",

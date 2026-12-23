@@ -34,7 +34,7 @@ BASELINE_MODEL = "tuned_svm"
 def main():
 
     print("=" * 70)
-    print("SOUNDSENSE AI - GROUP-AWARE CLASS ERROR ANALYSIS")
+    print("BAAKHABAR - GROUP-AWARE CLASS ERROR ANALYSIS")
     print("=" * 70)
 
     # --------------------------------------------------------

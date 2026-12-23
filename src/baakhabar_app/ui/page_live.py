@@ -20,8 +20,8 @@ from PySide6.QtWidgets import (QAbstractItemView, QApplication, QComboBox,
 from .. import config
 from ..alerts import AlertManager
 from ..config import pretty
-from soundsense_extra import TAUGHT, UNKNOWN
-from soundsense_panns import PANNS_SR
+from baakhabar_extra import TAUGHT, UNKNOWN
+from baakhabar_panns import PANNS_SR
 from .dialogs import FlashAlert, teach_sound, wrong_answer
 from ..engine import filter_ranking
 from ..live import LiveSession, list_input_devices

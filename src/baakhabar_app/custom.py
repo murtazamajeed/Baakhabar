@@ -6,8 +6,8 @@ from pathlib import Path
 import numpy as np
 
 from .config import APP_DATA
-from soundsense_extra import TAUGHT, slug
-from soundsense_panns import backend
+from baakhabar_extra import TAUGHT, slug
+from baakhabar_panns import backend
 
 PATH = APP_DATA / "taught_sounds.npz"
 # Cosine similarity an input needs to one example. Measured on ESC-50 test

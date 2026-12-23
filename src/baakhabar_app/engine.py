@@ -10,11 +10,11 @@ from pathlib import Path
 import numpy as np
 
 from . import config  # noqa: F401  (puts src/ on sys.path)
-from soundsense_panns import (  # noqa: E402
+from baakhabar_panns import (  # noqa: E402
     BACKGROUND_GROUPS, PANNS_SR, PannsEmbedder, apply_ignore,
     highpass, load_audio_file, load_classifier,
 )
-from soundsense_extra import merge  # noqa: E402
+from baakhabar_extra import merge  # noqa: E402
 from .custom import CustomSounds
 
 SILENCE_RMS = 1e-3

@@ -25,7 +25,7 @@ DATASETS = {
 }
 
 print("=" * 65)
-print("SOUNDSENSE AI - FINAL CLASS-WISE COMPARISON")
+print("BAAKHABAR - FINAL CLASS-WISE COMPARISON")
 print("=" * 65)
 
 models = {

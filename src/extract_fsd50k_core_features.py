@@ -486,7 +486,7 @@ def main():
     print("Features per recording:", EXPECTED_FEATURES)
 
     report_lines = [
-        "SOUNDSENSE AI - FSD50K FEATURE EXTRACTION",
+        "BAAKHABAR - FSD50K FEATURE EXTRACTION",
         "=========================================",
         f"Sample rate: {SAMPLE_RATE}",
         f"Temporal segments: {N_SEGMENTS}",

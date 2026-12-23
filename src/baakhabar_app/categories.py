@@ -1,7 +1,7 @@
 """ESC-50 major category groups (Categories and Model Stats pages)."""
 
 from . import config  # noqa: F401  (puts src/ on sys.path)
-from soundsense_extra import HIGHLIGHT  # noqa: E402
+from baakhabar_extra import HIGHLIGHT  # noqa: E402
 
 CATEGORY_GROUPS = {
     "Animals": ["dog", "rooster", "pig", "cow", "frog", "cat", "hen",
@@ -22,7 +22,7 @@ CATEGORY_GROUPS = {
 }
 
 
-# Extra sounds recognised by CNN14 itself (see soundsense_extra.py).
+# Extra sounds recognised by CNN14 itself (see baakhabar_extra.py).
 CATEGORY_GROUPS.update(HIGHLIGHT)
 EXTRA_NAMES = [c for names in HIGHLIGHT.values() for c in names]
 

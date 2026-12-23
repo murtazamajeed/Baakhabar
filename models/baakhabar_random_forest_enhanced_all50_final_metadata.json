@@ -1,5 +1,5 @@
 {
-  "model_name": "SoundSense AI Enhanced All-50 Final Random Forest",
+  "model_name": "Baakhabar Enhanced All-50 Final Random Forest",
   "algorithm": "RandomForestClassifier",
   "number_of_recordings_used": 2000,
   "number_of_categories": 50,

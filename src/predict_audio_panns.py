@@ -1,5 +1,5 @@
 """
-SoundSense AI - predict the sound category of an audio file (PANNs model).
+Baakhabar - predict the sound category of an audio file (PANNs model).
 
     python src/predict_audio_panns.py "path\\to\\audio.wav"
     python src/predict_audio_panns.py "long_recording.wav" --timeline
@@ -24,11 +24,11 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from soundsense_panns import (  # noqa: E402
+from baakhabar_panns import (  # noqa: E402
     PANNS_SR, PannsEmbedder, highpass, load_audio_file,
     load_classifier,
 )
-from soundsense_extra import UNKNOWN  # noqa: E402
+from baakhabar_extra import UNKNOWN  # noqa: E402
 
 SUPPORTED_EXTENSIONS = {".wav", ".flac", ".ogg", ".mp3"}
 LOW_CONFIDENCE = 0.50
@@ -42,7 +42,7 @@ def label(prob):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="SoundSense AI (PANNs)")
+    parser = argparse.ArgumentParser(description="Baakhabar (PANNs)")
     parser.add_argument("audio_path")
     parser.add_argument("--model", default=None)
     parser.add_argument("--top", type=int, default=3,
@@ -63,7 +63,7 @@ def main():
                 f"Use one of: {', '.join(sorted(SUPPORTED_EXTENSIONS))}")
         k = min(max(args.top, 1), 50)
 
-        print("\n========== SOUNDSENSE AI (PANNs) ==========")
+        print("\n========== BAAKHABAR (PANNs) ==========")
         model = load_classifier(args.model)
         embedder = PannsEmbedder()
 

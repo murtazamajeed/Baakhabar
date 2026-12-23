@@ -1,5 +1,5 @@
 """
-SoundSense AI - Train the selected final SVM model.
+Baakhabar - Train the selected final SVM model.
 
 Model selection was done ONLY with the saved group-aware 3-fold CV
 (outputs/fsd_augmented_v1/grouped_model_comparison/). The held-out sets
@@ -15,8 +15,8 @@ which is far smaller than the fold-to-fold variation (~0.8 points), so
 the simplest of the tied models is chosen.
 
 Output (new files, nothing existing is overwritten unless --force):
-    models/final/soundsense_final_svm.joblib
-    models/final/soundsense_final_svm_metadata.json
+    models/final/baakhabar_final_svm.joblib
+    models/final/baakhabar_final_svm_metadata.json
 
 Usage (PowerShell, from the project folder):
     python src/train_final_svm.py
@@ -38,7 +38,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from soundsense_features import FEATURE_NAMES, EXTRACTION_CONFIG  # noqa: E402
+from baakhabar_features import FEATURE_NAMES, EXTRACTION_CONFIG  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data" / "processed" / "experiments" / "fsd_augmented_v1"
@@ -49,8 +49,8 @@ CV_SUMMARY = (
 )
 
 MODEL_DIR = ROOT / "models" / "final"
-MODEL_PATH = MODEL_DIR / "soundsense_final_svm.joblib"
-META_PATH = MODEL_DIR / "soundsense_final_svm_metadata.json"
+MODEL_PATH = MODEL_DIR / "baakhabar_final_svm.joblib"
+META_PATH = MODEL_DIR / "baakhabar_final_svm_metadata.json"
 
 SVM_PARAMS = {
     "kernel": "rbf",
@@ -126,7 +126,7 @@ def main():
         cv_evidence = pd.read_csv(CV_SUMMARY).to_dict(orient="records")
 
     metadata = {
-        "model_name": "SoundSense final SVM (tuned, C=30, gamma=auto)",
+        "model_name": "Baakhabar final SVM (tuned, C=30, gamma=auto)",
         "created_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "pipeline": "StandardScaler -> SVC",
         "svm_params": SVM_PARAMS,
