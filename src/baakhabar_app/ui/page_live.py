@@ -22,7 +22,7 @@ from ..alerts import AlertManager
 from ..config import pretty
 from baakhabar_extra import TAUGHT, UNKNOWN
 from baakhabar_panns import PANNS_SR
-from .dialogs import FlashAlert, teach_sound, wrong_answer
+from .dialogs import FlashAlert, save_file, teach_sound, wrong_answer
 from ..engine import filter_ranking
 from ..live import LiveSession, list_input_devices
 from ..spectrogram import LiveMel
@@ -342,8 +342,12 @@ class LivePage(QWidget):
             return
         path = config.RECORDINGS_DIR / time.strftime(
             "live_%Y%m%d_%H%M%S.wav")
-        saved = self.session.stop_recording(path)
+        saved = None
         self.rec_btn.setText("●  Record")
+        try:
+            saved = self.session.stop_recording(path)
+        except OSError as exc:
+            QMessageBox.warning(self, "Could not save the recording", str(exc))
         if saved:
             self.app.toast(f"Recording saved: {saved.name}")
             self.status.setText(f"Recording saved to {saved}")
@@ -537,13 +541,17 @@ class LivePage(QWidget):
                                               str(default), "*.csv")
         if not path:
             return
-        with open(path, "w", newline="", encoding="utf-8") as f:
-            w = csv.writer(f)
-            w.writerow(["time", "sound", "confidence", "alert"])
-            for i in range(self.table.rowCount() - 1, -1, -1):
-                w.writerow([self.table.item(i, j).text() if
-                            self.table.item(i, j) else "" for j in range(4)])
-        self.app.toast("Log exported")
+        def write():
+            with open(path, "w", newline="", encoding="utf-8") as f:
+                w = csv.writer(f)
+                w.writerow(["time", "sound", "confidence", "alert"])
+                for i in range(self.table.rowCount() - 1, -1, -1):
+                    w.writerow([self.table.item(i, j).text() if
+                                self.table.item(i, j) else ""
+                                for j in range(4)])
+
+        if save_file(self, write):
+            self.app.toast("Log exported")
 
     def clear_log(self):
         self.table.setRowCount(0)

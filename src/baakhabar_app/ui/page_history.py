@@ -12,7 +12,7 @@ from PySide6.QtWidgets import (QAbstractItemView, QComboBox, QFileDialog,
 
 from .. import config
 from ..config import pretty
-from .dialogs import ReportDialog
+from .dialogs import ReportDialog, save_file
 from .widgets import card, label
 
 COLS = ["Time", "Source", "Sound", "Confidence", "Top 3", "File", "Note"]
@@ -159,9 +159,9 @@ class HistoryPage(QWidget):
         default = config.EXPORTS_DIR / time.strftime("history_%Y%m%d_%H%M.csv")
         path, _ = QFileDialog.getSaveFileName(self, "Export history",
                                               str(default), "*.csv")
-        if path:
-            n = self.app.history.export_csv(path, self.rows)
-            self.app.toast(f"Exported {n} record(s)")
+        if path and save_file(self, lambda: self.app.history.export_csv(
+                path, self.rows)):
+            self.app.toast(f"Exported {len(self.rows)} record(s)")
 
     def showEvent(self, e):
         self.refresh()

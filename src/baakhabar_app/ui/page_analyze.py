@@ -15,7 +15,7 @@ from .. import config
 from ..config import pretty
 from baakhabar_extra import TAUGHT, UNKNOWN
 from baakhabar_panns import PANNS_SR, load_audio_file, model_name
-from .dialogs import teach_sound, wrong_answer
+from .dialogs import teach_sound, wrong_answer, save_file
 from ..engine import file_info, filter_ranking
 from ..spectrogram import envelope, mel_spectrogram_db
 from .widgets import (AudioPlayer, ConfidenceGauge, DropZone, FilterPanel,
@@ -365,8 +365,18 @@ class AnalyzePage(QWidget):
         for b in (*self.export_btns, self.teach_btn, self.wrong_btn):
             b.setEnabled(False)
 
+    def _load_current(self):
+        """The open file's audio, or None if it can no longer be read."""
+        try:
+            return load_audio_file(self.path)
+        except Exception as exc:
+            QMessageBox.warning(self, "Cannot read this file", str(exc))
+            return None
+
     def teach(self):
-        audio = load_audio_file(self.path)
+        audio = self._load_current()
+        if audio is None:
+            return
         hp = self.app.filters.highpass_hz()
         if teach_sound(self, self.app, audio, hp):
             self.analyze()
@@ -374,8 +384,10 @@ class AnalyzePage(QWidget):
     def report_wrong(self):
         groups = self.app.filters.groups()
         kept = filter_ranking(self.result["ranking"], groups)[0]
-        wrong_answer(self, self.app, load_audio_file(self.path), PANNS_SR,
-                     kept[0][0] if kept else "background")
+        audio = self._load_current()
+        if audio is not None:
+            wrong_answer(self, self.app, audio, PANNS_SR,
+                         kept[0][0] if kept else "background")
 
     def _on_filters_changed(self):
         if self.result:
@@ -476,25 +488,29 @@ class AnalyzePage(QWidget):
         if not path:
             return
         r = self.result
-        with open(path, "w", newline="", encoding="utf-8") as f:
-            w = csv.writer(f)
-            w.writerow(["file", r["path"]])
-            w.writerow(["analyzed_at", r["analyzed_at"]])
-            w.writerow(["duration_s", f"{r['duration']:.2f}"])
-            w.writerow(["ignored_groups", ";".join(self.app.filters.groups())])
-            w.writerow(["wind_filter_hz", r.get("highpass_hz") or ""])
-            w.writerow([])
-            w.writerow(["rank", "category", "probability"])
-            for i, (c, p) in enumerate(r["ranking"], 1):
-                w.writerow([i, c, f"{p:.6f}"])
-            w.writerow([])
-            w.writerow(["segment_start_s", "segment_end_s", "status",
-                        "top1", "p1", "top2", "p2", "top3", "p3"])
-            for s in r["timeline"]:
-                flat = [v for c, p in s["ranking"][:3] for v in (c, f"{p:.4f}")]
-                w.writerow([f"{s['start']:.2f}", f"{s['end']:.2f}",
-                            s["status"], *flat])
-        self.app.toast("CSV saved")
+
+        def write():
+            with open(path, "w", newline="", encoding="utf-8") as f:
+                w = csv.writer(f)
+                w.writerow(["file", r["path"]])
+                w.writerow(["analyzed_at", r["analyzed_at"]])
+                w.writerow(["duration_s", f"{r['duration']:.2f}"])
+                w.writerow(["ignored_groups", ";".join(self.app.filters.groups())])
+                w.writerow(["wind_filter_hz", r.get("highpass_hz") or ""])
+                w.writerow([])
+                w.writerow(["rank", "category", "probability"])
+                for i, (c, p) in enumerate(r["ranking"], 1):
+                    w.writerow([i, c, f"{p:.6f}"])
+                w.writerow([])
+                w.writerow(["segment_start_s", "segment_end_s", "status",
+                            "top1", "p1", "top2", "p2", "top3", "p3"])
+                for s in r["timeline"]:
+                    flat = [v for c, p in s["ranking"][:3] for v in (c, f"{p:.4f}")]
+                    w.writerow([f"{s['start']:.2f}", f"{s['end']:.2f}",
+                                s["status"], *flat])
+
+        if save_file(self, write):
+            self.app.toast("CSV saved")
 
     def export_pdf(self):
         if not self.result:
@@ -553,6 +569,9 @@ class AnalyzePage(QWidget):
 <p style="color:#66758c"><br>Model: {model_name()} embeddings + Logistic
 Regression, 50 ESC-50 categories. {html.escape(acc)}</p>
 """)
+        # QPdfWriter fails silently, so check the file can be written first
+        if not save_file(self, lambda: open(path, "ab").close()):
+            return
         writer = QPdfWriter(path)
         writer.setPageSize(QPageSize(QPageSize.PageSizeId.A4))
         writer.setResolution(110)
