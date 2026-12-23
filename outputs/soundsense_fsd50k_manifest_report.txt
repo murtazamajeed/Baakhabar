@@ -1,0 +1,83 @@
+SOUNDSENSE AI - FSD50K MANIFEST REPORT
+======================================
+Training: 6383
+Validation: 771
+Total: 7154
+Duplicate IDs overall: 0
+Train-validation overlap: 0
+Integrity result: PASS
+
+TRAIN CATEGORY DISTRIBUTION
+airplane: 58
+breathing: 357
+brushing_teeth: 25
+car_horn: 66
+cat: 206
+chirping_birds: 350
+church_bells: 49
+clapping: 524
+clock_alarm: 34
+coughing: 181
+cow: 19
+crickets: 107
+crow: 37
+crying_baby: 41
+dog: 311
+engine: 629
+fireworks: 305
+footsteps: 265
+frog: 32
+glass_breaking: 307
+helicopter: 16
+insects: 147
+keyboard_typing: 177
+laughing: 677
+pig: 39
+pouring_water: 54
+rain: 204
+rooster: 19
+sea_waves: 156
+sheep: 17
+siren: 53
+sneezing: 29
+thunderstorm: 236
+toilet_flush: 123
+train: 184
+vacuum_cleaner: 34
+water_drops: 103
+wind: 212
+
+VALIDATION CATEGORY DISTRIBUTION
+airplane: 12
+breathing: 17
+car_horn: 13
+cat: 29
+chirping_birds: 14
+church_bells: 8
+clapping: 95
+coughing: 29
+cow: 2
+crickets: 22
+crow: 11
+crying_baby: 3
+dog: 47
+engine: 59
+fireworks: 51
+footsteps: 36
+frog: 9
+glass_breaking: 51
+insects: 9
+keyboard_typing: 24
+laughing: 34
+pouring_water: 28
+rain: 5
+rooster: 3
+sea_waves: 18
+sheep: 3
+siren: 9
+sneezing: 5
+thunderstorm: 24
+toilet_flush: 22
+train: 31
+water_drops: 19
+wind: 29

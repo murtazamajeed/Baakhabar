@@ -1,0 +1,28 @@
+
+[TRAIN]
+Manifest recordings: 6032
+Extracted recordings: 6032
+Missing files: 0
+Unexpected files: 0
+Duplicate manifest IDs: 0
+Decode failures: 0
+Sample rates: {44100: 6032}
+Channel counts: {1: 6032}
+Minimum duration: 0.30s
+Maximum duration: 98.24s
+Categories represented: 28
+Validation status: PASS
+
+[VAL]
+Manifest recordings: 738
+Extracted recordings: 738
+Missing files: 0
+Unexpected files: 0
+Duplicate manifest IDs: 0
+Decode failures: 0
+Sample rates: {44100: 738}
+Channel counts: {1: 738}
+Minimum duration: 0.31s
+Maximum duration: 29.92s
+Categories represented: 28
+Validation status: PASS

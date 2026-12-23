@@ -1,0 +1,19 @@
+SOUNDSENSE AI - GROUPED SVM EVALUATION SUMMARY
+=================================================================
+
+Pooled out-of-fold results:
+Records: 5475
+Categories: 50
+Accuracy: 0.5854
+Macro F1: 0.4670
+Balanced accuracy: 0.4395
+
+Domain-wise results:
+domain  records  categories  accuracy  macro_f1  balanced_accuracy
+ ESC50     1600          50  0.446875  0.437995           0.446875
+FSD50K     3875          37  0.642581  0.494123           0.473572
+
+Group separation: PASS
+All reports recovered from saved predictions.
+No model retraining performed.
+No existing model overwritten.

@@ -1,0 +1,27 @@
+SOUNDSENSE AI - FSD50K QUALITY MANIFEST REPORT
+==============================================
+Original recordings: 7154
+Core PP training: 3875
+Core PP validation: 393
+Core PP total: 4268
+Review training: 2508
+Review validation: 378
+Review total: 2886
+
+QUALITY TIER COUNTS
+CORE_PP: 4268
+UNRATED_REVIEW: 1371
+PRESENT_REVIEW: 1324
+SINGLE_RATING_REVIEW: 191
+
+Missing audit records: 1371
+Duplicate IDs: 0
+Lost recordings: 0
+Integrity: PASS
+
+OUTPUT FILES
+data\processed\fsd50k_core_pp_train.csv
+data\processed\fsd50k_core_pp_val.csv
+data\processed\fsd50k_review_train.csv
+data\processed\fsd50k_review_val.csv
+data\processed\fsd50k_rating_tier_summary.csv

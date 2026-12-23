@@ -1,0 +1,95 @@
+SOUNDSENSE AI - FSD AUGMENTED EXPERIMENT DATASET REPORT
+=================================================================
+
+SOURCE DATASETS
+-----------------------------------------------------------------
+ESC-50 total records: 2000
+ESC-50 training folds 1-4: 1600
+ESC-50 independent fold 5 test: 400
+FSD50K CORE_PP training: 3875
+FSD50K CORE_PP validation: 393
+
+FINAL EXPERIMENT DATASETS
+-----------------------------------------------------------------
+Combined training records: 5475
+ESC-50 fold 5 test records: 400
+FSD50K validation records: 393
+Feature count: 93
+Total ESC-50 categories: 50
+FSD50K training categories: 37
+FSD50K validation categories: 29
+
+VALIDATION RESULTS
+-----------------------------------------------------------------
+Feature schema: PASS
+Numeric feature validation: PASS
+Category compatibility: PASS
+ESC target mapping: PASS
+ESC fold counts: PASS
+Duplicate identifier checks: PASS
+Train/test separation: PASS
+FSD train/validation separation: PASS
+Final record counts: PASS
+
+CATEGORY DISTRIBUTION
+-----------------------------------------------------------------
+        category  esc50_train  fsd50k_train  combined_train  esc50_fold5_test  fsd50k_validation
+        airplane           32            44              76                 8                 10
+       breathing           32           213             245                 8                  2
+  brushing_teeth           32            23              55                 8                  0
+     can_opening           32             0              32                 8                  0
+        car_horn           32            38              70                 8                  7
+             cat           32           152             184                 8                 16
+        chainsaw           32             0              32                 8                  0
+  chirping_birds           32           221             253                 8                  4
+    church_bells           32            35              67                 8                  6
+        clapping           32           363             395                 8                 53
+     clock_alarm           32            31              63                 8                  0
+      clock_tick           32             0              32                 8                  0
+        coughing           32           123             155                 8                 21
+             cow           32            12              44                 8                  1
+  crackling_fire           32             0              32                 8                  0
+        crickets           32            55              87                 8                 16
+            crow           32            11              43                 8                  6
+     crying_baby           32            34              66                 8                  2
+             dog           32           207             239                 8                 31
+door_wood_creaks           32             0              32                 8                  0
+ door_wood_knock           32             0              32                 8                  0
+drinking_sipping           32             0              32                 8                  0
+          engine           32           122             154                 8                  4
+       fireworks           32           238             270                 8                 35
+       footsteps           32           191             223                 8                 13
+            frog           32             9              41                 8                  5
+  glass_breaking           32           281             313                 8                 40
+        hand_saw           32             0              32                 8                  0
+      helicopter           32            10              42                 8                  0
+             hen           32             0              32                 8                  0
+         insects           32            45              77                 8                  0
+ keyboard_typing           32           131             163                 8                 18
+        laughing           32           560             592                 8                 21
+     mouse_click           32             0              32                 8                  0
+             pig           32            27              59                 8                  0
+   pouring_water           32             0              32                 8                  0
+            rain           32            92             124                 8                  0
+         rooster           32            14              46                 8                  3
+       sea_waves           32           106             138                 8                 13
+           sheep           32             8              40                 8                  0
+           siren           32            14              46                 8                  3
+        sneezing           32            20              52                 8                  3
+         snoring           32             0              32                 8                  0
+    thunderstorm           32            14              46                 8                  2
+    toilet_flush           32           109             141                 8                 20
+           train           32           121             153                 8                 20
+  vacuum_cleaner           32            30              62                 8                  0
+ washing_machine           32             0              32                 8                  0
+     water_drops           32            69             101                 8                  6
+            wind           32           102             134                 8                 12
+
+OUTPUT FILES
+-----------------------------------------------------------------
+data\processed\experiments\fsd_augmented_v1\combined_train.csv
+data\processed\experiments\fsd_augmented_v1\esc50_fold5_test.csv
+data\processed\experiments\fsd_augmented_v1\fsd50k_validation.csv
+data\processed\experiments\fsd_augmented_v1\category_summary.csv
+
+Original ESC-50 and FSD50K source feature files were not modified.

@@ -1,0 +1,10 @@
+.venv/
+data/raw/
+*.wav
+*.zip
+*.z0*
+__pycache__/
+models/**/*.joblib
+
+data/processed/embeddings/*.partial*.npz
+app_data/

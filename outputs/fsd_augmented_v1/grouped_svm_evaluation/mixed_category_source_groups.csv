@@ -1,0 +1,5 @@
+source_group,source_dataset,source_id,filename,category
+ESC50_131943,ESC50,2-131943-A-38.wav,2-131943-A-38.wav,clock_tick
+ESC50_134049,ESC50,2-134049-A-6.wav,2-134049-A-6.wav,hen
+ESC50_131943,ESC50,3-131943-A-37.wav,3-131943-A-37.wav,clock_alarm
+ESC50_134049,ESC50,3-134049-A-1.wav,3-134049-A-1.wav,rooster

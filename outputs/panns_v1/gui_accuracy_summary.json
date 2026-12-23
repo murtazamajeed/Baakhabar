@@ -1,0 +1,317 @@
+{
+  "overall_heldout": {
+    "ESC-50 test": {
+      "accuracy": 0.8775,
+      "top3_accuracy": 0.9575,
+      "clips": 400
+    },
+    "FSD50K validation": {
+      "accuracy": 0.8931297709923665,
+      "top3_accuracy": 0.9643765903307888,
+      "clips": 393
+    }
+  },
+  "per_class_source": "uploader-level grouped 3-fold CV, out-of-fold predictions (5,475 clips)",
+  "per_class": {
+    "airplane": {
+      "precision": 0.7887323943661971,
+      "recall": 0.7368421052631579,
+      "support": 76,
+      "times_predicted": 71
+    },
+    "breathing": {
+      "precision": 0.8300395256916996,
+      "recall": 0.8571428571428571,
+      "support": 245,
+      "times_predicted": 253
+    },
+    "brushing_teeth": {
+      "precision": 0.9215686274509803,
+      "recall": 0.8545454545454545,
+      "support": 55,
+      "times_predicted": 51
+    },
+    "can_opening": {
+      "precision": 0.7619047619047619,
+      "recall": 1.0,
+      "support": 32,
+      "times_predicted": 42
+    },
+    "car_horn": {
+      "precision": 0.9384615384615385,
+      "recall": 0.8714285714285714,
+      "support": 70,
+      "times_predicted": 65
+    },
+    "cat": {
+      "precision": 0.9107142857142857,
+      "recall": 0.8315217391304348,
+      "support": 184,
+      "times_predicted": 168
+    },
+    "chainsaw": {
+      "precision": 0.9090909090909091,
+      "recall": 0.9375,
+      "support": 32,
+      "times_predicted": 33
+    },
+    "chirping_birds": {
+      "precision": 0.8851063829787233,
+      "recall": 0.8221343873517787,
+      "support": 253,
+      "times_predicted": 235
+    },
+    "church_bells": {
+      "precision": 0.9846153846153847,
+      "recall": 0.9552238805970149,
+      "support": 67,
+      "times_predicted": 65
+    },
+    "clapping": {
+      "precision": 0.9385026737967914,
+      "recall": 0.8886075949367088,
+      "support": 395,
+      "times_predicted": 374
+    },
+    "clock_alarm": {
+      "precision": 0.9365079365079365,
+      "recall": 0.9365079365079365,
+      "support": 63,
+      "times_predicted": 63
+    },
+    "clock_tick": {
+      "precision": 0.875,
+      "recall": 0.875,
+      "support": 32,
+      "times_predicted": 32
+    },
+    "coughing": {
+      "precision": 0.8506493506493507,
+      "recall": 0.8451612903225807,
+      "support": 155,
+      "times_predicted": 154
+    },
+    "cow": {
+      "precision": 0.9555555555555556,
+      "recall": 0.9772727272727273,
+      "support": 44,
+      "times_predicted": 45
+    },
+    "crackling_fire": {
+      "precision": 0.6428571428571429,
+      "recall": 0.84375,
+      "support": 32,
+      "times_predicted": 42
+    },
+    "crickets": {
+      "precision": 0.6979166666666666,
+      "recall": 0.7701149425287356,
+      "support": 87,
+      "times_predicted": 96
+    },
+    "crow": {
+      "precision": 0.8478260869565217,
+      "recall": 0.9069767441860465,
+      "support": 43,
+      "times_predicted": 46
+    },
+    "crying_baby": {
+      "precision": 0.8805970149253731,
+      "recall": 0.8939393939393939,
+      "support": 66,
+      "times_predicted": 67
+    },
+    "dog": {
+      "precision": 0.8983050847457628,
+      "recall": 0.8870292887029289,
+      "support": 239,
+      "times_predicted": 236
+    },
+    "door_wood_creaks": {
+      "precision": 0.627906976744186,
+      "recall": 0.84375,
+      "support": 32,
+      "times_predicted": 43
+    },
+    "door_wood_knock": {
+      "precision": 0.9117647058823529,
+      "recall": 0.96875,
+      "support": 32,
+      "times_predicted": 34
+    },
+    "drinking_sipping": {
+      "precision": 0.7297297297297297,
+      "recall": 0.84375,
+      "support": 32,
+      "times_predicted": 37
+    },
+    "engine": {
+      "precision": 0.7337662337662337,
+      "recall": 0.7337662337662337,
+      "support": 154,
+      "times_predicted": 154
+    },
+    "fireworks": {
+      "precision": 0.9395161290322581,
+      "recall": 0.8629629629629629,
+      "support": 270,
+      "times_predicted": 248
+    },
+    "footsteps": {
+      "precision": 0.8253275109170306,
+      "recall": 0.8475336322869955,
+      "support": 223,
+      "times_predicted": 229
+    },
+    "frog": {
+      "precision": 0.7209302325581395,
+      "recall": 0.7560975609756098,
+      "support": 41,
+      "times_predicted": 43
+    },
+    "glass_breaking": {
+      "precision": 0.9899328859060402,
+      "recall": 0.9424920127795527,
+      "support": 313,
+      "times_predicted": 298
+    },
+    "hand_saw": {
+      "precision": 1.0,
+      "recall": 0.90625,
+      "support": 32,
+      "times_predicted": 29
+    },
+    "helicopter": {
+      "precision": 0.6363636363636364,
+      "recall": 0.6666666666666666,
+      "support": 42,
+      "times_predicted": 44
+    },
+    "hen": {
+      "precision": 0.8285714285714286,
+      "recall": 0.90625,
+      "support": 32,
+      "times_predicted": 35
+    },
+    "insects": {
+      "precision": 0.6233766233766234,
+      "recall": 0.6233766233766234,
+      "support": 77,
+      "times_predicted": 77
+    },
+    "keyboard_typing": {
+      "precision": 0.8303030303030303,
+      "recall": 0.8404907975460123,
+      "support": 163,
+      "times_predicted": 165
+    },
+    "laughing": {
+      "precision": 0.9398625429553265,
+      "recall": 0.9239864864864865,
+      "support": 592,
+      "times_predicted": 582
+    },
+    "mouse_click": {
+      "precision": 0.5333333333333333,
+      "recall": 0.75,
+      "support": 32,
+      "times_predicted": 45
+    },
+    "pig": {
+      "precision": 0.8076923076923077,
+      "recall": 0.711864406779661,
+      "support": 59,
+      "times_predicted": 52
+    },
+    "pouring_water": {
+      "precision": 0.8611111111111112,
+      "recall": 0.96875,
+      "support": 32,
+      "times_predicted": 36
+    },
+    "rain": {
+      "precision": 0.8925619834710744,
+      "recall": 0.8709677419354839,
+      "support": 124,
+      "times_predicted": 121
+    },
+    "rooster": {
+      "precision": 1.0,
+      "recall": 0.9782608695652174,
+      "support": 46,
+      "times_predicted": 45
+    },
+    "sea_waves": {
+      "precision": 0.9166666666666666,
+      "recall": 0.8768115942028986,
+      "support": 138,
+      "times_predicted": 132
+    },
+    "sheep": {
+      "precision": 0.8636363636363636,
+      "recall": 0.95,
+      "support": 40,
+      "times_predicted": 44
+    },
+    "siren": {
+      "precision": 0.8541666666666666,
+      "recall": 0.8913043478260869,
+      "support": 46,
+      "times_predicted": 48
+    },
+    "sneezing": {
+      "precision": 0.9245283018867925,
+      "recall": 0.9423076923076923,
+      "support": 52,
+      "times_predicted": 53
+    },
+    "snoring": {
+      "precision": 0.6666666666666666,
+      "recall": 0.875,
+      "support": 32,
+      "times_predicted": 42
+    },
+    "thunderstorm": {
+      "precision": 0.7678571428571429,
+      "recall": 0.9347826086956522,
+      "support": 46,
+      "times_predicted": 56
+    },
+    "toilet_flush": {
+      "precision": 0.9928057553956835,
+      "recall": 0.9787234042553191,
+      "support": 141,
+      "times_predicted": 139
+    },
+    "train": {
+      "precision": 0.8028169014084507,
+      "recall": 0.7450980392156863,
+      "support": 153,
+      "times_predicted": 142
+    },
+    "vacuum_cleaner": {
+      "precision": 0.684931506849315,
+      "recall": 0.8064516129032258,
+      "support": 62,
+      "times_predicted": 73
+    },
+    "washing_machine": {
+      "precision": 0.5526315789473685,
+      "recall": 0.65625,
+      "support": 32,
+      "times_predicted": 38
+    },
+    "water_drops": {
+      "precision": 0.81,
+      "recall": 0.801980198019802,
+      "support": 101,
+      "times_predicted": 100
+    },
+    "wind": {
+      "precision": 0.6209150326797386,
+      "recall": 0.7089552238805971,
+      "support": 134,
+      "times_predicted": 153
+    }
+  }
+}

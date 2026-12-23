@@ -1,0 +1,16 @@
+true,predicted,count
+wind,airplane,3
+drinking_sipping,pig,3
+frog,crow,2
+helicopter,engine,2
+wind,train,2
+washing_machine,engine,2
+helicopter,airplane,2
+airplane,wind,2
+door_wood_knock,footsteps,2
+water_drops,drinking_sipping,2
+pig,laughing,1
+pig,dog,1
+pig,drinking_sipping,1
+pig,mouse_click,1
+pig,snoring,1

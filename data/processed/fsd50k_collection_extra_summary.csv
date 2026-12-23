@@ -1,0 +1,14 @@
+category,train_count,validation_count,total
+brushing_teeth,25,0,25
+brushing_teeth,25,0,25
+chainsaw,0,0,0
+clock_alarm,34,0,34
+cow,19,2,21
+crickets,107,22,129
+crying_baby,41,3,44
+helicopter,16,0,16
+pig,39,0,39
+rooster,19,3,22
+sheep,17,3,20
+snoring,0,0,0
+vacuum_cleaner,34,0,34

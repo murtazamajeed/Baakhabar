@@ -1,0 +1,16 @@
+SOUNDSENSE AI - FINAL HELD-OUT EVALUATION
+=================================================================
+Final model: models/final/soundsense_final_svm.joblib
+Model selection used grouped CV only, not these sets.
+Caveat: these sets were viewed once before in evaluate_tuned_svm.py.
+Reference model = original C=1 config, retrained here for context.
+macro_f1_supported_classes: averaged over classes present in that set.
+macro_f1_all50: averaged over all 50 classes (absent classes = 0).
+
+                          eval_set                     model  records  accuracy  balanced_accuracy  macro_f1_supported_classes  macro_f1_all50  weighted_f1
+                  ESC50_fold5_test             final_svm_C30      400    0.4475             0.4475                      0.4328          0.4328       0.4328
+ESC50_fold5_test_no_source_overlap             final_svm_C30      397    0.4458             0.4458                      0.4321          0.4321       0.4313
+                  ESC50_fold5_test reference_original_svm_C1      400    0.4700             0.4700                      0.4562          0.4562       0.4562
+ESC50_fold5_test_no_source_overlap reference_original_svm_C1      397    0.4685             0.4692                      0.4563          0.4563       0.4552
+                 FSD50K_validation             final_svm_C30      393    0.5165             0.3926                      0.3885          0.2253       0.5462
+                 FSD50K_validation reference_original_svm_C1      393    0.4529             0.3404                      0.3371          0.1955       0.4925

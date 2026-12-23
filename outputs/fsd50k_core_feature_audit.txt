@@ -1,0 +1,86 @@
+FSD50K CORE FEATURE AUDIT
+=========================
+
+TRAIN
+Rows: 3875
+Features: 93
+Categories: 37
+airplane: 44
+breathing: 213
+brushing_teeth: 23
+car_horn: 38
+cat: 152
+chirping_birds: 221
+church_bells: 35
+clapping: 363
+clock_alarm: 31
+coughing: 123
+cow: 12
+crickets: 55
+crow: 11
+crying_baby: 34
+dog: 207
+engine: 122
+fireworks: 238
+footsteps: 191
+frog: 9
+glass_breaking: 281
+helicopter: 10
+insects: 45
+keyboard_typing: 131
+laughing: 560
+pig: 27
+rain: 92
+rooster: 14
+sea_waves: 106
+sheep: 8
+siren: 14
+sneezing: 20
+thunderstorm: 14
+toilet_flush: 109
+train: 121
+vacuum_cleaner: 30
+water_drops: 69
+wind: 102
+
+Errors:
+None
+
+VALIDATION
+Rows: 393
+Features: 93
+Categories: 29
+airplane: 10
+breathing: 2
+car_horn: 7
+cat: 16
+chirping_birds: 4
+church_bells: 6
+clapping: 53
+coughing: 21
+cow: 1
+crickets: 16
+crow: 6
+crying_baby: 2
+dog: 31
+engine: 4
+fireworks: 35
+footsteps: 13
+frog: 5
+glass_breaking: 40
+keyboard_typing: 18
+laughing: 21
+rooster: 3
+sea_waves: 13
+siren: 3
+sneezing: 3
+thunderstorm: 2
+toilet_flush: 20
+train: 20
+water_drops: 6
+wind: 12
+
+Errors:
+None
+
+FINAL RESULT: PASSED

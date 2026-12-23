@@ -1,0 +1,19 @@
+SOUNDSENSE AI - GROUP LEAKAGE AUDIT
+=================================================================
+Training records: 5475
+Unique source groups: 5091
+Repeated source groups: 265
+Groups with multiple categories: 2
+CV folds: 3
+Insufficient strata: 0
+
+Group strategy:
+ESC50 recordings with the same Freesound ID stay together.
+FSD50K recordings are grouped by clip ID.
+StratifiedGroupKFold maintains non-overlapping groups.
+
+No model training or model replacement was performed.
+
+Fold assignments: outputs\fsd_augmented_v1\grouped_cv_fold_assignments.csv
+
+Audit result: PASS

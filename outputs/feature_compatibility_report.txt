@@ -1,0 +1,16 @@
+SOUNDSENSE AI FEATURE COMPATIBILITY REPORT
+==========================================
+ESC-50 training: 1600
+FSD50K training: 3875
+Combined training: 5475
+ESC-50 test: 400
+FSD50K validation: 393
+ESC-50 categories: 50
+FSD50K training categories: 37
+FSD50K validation categories: 29
+FSD50K categories without validation: ['brushing_teeth', 'clock_alarm', 'helicopter', 'insects', 'pig', 'rain', 'sheep', 'vacuum_cleaner']
+
+ERRORS:
+None
+
+FINAL STATUS: PASS

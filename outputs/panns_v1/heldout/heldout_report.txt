@@ -1,0 +1,14 @@
+SOUNDSENSE AI - HELD-OUT EVALUATION: PANNs MODEL
+======================================================================
+Final model: models/final/soundsense_panns_lr.joblib
+Selected with grouped CV only; these sets not used for selection.
+macro_f1_supported_classes: over classes present in that set.
+macro_f1_all50: over all 50 classes (absent classes count as 0).
+
+                          eval_set                    model  records  accuracy  balanced_accuracy  macro_f1_supported_classes  macro_f1_all50  weighted_f1  top3_accuracy  ece_top1
+                  ESC50_fold5_test           panns_lr_final      400    0.8775             0.8775                      0.8751          0.8751       0.8751         0.9575    0.0314
+                  ESC50_fold5_test reference_93feat_svm_C30      400    0.4475             0.4475                      0.4328          0.4328       0.4328            NaN       NaN
+ESC50_fold5_test_no_source_overlap           panns_lr_final      397    0.8766             0.8775                      0.8751          0.8751       0.8741         0.9572    0.0317
+ESC50_fold5_test_no_source_overlap reference_93feat_svm_C30      397    0.4458             0.4458                      0.4321          0.4321       0.4313            NaN       NaN
+                 FSD50K_validation           panns_lr_final      393    0.8931             0.8758                      0.8580          0.4976       0.9040         0.9644    0.0497
+                 FSD50K_validation reference_93feat_svm_C30      393    0.5165             0.3926                      0.3885          0.2253       0.5462            NaN       NaN

@@ -1,0 +1,11 @@
+SOUNDSENSE AI - FSD50K FEATURE EXTRACTION
+=========================================
+Sample rate: 22050
+Temporal segments: 3
+Features per recording: 93
+Training recordings: 3875
+Validation recordings: 393
+Total recordings: 4268
+Status: SUCCESS
+Training output: data\processed\fsd50k_core_pp_train_features_93.csv
+Validation output: data\processed\fsd50k_core_pp_val_features_93.csv

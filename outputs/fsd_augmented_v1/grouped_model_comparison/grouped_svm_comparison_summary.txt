@@ -1,0 +1,41 @@
+SOUNDSENSE AI - GROUP-AWARE SVM MODEL COMPARISON
+=================================================================
+
+Protocol:
+Same saved group-aware folds for every model.
+Source-group overlap: 0
+No ESC50 fold-5 or FSD50K validation data used.
+No existing model overwritten.
+
+Overall comparison:
+                      model  records  accuracy  macro_f1_all50  balanced_accuracy  equal_domain_macro_f1
+      tuned_domain_balanced     5475  0.585571        0.468028           0.441024               0.467043
+tuned_class_domain_balanced     5475  0.584110        0.466743           0.440287               0.466169
+                  tuned_svm     5475  0.585388        0.466957           0.439457               0.466059
+               original_svm     5475  0.505753        0.423992           0.446300               0.423750
+
+Domain comparison:
+                      model domain  records  supported_categories  accuracy  macro_f1_supported_classes  macro_f1_all50  balanced_accuracy  outside_domain_prediction_rate
+               original_svm  ESC50     1600                    50  0.429375                    0.423054        0.423054           0.429375                        0.000000
+               original_svm FSD50K     3875                    37  0.537290                    0.424446        0.314090           0.441613                        0.059355
+                  tuned_svm  ESC50     1600                    50  0.446875                    0.437995        0.437995           0.446875                        0.000000
+                  tuned_svm FSD50K     3875                    37  0.642581                    0.494123        0.365651           0.473572                        0.016000
+      tuned_domain_balanced  ESC50     1600                    50  0.450625                    0.441035        0.441035           0.450625                        0.000000
+      tuned_domain_balanced FSD50K     3875                    37  0.641290                    0.493051        0.364858           0.473041                        0.016774
+tuned_class_domain_balanced  ESC50     1600                    50  0.449375                    0.440268        0.440268           0.449375                        0.000000
+tuned_class_domain_balanced FSD50K     3875                    37  0.639742                    0.492070        0.364132           0.472721                        0.016516
+
+Fold metrics:
+                      model  fold  records  accuracy  macro_f1_all50  balanced_accuracy
+               original_svm     1     1825  0.507945        0.428437           0.455808
+               original_svm     2     1825  0.503562        0.422127           0.451717
+               original_svm     3     1825  0.505753        0.415928           0.431714
+                  tuned_svm     1     1825  0.581370        0.463985           0.440145
+                  tuned_svm     2     1825  0.584110        0.469584           0.446256
+                  tuned_svm     3     1825  0.590685        0.460591           0.432194
+      tuned_domain_balanced     1     1825  0.581918        0.460032           0.437954
+      tuned_domain_balanced     2     1825  0.585753        0.475577           0.452375
+      tuned_domain_balanced     3     1825  0.589041        0.460604           0.432796
+tuned_class_domain_balanced     1     1825  0.580274        0.461943           0.439102
+tuned_class_domain_balanced     2     1825  0.583562        0.471229           0.449321
+tuned_class_domain_balanced     3     1825  0.588493        0.460617           0.432791
