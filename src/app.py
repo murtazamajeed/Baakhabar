@@ -29,6 +29,7 @@ from baakhabar_panns import (  # noqa: E402
     BACKGROUND_GROUPS, WIND_HIGHPASS_HZ, apply_ignore,
 )
 from baakhabar_panns import backend, model_name  # noqa: E402
+from baakhabar_extra import UNKNOWN  # noqa: E402
 
 BG = "#f3f6fa"
 CARD = "white"
@@ -613,6 +614,8 @@ class BaakhabarApp:
                 r"^\s+\d+\.\s+(\S+)\s+([\d.]+)%", out, re.M)]
             if not ranking:
                 ranking = [(match.group(1).strip(), 1.0)]
+            if match.group(1).startswith("UNKNOWN"):
+                ranking.insert(0, (UNKNOWN, 0.0))
             self.root.after(0, self.show_success, ranking, audio_path)
         except subprocess.TimeoutExpired:
             self.root.after(0, self.show_error,
@@ -649,6 +652,14 @@ class BaakhabarApp:
             self.acc_label.config(text="")
             return None
         category, conf = kept[0]
+        if category == UNKNOWN:
+            guess, p = kept[1]
+            self.result_label.config(text="Unknown sound")
+            self.prob_label.config(
+                text=f"Closest guess: {pretty(guess)} ({p:.0%})" + ign_note)
+            self.set_image(self.result_img, "?")
+            self.acc_label.config(text="")
+            return category, conf
         self.result_label.config(text=pretty(category))
         self.prob_label.config(text="\n".join(
             f"{i}. {pretty(n)}  {p:.1%}" for i, (n, p) in

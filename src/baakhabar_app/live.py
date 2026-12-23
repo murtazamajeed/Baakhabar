@@ -167,7 +167,10 @@ class LiveSession:
                         fifty = [dict(f) for f, _, _ in recent]
                         avg = {c: float(np.mean([d[c] for d in fifty]))
                                for c in fifty[-1]}
-                        extra = {n: float(np.mean([e.get(n, 0.0) for _, e, _ in recent]))
+                        # A taught sound is only listed in windows where it
+                        # matched: do not count the others as zero.
+                        extra = {n: float(np.mean([e[n] for _, e, _ in recent
+                                                   if n in e]))
                                  for n in recent[-1][1]}
                         r["ranking"] = merge(
                             sorted(avg.items(), key=lambda kv: -kv[1]), extra,

@@ -6,10 +6,12 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from baakhabar_panns import MN40_CHECKPOINT  # noqa: E402
+from baakhabar_panns import LABELS_CSV, MN40_CHECKPOINT  # noqa: E402
 
 URL = ("https://github.com/fschmid56/EfficientAT/releases/download/v0.0.1/"
        "mn40_as_ext_mAP_487.pt")
+LABELS_URL = ("https://storage.googleapis.com/us_audioset/youtube_corpus/"
+              "v1/csv/class_labels_indices.csv")
 SHA256 = "ef631a07d8de8c706e66a9425925af50e0e00d634ff39c08f82d5bc1b6fe431a"
 
 
@@ -22,6 +24,13 @@ def sha256(path):
 
 
 def main():
+    # panns_inference needs this label list and cannot fetch it on Windows
+    if not LABELS_CSV.is_file():
+        LABELS_CSV.parent.mkdir(parents=True, exist_ok=True)
+        part = LABELS_CSV.with_suffix(".part")
+        urllib.request.urlretrieve(LABELS_URL, part)
+        part.replace(LABELS_CSV)
+        print(f"Installed: {LABELS_CSV}")
     if MN40_CHECKPOINT.is_file() and sha256(MN40_CHECKPOINT) == SHA256:
         print(f"Already installed: {MN40_CHECKPOINT}")
         return

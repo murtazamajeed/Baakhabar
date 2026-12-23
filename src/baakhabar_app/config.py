@@ -47,6 +47,21 @@ DEFAULT_SETTINGS = {
 }
 
 
+def _valid(key, value):
+    """True if a stored value has the same kind of type as the default."""
+    default = DEFAULT_SETTINGS[key]
+    if default is None:             # microphone number
+        return value is None or type(value) is int
+    if isinstance(default, bool):
+        return isinstance(value, bool)
+    if isinstance(default, (int, float)):
+        return type(value) in (int, float)
+    if isinstance(default, list):
+        return (isinstance(value, list)
+                and all(isinstance(x, str) for x in value))
+    return isinstance(value, type(default))
+
+
 class Settings:
     """Thread-safe JSON settings with defaults for missing keys."""
 
@@ -61,13 +76,13 @@ class Settings:
             stored = json.loads(self.path.read_text(encoding="utf-8"))
             if isinstance(stored, dict):
                 for k, v in stored.items():
-                    if k in DEFAULT_SETTINGS:
+                    if k in DEFAULT_SETTINGS and _valid(k, v):
                         self._data[k] = v
                 # Settings saved before alerts_version 2: add the new alerts.
                 if ("alert_categories" in stored
                         and "alerts_version" not in stored):
                     self._data["alert_categories"] = sorted(
-                        set(stored["alert_categories"])
+                        set(self._data["alert_categories"])
                         | set(DEFAULT_SETTINGS["alert_categories"]))
         except (OSError, ValueError):
             pass

@@ -14,6 +14,19 @@ from ..feedback import save_correction
 from ..report import daily_report
 
 
+def save_file(parent, write):
+    """Run write(); tell the user if the file cannot be written."""
+    try:
+        write()
+    except OSError as exc:
+        QMessageBox.warning(
+            parent, "Could not save",
+            f"{exc}\n\nIf the file is open in another program, close it "
+            "and try again.")
+        return False
+    return True
+
+
 def teach_sound(parent, app, audio, highpass_hz=None):
     """Ask for a name and store `audio` (32 kHz mono) as examples of it."""
     known = [pretty(n) for n in app.engine.custom.counts()]
@@ -163,10 +176,13 @@ class ReportDialog(QDialog):
             str(config.EXPORTS_DIR / f"report_{day}.csv"), "*.csv")
         if not path:
             return
-        with open(path, "w", newline="", encoding="utf-8") as f:
-            w = csv.writer(f)
-            w.writerow(self.COLS)
-            for s in self.table_data:
-                w.writerow([pretty(s["sound"]), s["times"], s["first"],
-                            s["last"], s["alerts"]])
-        self.app.toast("Report exported")
+        def write():
+            with open(path, "w", newline="", encoding="utf-8") as f:
+                w = csv.writer(f)
+                w.writerow(self.COLS)
+                for s in self.table_data:
+                    w.writerow([pretty(s["sound"]), s["times"], s["first"],
+                                s["last"], s["alerts"]])
+
+        if save_file(self, write):
+            self.app.toast("Report exported")

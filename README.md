@@ -8,7 +8,7 @@ StandardScaler + Logistic Regression (C=0.03, balanced), trained on
 ESC-50 folds 1-4 plus a quality-controlled FSD50K subset (5,475 clips).
 **Baseline:** 93 hand-crafted features + RBF SVM.
 
-Research prototype: closed-set (always answers one of the 50 classes),
+Research prototype: says "unknown" for many sounds it was not trained on,
 single dominant sound per window.
 
 ## The app's model: MN40 (recommended)
@@ -20,8 +20,7 @@ new libraries are needed:
 
 ```powershell
 pip install -r requirements.txt
-# the label file from "PANNs setup" below is still needed
-python src/download_mn40.py          # 274 MB, once
+python src/download_mn40.py          # label file + 274 MB weights, once
 python src/baakhabar_gui.py
 ```
 
@@ -157,8 +156,8 @@ Honest notes:
 
 ## Known limitations
 
-- Closed-set: a sound outside the 50 categories is still mapped to the
-  closest one (usually with lower probability).
+- Unknown-sound detection catches only part of the unfamiliar sounds; the
+  rest are still mapped to the closest category.
 - Single-label: with overlapping sounds the dominant one is reported.
 - The live detector has a simple silence gate (RMS < 0.003) and averages
   the last 2 windows; it has not been evaluated on real-room recordings.

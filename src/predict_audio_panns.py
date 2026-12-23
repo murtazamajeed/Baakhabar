@@ -74,7 +74,7 @@ def main():
         if args.highpass > 0:
             audio = highpass(audio, PANNS_SR, args.highpass)
 
-        ranking = embedder.rank(model, audio)[:k]
+        ranking = embedder.rank(model, audio)
 
         print("\n========== AUDIO INFORMATION ==========")
         print("File:", path.name)
@@ -84,10 +84,11 @@ def main():
 
         print("\n========== PREDICTION RESULT ==========")
         if ranking[0][0] == UNKNOWN:
-            ranking = ranking[1:]
+            ranking = ranking[1:][:k]
             print("Predicted category: UNKNOWN to this application")
             print("Closest guess:", ranking[0][0], f"{ranking[0][1]:.1%}")
         else:
+            ranking = ranking[:k]
             print("Predicted category:", ranking[0][0])
             print("Probability:",
                   f"{ranking[0][1]:.1%}{label(ranking[0][1])}")

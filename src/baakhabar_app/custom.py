@@ -1,6 +1,7 @@
 """Sounds the user taught the app: a few example embeddings per name."""
 
 import threading
+import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -35,8 +36,15 @@ class CustomSounds:
             with np.load(self.path, allow_pickle=False) as d:
                 self._names = [str(n) for n in d["names"]]
                 self._emb = d["embeddings"].astype(np.float32)
-        except (OSError, ValueError, KeyError):
+        except FileNotFoundError:
             pass
+        except (OSError, ValueError, KeyError, EOFError, zipfile.BadZipFile):
+            # damaged file: keep a copy and start with no taught sounds
+            self._names, self._emb = [], None
+            try:
+                self.path.replace(self.path.with_suffix(".damaged"))
+            except OSError:
+                pass
 
     def _save(self):
         self.path.parent.mkdir(parents=True, exist_ok=True)

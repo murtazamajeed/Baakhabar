@@ -183,14 +183,21 @@ def main():
     except ImportError:
         print("sounddevice is not installed. Run:  pip install sounddevice")
         return 1
+    except OSError as error:
+        print("The audio system could not be loaded:", error)
+        return 1
 
     if args.list_devices:
         print(sd.query_devices())
         return 0
 
     print("Loading model...")
-    detector = LiveDetector(args.device, args.window, args.hop, args.smooth,
-                            args.top, args.model)
+    try:
+        detector = LiveDetector(args.device, args.window, args.hop,
+                                args.smooth, max(args.top, 1), args.model)
+    except Exception as error:
+        print("Could not start:", error)
+        return 1
     if args.highpass > 0:
         detector.highpass_hz = args.highpass
 
@@ -232,6 +239,9 @@ def main():
         detector.run(show, stop)
     except KeyboardInterrupt:
         print("\nStopped.")
+    except Exception as error:
+        print("\nMicrophone error:", error)
+        return 1
     finally:
         stop.set()
         if log_file:

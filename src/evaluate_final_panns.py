@@ -26,7 +26,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from evaluate_final_svm import esc_source_id, metrics  # noqa: E402
 from compare_panns_models import expected_calibration_error  # noqa: E402
 from baakhabar_features import FEATURE_NAMES  # noqa: E402
-from baakhabar_panns import load_classifier, load_embeddings  # noqa: E402
+from baakhabar_panns import (  # noqa: E402
+    FINAL_MODEL, load_classifier, load_embeddings)
 
 warnings.filterwarnings("ignore", category=UserWarning)
 
@@ -42,7 +43,8 @@ OUT_DIR = ROOT / "outputs" / "panns_v1" / "heldout"
 
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    final = load_classifier()
+    # always the CNN14 model: these embeddings are CNN14's
+    final = load_classifier(FINAL_MODEL)
     labels = [str(c) for c in final.classes_]
 
     train = pd.read_csv(TRAIN_PATH)
