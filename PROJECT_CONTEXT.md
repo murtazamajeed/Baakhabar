@@ -33,10 +33,20 @@ Tkinter app's unknown-sound display.
 2. Choose a license. ESC-50 is for non-commercial use.
 3. Later, once sound is solid: camera access and naming the objects seen.
 
-## Pending: supervisor's suggestions (not started)
-- Try a model from Hugging Face.
-- Use a lighter-weight model (compare accuracy, size and speed).
-- Train on a Kaggle GPU.
+## Supervisor's suggestions
+- **Lighter model: compared, not switched.** Same recipe for each (logistic
+  regression on 2,479 clean ESC-50 and FSD50K clips, no noisy copies), so the
+  figures differ from the app's. Speed is for a 5 s clip on 2 server CPU cores.
+
+  | Model | Parameters | ESC-50 test (400) | FSD50K (393) | Time |
+  |---|---|---|---|---|
+  | mn10_as | 4.9 M | 91.5% | 80.7% | 33 ms |
+  | mn20_as | 17.9 M | 94.8% | 87.0% | 39 ms |
+  | mn40_as_ext | 68.4 M | 95.5% | 89.8% | 90 ms |
+
+  Not measured: noisy or microphone audio, the extra sounds.
+- Hugging Face model: not started (the site was blocked where this was done).
+- Kaggle GPU training: not started (needs the owner's Kaggle account).
 
 ## Log
 - 2026-12-23: project published as Baakhabar (renamed from SoundSense AI).
