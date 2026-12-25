@@ -1,4 +1,4 @@
-"""Settings page: General, Alerts, Sounds and About."""
+"""Settings page: General, Alerts, Taught and About (with model results)."""
 
 import os
 import subprocess
@@ -6,13 +6,14 @@ import sys
 
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QDoubleSpinBox,
                                QFormLayout, QGridLayout, QHBoxLayout,
-                               QLineEdit, QListWidget, QMessageBox,
+                               QMessageBox,
                                QPushButton, QScrollArea, QSpinBox, QTabWidget,
                                QVBoxLayout, QWidget)
 
 from .. import APP_NAME, APP_VERSION, config
 from ..config import pretty
 from ..live import list_input_devices
+from .page_stats import StatsPage
 from .widgets import card, label
 from baakhabar_panns import model_name
 
@@ -115,22 +116,13 @@ class SettingsPage(QWidget):
         lay.addWidget(c)
         lay.addStretch(1)
 
-        # ---- sounds
-        lay = self._tab(tabs, "Sounds")
+        # ---- taught sounds
+        lay = self._tab(tabs, "Taught")
         t_card, tl = card("Sounds you taught")
         self.taught = QVBoxLayout()
         tl.addLayout(self.taught)
         lay.addWidget(t_card)
-        a_card, al = card("All sounds")
-        search = QLineEdit()
-        search.setPlaceholderText("Search a sound...")
-        al.addWidget(search)
-        self.sound_list = QListWidget()
-        self.sound_list.setMinimumHeight(260)
-        self.sound_list.addItems(sorted(pretty(x) for x in self.app.classes()))
-        search.textChanged.connect(self._filter_sounds)
-        al.addWidget(self.sound_list)
-        lay.addWidget(a_card)
+        lay.addStretch(1)
 
         # ---- about
         lay = self._tab(tabs, "About")
@@ -143,7 +135,6 @@ class SettingsPage(QWidget):
                 f"Developed by {who}" if who else "",
                 f"Model: {model_name()} (pretrained on AudioSet) with "
                 "Logistic Regression.",
-                self.app.headline_text(),
                 "Data: ESC-50 (K. J. Piczak, CC BY-NC 3.0), FSD50K "
                 "(E. Fonseca et al., Creative Commons), PANNs (Q. Kong et "
                 "al.). Photo credits: assets/category_images/credits.csv",
@@ -152,13 +143,8 @@ class SettingsPage(QWidget):
             if text:
                 cl.addWidget(label(text, None, wrap=True))
         lay.addWidget(c)
+        lay.addWidget(StatsPage(self.app))
         lay.addStretch(1)
-
-    def _filter_sounds(self, text):
-        text = text.strip().lower()
-        for i in range(self.sound_list.count()):
-            item = self.sound_list.item(i)
-            item.setHidden(text not in item.text().lower())
 
     # ---------------------------------------------------------- helpers
     def _dspin(self, lo, hi, step, key, suffix, decimals=1):

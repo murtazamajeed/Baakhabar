@@ -8,7 +8,7 @@ import pyqtgraph as pg
 from PySide6.QtCore import (QObject, QPointF, QRectF, QRunnable, QSize, Qt,
                             QTimer, Signal)
 from PySide6.QtGui import QColor, QFont, QPainter, QPixmap
-from PySide6.QtWidgets import (QFrame,
+from PySide6.QtWidgets import (QSizePolicy, QFrame,
                                QLabel, QToolTip, QVBoxLayout,
                                QWidget)
 
@@ -453,3 +453,83 @@ class AudioPlayer(QObject):
         self.positionChanged.emit(pos)
         if pos >= self.duration - 1e-3:
             self.stop()
+
+
+class StatCard(QFrame):
+    def __init__(self, title, value="--", sub="", accent=None,
+                 accent_role=None):
+        super().__init__()
+        self.setObjectName("Card")
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(18, 14, 18, 14)
+        lay.setSpacing(2)
+        t = label(title.upper(), "CardTitle")
+        self.value = label(value, "StatValue")
+        self.accent_role = accent_role
+        if accent_role:
+            accent = pal()[accent_role]
+        if accent:
+            self.value.setStyleSheet(f"color: {accent};")
+        self.sub = label(sub, "StatSub", wrap=True)
+        lay.addWidget(t)
+        lay.addWidget(self.value)
+        lay.addWidget(self.sub)
+
+    def apply_theme(self):
+        if self.accent_role:
+            self.value.setStyleSheet(f"color: {pal()[self.accent_role]};")
+
+    def set(self, value, sub=None):
+        self.value.setText(value)
+        if sub is not None:
+            self.sub.setText(sub)
+
+
+class TopBars(QWidget):
+    """Horizontal probability bars: [(category, probability), ...]."""
+
+    def __init__(self, rows=5, row_height=30, label_width=150):
+        super().__init__()
+        self.items = []
+        self.rows = rows
+        self.row_h = row_height
+        self.label_w = label_width
+        self.setMinimumHeight(rows * row_height + 4)
+        self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
+
+    def set_items(self, items):
+        self.items = list(items)[: self.rows]
+        self.update()
+
+    def paintEvent(self, _):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing)
+        c = pal()
+        w = self.width()
+        bar_x = self.label_w
+        bar_w = max(40, w - self.label_w - 64)
+        for i in range(self.rows):
+            y = i * self.row_h + 4
+            p.setPen(Qt.NoPen)
+            p.setBrush(QColor(c["card_alt"]))
+            p.drawRoundedRect(QRectF(bar_x, y + 6, bar_w, self.row_h - 14),
+                              6, 6)
+            if i >= len(self.items):
+                continue
+            name, prob = self.items[i]
+            color = QColor(c["accent"] if i == 0 else theme.color_for(name))
+            if i:
+                color.setAlpha(170)
+            p.setBrush(color)
+            p.drawRoundedRect(QRectF(bar_x, y + 6,
+                                     max(4, bar_w * float(prob)),
+                                     self.row_h - 14), 6, 6)
+            p.setPen(QColor(c["text"]))
+            f = QFont(self.font())
+            f.setBold(i == 0)
+            p.setFont(f)
+            p.drawText(QRectF(0, y, self.label_w - 10, self.row_h - 2),
+                       Qt.AlignVCenter | Qt.AlignLeft, pretty(name))
+            p.setPen(QColor(c["muted"] if i else c["text"]))
+            p.drawText(QRectF(bar_x + bar_w + 8, y, 56, self.row_h - 2),
+                       Qt.AlignVCenter | Qt.AlignLeft, f"{prob:.1%}")
