@@ -271,6 +271,11 @@ clips of the 50 categories, the app says it is unknown to this application
   and 0.3%. Sounds vary, so some match much worse. Forget them in Settings.
 - **Wrong answer?** saves the clip and the right name in
   `app_data/corrections/`. Nothing is retrained automatically.
+- **Alert limit for extra sounds (MN40):** they alert from a score of 0.2,
+  where they are also shown (was 0.6). Replayed on 1,227 recorded clips: clips
+  with an alert-type sound raising an alert went from 236 to 260 of 325, and
+  false alerts from 9 to 12 of 902. The same clips were used to choose the
+  limit, and microphone audio was not tested.
 - **Screen flash alert** (Settings, off by default) shows the sound's name full
   screen, changing colour slowly.
 - **Daily report** (History) lists what was logged on a day. "Times heard"

@@ -236,7 +236,9 @@ class LivePage(QWidget):
             self.alerts.quiet()
             self._show_none("Quiet", "No sound right now.")
             return
-        fired = self.alerts.new_alerts(r["ranking"], self.app.threshold())
+        fired = self.alerts.new_alerts(
+            r["ranking"], self.app.threshold(),
+            base=set(self.app.engine.classes or ()))
         for name, p in fired:
             self._log(r["time"], name, p, True)
             self._raise_alert(name, p)

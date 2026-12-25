@@ -171,9 +171,12 @@ TAUGHT = "my_"      # names of sounds the user taught; no AudioSet label has it
 # same recordings (ESC-50 test, FSD50K clips).
 PROFILES = {
     "cnn14": dict(EXTRA_MIN=0.5, UNKNOWN_BELOW=0.83, SURE_SIMILARITY=0.84,
-                  SURE_PROBABILITY=0.9, INSTRUMENT_MIN=0.2),
+                  SURE_PROBABILITY=0.9, INSTRUMENT_MIN=0.2,
+                  EXTRA_ALERT_MIN=None),
     "mn40": dict(EXTRA_MIN=0.2, UNKNOWN_BELOW=0.57, SURE_SIMILARITY=0.6,
-                 SURE_PROBABILITY=0.5, INSTRUMENT_MIN=0.15),
+                 SURE_PROBABILITY=0.5, INSTRUMENT_MIN=0.15,
+                  # measured on 1,227 clips; see README
+                  EXTRA_ALERT_MIN=0.2),
 }
 
 

@@ -28,13 +28,10 @@ Not tested by the developer assistant: Windows, a real microphone, and the
 Tkinter app's unknown-sound display.
 
 ## Open work
-1. **Alerts with MN40:** extra sounds (police, ambulance and others) show from a
-   score of 0.2, but alerts need 0.6, so a sound can be shown without an
-   alert. Measure false alerts on test recordings before changing the limits.
-2. Weak sounds reported in real use: single-rotor helicopter, washing machine,
+1. Weak sounds reported in real use: single-rotor helicopter, washing machine,
    rain confused with train. Wrongly heard clips are needed.
-3. Choose a license. ESC-50 is for non-commercial use.
-4. Later, once sound is solid: camera access and naming the objects seen.
+2. Choose a license. ESC-50 is for non-commercial use.
+3. Later, once sound is solid: camera access and naming the objects seen.
 
 ## Pending: supervisor's suggestions (not started)
 - Try a model from Hugging Face.
@@ -50,3 +47,5 @@ Tkinter app's unknown-sound display.
   results under About (branch `feat/simple-ui`).
 - 2026-12-26: confusion matrix removed; microphone and file joined on the
   Listen screen; dark/light button at the top.
+- 2026-12-26: MN40 extra sounds now alert from 0.2 (was 0.6), the score at
+  which they are shown.
