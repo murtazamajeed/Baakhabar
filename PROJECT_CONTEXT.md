@@ -36,6 +36,12 @@ Tkinter app's unknown-sound display.
 3. Choose a license. ESC-50 is for non-commercial use.
 4. Later, once sound is solid: camera access and naming the objects seen.
 
+## Pending: supervisor's suggestions (not started)
+- Try a model from Hugging Face.
+- Use a lighter-weight model (compare accuracy, size and speed).
+- Train on a Kaggle GPU.
+
 ## Log
 - 2026-12-23: project published as Baakhabar (renamed from SoundSense AI).
   Code review and fixes in pull request #1.
+- 2026-12-25: set up on Windows laptop with CNN14; MN40 weights download in progress.
