@@ -1,4 +1,4 @@
-"""File page: open a recording, play it and identify the sound."""
+"""File view: open a recording, play it and identify the sound."""
 
 import html
 from pathlib import Path
@@ -17,7 +17,7 @@ from baakhabar_panns import PANNS_SR, load_audio_file, model_name
 from .dialogs import save_file, teach_sound, wrong_answer
 from ..engine import file_info, filter_ranking
 from ..spectrogram import envelope
-from .widgets import (AudioPlayer, DropZone, PhotoView, Task, TimelineBar,
+from .widgets import (AudioPlayer, PhotoView, Task, TimelineBar,
                       WaveformView, card, label)
 
 AUDIO_FILTER = "Audio files (*.wav *.mp3 *.flac *.ogg);;All files (*.*)"
@@ -43,8 +43,6 @@ def load_for_display(path):
 
 
 class AnalyzePage(QWidget):
-    title = "File"
-
     def __init__(self, app):
         super().__init__()
         self.app = app                       # MainWindow (engine, settings…)
@@ -58,7 +56,6 @@ class AnalyzePage(QWidget):
         self._build()
         app.filters.changed.connect(self._on_filters_changed)
         QShortcut(QKeySequence("Space"), self, activated=self._space)
-        QShortcut(QKeySequence("Ctrl+O"), self, activated=self.browse)
 
     # ---------------------------------------------------------------- UI
     def _build(self):
@@ -69,15 +66,12 @@ class AnalyzePage(QWidget):
         outer.addWidget(scroll)
         body = QWidget()
         body.setObjectName("Page")
+        body.setMaximumWidth(776)
+        scroll.setAlignment(Qt.AlignHCenter)
         scroll.setWidget(body)
         lay = QVBoxLayout(body)
         lay.setContentsMargins(28, 24, 28, 24)
         lay.setSpacing(16)
-
-        self.drop = DropZone()
-        self.drop.fileDropped.connect(self.open_file)
-        self.drop.browseClicked.connect(self.browse)
-        lay.addWidget(self.drop)
 
         # the chosen file: name, waveform, play
         self.audio_card, al = card()
@@ -164,7 +158,7 @@ class AnalyzePage(QWidget):
         self._pending_saved = saved_result
         self.result = None
         self.display = None
-        self.drop.compact()
+        self.app.home.show_file()
         self.audio_card.setVisible(True)
         self.result_area.setVisible(True)
         self.play_btn.setEnabled(False)

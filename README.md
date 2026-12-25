@@ -196,13 +196,12 @@ Honest notes:
 
 ## Desktop application (src/baakhabar_gui.py)
 
-PySide6 + pyqtgraph, dark or light, data stored in `app_data/`
+PySide6 + pyqtgraph, dark or light (button at the top), data stored in `app_data/`
 (settings.json, history.db, exports/).
 
 | Page | What it does |
 |---|---|
-| Listen | One Start button, the sound heard now, alerts, event log with export |
-| File | Open a recording: it is analysed at once. Play it, see the answer, save a PDF report |
+| Listen | Start the microphone or open (or drag in) a recording; answer, alerts, event log, PDF report for files |
 | History | Search, open a file again, delete, export, daily report |
 | Categories | The sounds with photos and tested accuracy, search and group filter |
 | Settings | Tabs: General, Alerts, Taught, About (includes model results) |
@@ -265,7 +264,7 @@ clips of the 50 categories, the app says it is unknown to this application
 
 ## Teach a sound, corrections, alerts and report (desktop app)
 
-- **Teach this sound** (Listen or File): give a recording a name. A later sound matches when its CNN14
+- **Teach this sound** (Listen): give a recording a name. A later sound matches when its CNN14
   embedding has cosine similarity of at least 0.85 to an example. Measured on
   ESC-50 test clips: with 3 examples, 74% of other clips of the same sound
   matched and 0.6% of unrelated clips matched wrongly; with 1 example, 49%

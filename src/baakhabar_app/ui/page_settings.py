@@ -53,14 +53,6 @@ class SettingsPage(QWidget):
         f.setHorizontalSpacing(24)
         f.setVerticalSpacing(14)
         cl.addLayout(f)
-        self.theme_box = QComboBox()
-        self.theme_box.addItem("Dark", "dark")
-        self.theme_box.addItem("Light", "light")
-        self.theme_box.setCurrentIndex(
-            max(0, self.theme_box.findData(self.s.get("theme"))))
-        self.theme_box.currentIndexChanged.connect(
-            lambda _: self.app.set_theme(self.theme_box.currentData()))
-        f.addRow("Look", self.theme_box)
         self.mic = QComboBox()
         self._load_mics()
         self.mic.currentIndexChanged.connect(self._mic_changed)
@@ -196,7 +188,7 @@ class SettingsPage(QWidget):
         counts = self.app.engine.custom.counts()
         if not counts:
             self.taught.addWidget(label(
-                "None yet. Use 'Teach this sound' on Listen or File.",
+                "None yet. Use 'Teach this sound' on Listen.",
                 "Muted", wrap=True))
         for key, n in counts.items():
             b = QPushButton(f"Forget {pretty(key)}  ({n} example(s))")

@@ -75,10 +75,6 @@ QLabel#Muted {{ color: {p['muted']}; }}
 QLabel#Big {{ font-size: 26pt; font-weight: 700; color: {p['accent']}; }}
 QLabel#Good {{ color: {p['success']}; font-weight: 600; }}
 QLabel#Warn {{ color: {p['warning']}; font-weight: 600; }}
-QFrame#DropZone {{ background: {p['card_alt']}; border: 2px dashed {p['border']};
-     border-radius: 14px; }}
-QFrame#DropZone[hover="true"] {{ border-color: {p['accent']};
-     background: {p['accent_soft']}; }}
 
 /* buttons */
 QPushButton {{ background: {p['card_alt']}; border: 1px solid {p['border']};
