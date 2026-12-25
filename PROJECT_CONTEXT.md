@@ -28,18 +28,25 @@ Not tested by the developer assistant: Windows, a real microphone, and the
 Tkinter app's unknown-sound display.
 
 ## Open work
-1. **Alerts with MN40:** extra sounds (police, ambulance and others) show from a
-   score of 0.2, but alerts need 0.6, so a sound can be shown without an
-   alert. Measure false alerts on test recordings before changing the limits.
-2. Weak sounds reported in real use: single-rotor helicopter, washing machine,
+1. Weak sounds reported in real use: single-rotor helicopter, washing machine,
    rain confused with train. Wrongly heard clips are needed.
-3. Choose a license. ESC-50 is for non-commercial use.
-4. Later, once sound is solid: camera access and naming the objects seen.
+2. Choose a license. ESC-50 is for non-commercial use.
+3. Later, once sound is solid: camera access and naming the objects seen.
 
-## Pending: supervisor's suggestions (not started)
-- Try a model from Hugging Face.
-- Use a lighter-weight model (compare accuracy, size and speed).
-- Train on a Kaggle GPU.
+## Supervisor's suggestions
+- **Lighter model: compared, not switched.** Same recipe for each (logistic
+  regression on 2,479 clean ESC-50 and FSD50K clips, no noisy copies), so the
+  figures differ from the app's. Speed is for a 5 s clip on 2 server CPU cores.
+
+  | Model | Parameters | ESC-50 test (400) | FSD50K (393) | Time |
+  |---|---|---|---|---|
+  | mn10_as | 4.9 M | 91.5% | 80.7% | 33 ms |
+  | mn20_as | 17.9 M | 94.8% | 87.0% | 39 ms |
+  | mn40_as_ext | 68.4 M | 95.5% | 89.8% | 90 ms |
+
+  Not measured: noisy or microphone audio, the extra sounds.
+- Hugging Face model: not started (the site was blocked where this was done).
+- Kaggle GPU training: not started (needs the owner's Kaggle account).
 
 ## Log
 - 2026-12-23: project published as Baakhabar (renamed from SoundSense AI).
@@ -50,3 +57,5 @@ Tkinter app's unknown-sound display.
   results under About (branch `feat/simple-ui`).
 - 2026-12-26: confusion matrix removed; microphone and file joined on the
   Listen screen; dark/light button at the top.
+- 2026-12-26: MN40 extra sounds now alert from 0.2 (was 0.6), the score at
+  which they are shown.
