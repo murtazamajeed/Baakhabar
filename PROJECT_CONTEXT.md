@@ -31,7 +31,12 @@ Tkinter app's unknown-sound display.
 1. Weak sounds reported in real use: single-rotor helicopter, washing machine,
    rain confused with train. Wrongly heard clips are needed.
 2. Choose a license. ESC-50 is for non-commercial use.
-3. Later, once sound is solid: camera access and naming the objects seen.
+3. **Next (owner's decision, 2026-12-26):** start the camera feature: camera
+   access and naming the objects seen. Nothing built yet; plan first.
+4. The accuracy figures in `data/processed/mn40/summary.json` predate the
+   current classifier (saved test data: ESC-50 95.25%, FSD50K 89.31%).
+5. Not built, offered for the current GUI: warning when microphone data stops;
+   show the alert before the (blocking) beep.
 
 ## Supervisor's suggestions
 - **Lighter model: compared, not switched.** Same recipe for each (logistic
@@ -59,3 +64,5 @@ Tkinter app's unknown-sound display.
   Listen screen; dark/light button at the top.
 - 2026-12-26: MN40 extra sounds now alert from 0.2 (was 0.6), the score at
   which they are shown.
+- 2026-12-26: a full GUI redesign was tried as pictures and dropped. The GUI
+  stays as of pull request #6; pull request #7 (plan only) is not to be merged.
