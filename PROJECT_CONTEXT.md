@@ -59,3 +59,6 @@ Tkinter app's unknown-sound display.
   Listen screen; dark/light button at the top.
 - 2026-12-26: MN40 extra sounds now alert from 0.2 (was 0.6), the score at
   which they are shown.
+- 2026-12-26: GUI redesign started. Phase 0 (plan and mockups in
+  `docs/redesign/`) awaiting approval; no app code changed. Found: the figures
+  in `data/processed/mn40/summary.json` predate the current classifier.
