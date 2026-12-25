@@ -44,4 +44,6 @@ Tkinter app's unknown-sound display.
 ## Log
 - 2026-12-23: project published as Baakhabar (renamed from SoundSense AI).
   Code review and fixes in pull request #1.
-- 2026-12-25: set up on Windows laptop with CNN14; MN40 weights download in progress.
+- 2026-12-25: set up on Windows laptop with CNN14.
+- 2026-12-25: MN40 weights downloaded on the laptop; app screens simplified
+  to Listen, File, History, Settings (branch `feat/simple-ui`).

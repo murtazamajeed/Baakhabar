@@ -1,13 +1,12 @@
-"""Analyze File page: load, view, play, analyse, filter and export."""
+"""File page: open a recording, play it and identify the sound."""
 
-import csv
 import html
 from pathlib import Path
 
-from PySide6.QtCore import QThreadPool, QUrl, Qt
+from PySide6.QtCore import QSize, QThreadPool, QUrl, Qt
 from PySide6.QtGui import QKeySequence, QPageSize, QPdfWriter, QShortcut, \
     QTextDocument
-from PySide6.QtWidgets import (QFileDialog, QGridLayout, QHBoxLayout,
+from PySide6.QtWidgets import (QFileDialog, QHBoxLayout,
                                QMessageBox, QProgressBar, QPushButton,
                                QScrollArea, QVBoxLayout, QWidget)
 
@@ -15,11 +14,10 @@ from .. import config
 from ..config import pretty
 from baakhabar_extra import TAUGHT, UNKNOWN
 from baakhabar_panns import PANNS_SR, load_audio_file, model_name
-from .dialogs import teach_sound, wrong_answer, save_file
+from .dialogs import save_file, teach_sound, wrong_answer
 from ..engine import file_info, filter_ranking
-from ..spectrogram import envelope, mel_spectrogram_db
-from .widgets import (AudioPlayer, ConfidenceGauge, DropZone, FilterPanel,
-                      PhotoView, SpectrogramView, Task, TimelineBar, TopBars,
+from ..spectrogram import envelope
+from .widgets import (AudioPlayer, DropZone, PhotoView, Task, TimelineBar,
                       WaveformView, card, label)
 
 AUDIO_FILTER = "Audio files (*.wav *.mp3 *.flac *.ogg);;All files (*.*)"
@@ -30,16 +28,6 @@ def fmt_time(t):
     return f"{int(t // 60)}:{t % 60:04.1f}"
 
 
-def fmt_size(n):
-    if n is None:
-        return "-"
-    for unit in ("B", "KB", "MB", "GB"):
-        if n < 1024:
-            return f"{n:.0f} {unit}" if unit == "B" else f"{n:.1f} {unit}"
-        n /= 1024
-    return f"{n:.1f} TB"
-
-
 def load_for_display(path):
     """Runs in a worker: audio at native rate (mono), envelope, mel image."""
     import librosa
@@ -47,18 +35,15 @@ def load_for_display(path):
     if audio.size == 0:
         raise ValueError("The file contains no audio.")
     mins, maxs = envelope(audio, 1600)
-    s_db, fmax = mel_spectrogram_db(audio, sr)
     info = file_info(path)
     info["duration"] = audio.size / sr
     info["sample_rate"] = info["sample_rate"] or sr
     return {"path": Path(path), "audio": audio, "sr": sr,
-            "mins": mins, "maxs": maxs,
-            "spec": s_db, "fmax": fmax, "info": info}
+            "mins": mins, "maxs": maxs, "info": info}
 
 
 class AnalyzePage(QWidget):
-    title = "Analyze File"
-    subtitle = "Upload a recording, listen to it and identify the sound"
+    title = "File"
 
     def __init__(self, app):
         super().__init__()
@@ -86,136 +71,80 @@ class AnalyzePage(QWidget):
         body.setObjectName("Page")
         scroll.setWidget(body)
         lay = QVBoxLayout(body)
-        lay.setContentsMargins(26, 22, 26, 26)
+        lay.setContentsMargins(28, 24, 28, 24)
         lay.setSpacing(16)
 
-        # row 1: drop zone + file info
-        row1 = QHBoxLayout()
-        row1.setSpacing(16)
         self.drop = DropZone()
         self.drop.fileDropped.connect(self.open_file)
         self.drop.browseClicked.connect(self.browse)
-        row1.addWidget(self.drop, 2)
-        info_card, il = card("File information")
-        grid = QGridLayout()
-        grid.setHorizontalSpacing(24)
-        grid.setVerticalSpacing(8)
-        self.info = {}
-        for i, (key, name) in enumerate([
-                ("name", "File"), ("format", "Format"),
-                ("duration", "Duration"), ("sample_rate", "Sample rate"),
-                ("channels", "Channels"), ("size", "Size")]):
-            grid.addWidget(label(name, "Muted"), i // 2, (i % 2) * 2)
-            v = label("-")
-            v.setTextInteractionFlags(Qt.TextSelectableByMouse)
-            self.info[key] = v
-            grid.addWidget(v, i // 2, (i % 2) * 2 + 1)
-        grid.setColumnStretch(1, 1)
-        grid.setColumnStretch(3, 1)
-        il.addLayout(grid)
-        il.addStretch(1)
-        row1.addWidget(info_card, 3)
-        lay.addLayout(row1)
+        lay.addWidget(self.drop)
 
-        # row 2: audio view + player
-        audio_card, al = card("Audio")
-        self.wave = WaveformView()
-        self.wave.seekRequested.connect(self.player.seek)
-        self.spec = SpectrogramView()
-        al.addWidget(self.wave)
-        al.addWidget(self.spec)
-        ctl = QHBoxLayout()
+        # the chosen file: name, waveform, play
+        self.audio_card, al = card()
+        top = QHBoxLayout()
         self.play_btn = QPushButton("▶  Play")
         self.play_btn.clicked.connect(self.player.toggle)
-        self.stop_btn = QPushButton("■  Stop")
-        self.stop_btn.clicked.connect(self.player.stop)
-        self.time_lbl = label("0:00.0 / 0:00.0", "Muted")
-        for w in (self.play_btn, self.stop_btn):
-            w.setEnabled(False)
-            ctl.addWidget(w)
-        ctl.addSpacing(10)
-        ctl.addWidget(self.time_lbl)
-        ctl.addStretch(1)
-        ctl.addWidget(label("Click the waveform or timeline to jump  •  "
-                            "Space = play/pause", "Muted"))
-        al.addLayout(ctl)
-        lay.addWidget(audio_card)
+        self.file_lbl = label("", None, wrap=True)
+        self.time_lbl = label("", "Muted")
+        top.addWidget(self.play_btn)
+        top.addWidget(self.file_lbl, 1)
+        top.addWidget(self.time_lbl)
+        al.addLayout(top)
+        self.wave = WaveformView(height=80)
+        self.wave.seekRequested.connect(self.player.seek)
+        al.addWidget(self.wave)
+        lay.addWidget(self.audio_card)
 
-        # row 3: filters + analyse/export
-        lay.addWidget(FilterPanel(self.app.filters, self.app.groups,
-                                  "(wind filter: press Analyze again)"))
-        act = QHBoxLayout()
-        self.analyze_btn = QPushButton("Analyze Audio")
-        self.analyze_btn.setObjectName("Primary")
-        self.analyze_btn.setMinimumHeight(46)
-        self.analyze_btn.setEnabled(False)
-        self.analyze_btn.clicked.connect(self.analyze)
-        act.addWidget(self.analyze_btn, 3)
+        # the answer
+        self.result_area, rl = card(margins=(28, 24, 28, 20), spacing=10)
+        self.photo = PhotoView(QSize(220, 160))
+        rl.addWidget(self.photo, 0, Qt.AlignHCenter)
+        self.res_name = label("", "Big", wrap=True)
+        self.res_detail = label("", "Muted", wrap=True)
+        self.res_other = label("", "Muted", wrap=True)
+        for w in (self.res_name, self.res_detail, self.res_other):
+            w.setAlignment(Qt.AlignCenter)
+            rl.addWidget(w)
         self.progress = QProgressBar()
         self.progress.setVisible(False)
-        act.addWidget(self.progress, 2)
-        self.export_btns = []
-        for text, fn in (("Export CSV", self.export_csv),
-                         ("Export PDF", self.export_pdf)):
-            b = QPushButton(text)
-            b.setEnabled(False)
-            b.clicked.connect(fn)
-            self.export_btns.append(b)
-            act.addWidget(b, 1)
-        lay.addLayout(act)
-
+        rl.addWidget(self.progress)
+        self.analyze_btn = QPushButton("Analyze")
+        self.analyze_btn.setObjectName("Primary")
+        self.analyze_btn.setMinimumHeight(44)
+        self.analyze_btn.clicked.connect(self.analyze)
+        rl.addWidget(self.analyze_btn)
         fix = QHBoxLayout()
+        fix.addStretch(1)
+        self.save_btn = QPushButton("Save report (PDF)")
+        self.save_btn.clicked.connect(self.export_pdf)
         self.teach_btn = QPushButton("Teach this sound")
         self.teach_btn.clicked.connect(self.teach)
         self.wrong_btn = QPushButton("Wrong answer?")
         self.wrong_btn.clicked.connect(self.report_wrong)
-        for b in (self.teach_btn, self.wrong_btn):
-            b.setEnabled(False)
+        for b in (self.save_btn, self.teach_btn, self.wrong_btn):
+            b.setObjectName("Link")
             fix.addWidget(b)
         fix.addStretch(1)
-        lay.addLayout(fix)
-
-        # row 4: result + top-5
-        self.result_area = QWidget()
-        ra = QHBoxLayout(self.result_area)
-        ra.setContentsMargins(0, 0, 0, 0)
-        ra.setSpacing(16)
-        res_card, rl = card("Prediction result")
-        top = QHBoxLayout()
-        top.setSpacing(18)
-        self.photo = PhotoView()
-        top.addWidget(self.photo)
-        texts = QVBoxLayout()
-        self.res_name = label("Waiting for audio", "Big")
-        self.res_detail = label("Upload a file and press Analyze Audio.",
-                                "Muted", wrap=True)
-        self.res_reliab = label("", "Good", wrap=True)
-        self.res_ignored = label("", "Muted", wrap=True)
-        for w in (self.res_name, self.res_detail, self.res_reliab,
-                  self.res_ignored):
-            texts.addWidget(w)
-        texts.addStretch(1)
-        top.addLayout(texts, 1)
-        self.gauge = ConfidenceGauge(threshold=self.app.threshold())
-        top.addWidget(self.gauge)
-        rl.addLayout(top)
-        ra.addWidget(res_card, 3)
-        bars_card, bl = card("Top 5 candidates")
-        self.bars = TopBars(rows=5)
-        bl.addWidget(self.bars)
-        bl.addStretch(1)
-        ra.addWidget(bars_card, 2)
+        rl.addLayout(fix)
         lay.addWidget(self.result_area)
 
-        # row 5: timeline
-        tl_card, tl = card("Timeline (what is heard when)")
+        self.tl_card, tl = card("What is heard when")
         self.timeline = TimelineBar()
         self.timeline.seekRequested.connect(self._timeline_seek)
         tl.addWidget(self.timeline)
-        self.tl_note = label("", "Muted", wrap=True)
-        tl.addWidget(self.tl_note)
-        lay.addWidget(tl_card)
+        lay.addWidget(self.tl_card)
         lay.addStretch(1)
+        for w in (self.audio_card, self.result_area, self.tl_card):
+            w.setVisible(False)
+
+    def engine_ready(self, ok):
+        """The model finished loading: analyse a file that was waiting."""
+        if ok and self.display and self.path and not self.result:
+            self.analyze()
+
+    def _show_actions(self, on):
+        for b in (self.save_btn, self.teach_btn, self.wrong_btn):
+            b.setVisible(on)
 
     # ------------------------------------------------------------- load
     def browse(self):
@@ -234,11 +163,14 @@ class AnalyzePage(QWidget):
         self.path = path
         self._pending_saved = saved_result
         self.result = None
-        self._clear_result("Loading audio preview...")
-        self.analyze_btn.setEnabled(False)
-        for b in (self.play_btn, self.stop_btn, *self.export_btns):
-            b.setEnabled(False)
-        self.info["name"].setText(path.name)
+        self.display = None
+        self.drop.compact()
+        self.audio_card.setVisible(True)
+        self.result_area.setVisible(True)
+        self.play_btn.setEnabled(False)
+        self.file_lbl.setText(path.name)
+        self.time_lbl.setText("")
+        self._clear_result("Opening the file...")
         task = Task(load_for_display, path)
         # Bound methods (not lambdas) so Qt runs them in the GUI thread.
         task.signals.finished.connect(self._display_ready)
@@ -251,27 +183,17 @@ class AnalyzePage(QWidget):
         saved_result = self._pending_saved
         self.display = d
         info = d["info"]
-        self.info["format"].setText(info["format"] or "-")
-        self.info["duration"].setText(f"{info['duration']:.2f} s")
-        self.info["sample_rate"].setText(f"{info['sample_rate']} Hz")
-        self.info["channels"].setText(
-            {1: "Mono", 2: "Stereo"}.get(info["channels"],
-                                         str(info["channels"] or "-")))
-        self.info["size"].setText(fmt_size(info["size_bytes"]))
         self.wave.set_audio(d["mins"], d["maxs"], info["duration"])
-        self.spec.set_spectrogram(d["spec"], info["duration"], d["fmax"])
         self.player.load(d["audio"], d["sr"])
         self.play_btn.setEnabled(True)
-        self.stop_btn.setEnabled(True)
-        self.analyze_btn.setEnabled(True)
-        self.analyze_btn.setText("Analyze Audio" if self.app.engine.ready
-                                 else "Analyze Audio (model loading...)")
+        self.time_lbl.setText(fmt_time(info["duration"]))
         if saved_result:
             self.result = saved_result
             self.render_result()
+        elif self.app.engine.ready:
+            self.analyze()
         else:
-            self._clear_result("Ready. Press Play to listen or Analyze "
-                               "Audio to identify the sound.")
+            self._clear_result("Waiting for the model to load...")
 
     def _display_failed(self, msg):
         self._clear_result("Could not read this file.")
@@ -284,7 +206,6 @@ class AnalyzePage(QWidget):
 
     def _on_position(self, t):
         self.wave.set_position(t)
-        self.spec.set_position(t)
         self.time_lbl.setText(f"{fmt_time(t)} / "
                               f"{fmt_time(self.player.duration)}")
 
@@ -306,11 +227,10 @@ class AnalyzePage(QWidget):
                                     "The model is still loading. Please try "
                                     "again in a few seconds.")
             return
-        self.analyze_btn.setEnabled(False)
-        self.analyze_btn.setText("Analyzing...")
         self.progress.setValue(0)
         self.progress.setVisible(True)
         self._clear_result("Analyzing...")
+        self.res_name.setText("...")
         task = Task(self.app.engine.analyze_file, self.path,
                     highpass_hz=self.app.filters.highpass_hz(),
                     segment_seconds=float(self.app.settings.get(
@@ -330,8 +250,6 @@ class AnalyzePage(QWidget):
             return
         self.result = result
         self.progress.setVisible(False)
-        self.analyze_btn.setEnabled(True)
-        self.analyze_btn.setText("Analyze Again")
         shown = self.render_result()
         cat, conf = shown if shown else ("background", None)
         self.app.history.add(
@@ -345,25 +263,19 @@ class AnalyzePage(QWidget):
 
     def _analysis_failed(self, msg):
         self.progress.setVisible(False)
-        self.analyze_btn.setEnabled(True)
-        self.analyze_btn.setText("Analyze Audio")
         self._clear_result("Analysis failed.")
+        self.analyze_btn.setVisible(True)
         QMessageBox.critical(self, "Analysis failed", msg)
 
     # ---------------------------------------------------------- render
     def _clear_result(self, message):
-        self.res_name.setText("Waiting for audio" if self.path is None
-                              else "—")
+        self.res_name.setText("")
         self.res_detail.setText(message)
-        self.res_reliab.setText("")
-        self.res_ignored.setText("")
-        self.photo.clear_photo()
-        self.gauge.set_value(None)
-        self.bars.set_items([])
-        self.timeline.set_segments([], 1)
-        self.tl_note.setText("")
-        for b in (*self.export_btns, self.teach_btn, self.wrong_btn):
-            b.setEnabled(False)
+        self.res_other.setText("")
+        self.photo.setVisible(False)
+        self.analyze_btn.setVisible(False)
+        self.tl_card.setVisible(False)
+        self._show_actions(False)
 
     def _load_current(self):
         """The open file's audio, or None if it can no longer be read."""
@@ -398,51 +310,41 @@ class AnalyzePage(QWidget):
         (category, confidence) or None for background only."""
         r = self.result
         groups = self.app.filters.groups()
-        kept, ignored_p, bg_only = filter_ranking(r["ranking"], groups)
+        kept, _ignored, bg_only = filter_ranking(r["ranking"], groups)
         thr = self.app.threshold()
-        ign_txt = (f"Ignored background ({', '.join(groups)}): "
-                   f"{ignored_p:.0%}" if groups and ignored_p >= 0.01 else "")
-        hp_txt = (f"  •  wind filter {r['highpass_hz']:g} Hz"
-                  if r.get("highpass_hz") else "")
-        self.res_ignored.setText(ign_txt)
-        for b in (*self.export_btns, self.teach_btn, self.wrong_btn):
-            b.setEnabled(True)
+        self.analyze_btn.setVisible(False)
+        self._show_actions(True)
+        photo = None
 
+        def others(rows):
+            return ", ".join(f"{pretty(c)} {p:.0%}" for c, p in rows
+                             if p >= 0.05 and c != UNKNOWN)
+
+        other = ""
         if bg_only or not kept:
             self.res_name.setText("Only background noise")
-            self.res_detail.setText("No other sound was found." + hp_txt)
-            self.res_reliab.setText("")
-            self.photo.clear_photo("background")
-            self.gauge.set_value(None)
-            self.bars.set_items(kept[:5])
+            self.res_detail.setText("")
             shown = None
         elif kept[0][0] == UNKNOWN:
             guess, gp = kept[1]
             self.res_name.setText("Unknown sound")
-            self.res_detail.setText(
-                "This sound is unknown to this application."
-                + f"  Closest guess: {pretty(guess)} ({gp:.0%})." + hp_txt)
-            self.res_reliab.setText("")
-            self.photo.show_unknown()
-            self.gauge.set_value(None)
-            self.bars.set_items(kept[1:6])
+            self.res_detail.setText(f"Closest guess: {pretty(guess)} ({gp:.0%})")
             shown = (UNKNOWN, None)
         else:
             cat, conf = kept[0]
             low = conf < thr
-            self.res_name.setText(pretty(cat) + ("  ?" if low else ""))
+            self.res_name.setText(pretty(cat))
             self.res_detail.setText(
-                ("Low confidence - the sound may be something else."
-                 if low else "Identified with good confidence.")
-                + f"  •  analysed in {r['seconds']:.1f} s" + hp_txt)
-            self.res_reliab.setText(self.app.reliability_text(cat))
-            self.photo.show_unknown() if low else self.photo.show_category(cat)
-            taught = cat.startswith(TAUGHT)
-            if taught:
-                self.res_detail.setText("Matches a sound you taught." + hp_txt)
-            self.gauge.set_value(None if taught else conf)
-            self.bars.set_items(kept[:5])
+                "Matches a sound you taught" if cat.startswith(TAUGHT)
+                else f"{'Not sure' if low else 'Sure'}  •  {conf:.0%}")
+            other = others(kept[1:3])
+            photo = None if low else cat
             shown = (cat, conf)
+        self.res_other.setText(f"Also possible: {other}" if other else "")
+        has = bool(photo) and config.category_image_path(photo) is not None
+        if has:
+            self.photo.show_category(photo)
+        self.photo.setVisible(has)
 
         segs = []
         for s in r["timeline"]:
@@ -461,15 +363,7 @@ class AnalyzePage(QWidget):
                                kind="low" if k[0][1] < thr else "sound")
             segs.append(seg)
         self.timeline.set_segments(segs, r["duration"])
-        names = []
-        for s in segs:
-            if s["kind"] == "sound" and s["label"] not in names:
-                names.append(s["label"])
-        self.tl_note.setText(
-            f"{len(segs)} segment(s) of {r['segment_seconds']:g} s. "
-            + ("Sounds found: " + ", ".join(pretty(n) for n in names)
-               if names else "No confident sound in individual segments.")
-            + "  Faded = low confidence, grey = quiet/background.")
+        self.tl_card.setVisible(len(segs) > 1)
         return shown
 
     # ---------------------------------------------------------- export
@@ -480,37 +374,6 @@ class AnalyzePage(QWidget):
         path, _ = QFileDialog.getSaveFileName(self, title, str(default),
                                               f"*.{ext}")
         return path
-
-    def export_csv(self):
-        if not self.result:
-            return
-        path = self._export_path("csv", "Export result as CSV")
-        if not path:
-            return
-        r = self.result
-
-        def write():
-            with open(path, "w", newline="", encoding="utf-8") as f:
-                w = csv.writer(f)
-                w.writerow(["file", r["path"]])
-                w.writerow(["analyzed_at", r["analyzed_at"]])
-                w.writerow(["duration_s", f"{r['duration']:.2f}"])
-                w.writerow(["ignored_groups", ";".join(self.app.filters.groups())])
-                w.writerow(["wind_filter_hz", r.get("highpass_hz") or ""])
-                w.writerow([])
-                w.writerow(["rank", "category", "probability"])
-                for i, (c, p) in enumerate(r["ranking"], 1):
-                    w.writerow([i, c, f"{p:.6f}"])
-                w.writerow([])
-                w.writerow(["segment_start_s", "segment_end_s", "status",
-                            "top1", "p1", "top2", "p2", "top3", "p3"])
-                for s in r["timeline"]:
-                    flat = [v for c, p in s["ranking"][:3] for v in (c, f"{p:.4f}")]
-                    w.writerow([f"{s['start']:.2f}", f"{s['end']:.2f}",
-                                s["status"], *flat])
-
-        if save_file(self, write):
-            self.app.toast("CSV saved")
 
     def export_pdf(self):
         if not self.result:

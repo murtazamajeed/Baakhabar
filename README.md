@@ -196,23 +196,19 @@ Honest notes:
 
 ## Desktop application (src/baakhabar_gui.py)
 
-PySide6 + pyqtgraph, dark/light theme (button in the header), data stored in `app_data/`
-(settings.json, history.db, recordings/, exports/).
+PySide6 + pyqtgraph, dark or light, data stored in `app_data/`
+(settings.json, history.db, exports/).
 
 | Page | What it does |
 |---|---|
-| Dashboard | Tested accuracy, system status (model, microphone, photos, history), quick actions, recent activity |
-| Analyze File | Drag & drop, file info, waveform + mel spectrogram, play/pause/seek, filters, result with photo, confidence gauge, top-5, timeline, CSV/PDF export |
-| Live Monitor | Microphone selection, live waveform, scrolling spectrogram, dB meter, live detection with photo/gauge/top-5, alerts (banner, beep, taskbar flash), event log + CSV, WAV session recording |
-| History | Search, source and date filters, open in analyzer, delete, clear, CSV export |
-| Model Stats | Headline metrics, grouped-CV comparison chart, held-out comparison, interactive confusion matrix, sortable per-category table, method summary |
-| Categories | Gallery of the 50 categories with photos, reliability, search, group filter and details |
-| Settings | Microphone, live window/hop/smoothing, confidence threshold, timeline length, wind cut-off, alerts, project details, data folder, reset |
-| About | Project, people, model, datasets and citations, versions, photo credits, limitations |
+| Listen | One Start button, the sound heard now, alerts, recently heard |
+| File | Open a recording: it is analysed at once. Play it, see the answer, save a PDF report |
+| History | Search, open a file again, delete, export, daily report |
+| Settings | Tabs: General, Alerts, Sounds, About |
 
 ## Background filters (GUI)
 
-Both tabs have a "Background filters" panel (shared between the tabs):
+Set them in Settings, General.
 
 - **Ignore** groups: Wind (wind), Traffic (engine, car_horn, siren),
   Rain (rain, water_drops), Aircraft (airplane, helicopter),
@@ -268,8 +264,7 @@ clips of the 50 categories, the app says it is unknown to this application
 
 ## Teach a sound, corrections, alerts and report (desktop app)
 
-- **Teach this sound** (Analyze File, or "Teach the last sound" on Live
-  Monitor): give a recording a name. A later sound matches when its CNN14
+- **Teach this sound** (Listen or File): give a recording a name. A later sound matches when its CNN14
   embedding has cosine similarity of at least 0.85 to an example. Measured on
   ESC-50 test clips: with 3 examples, 74% of other clips of the same sound
   matched and 0.6% of unrelated clips matched wrongly; with 1 example, 49%

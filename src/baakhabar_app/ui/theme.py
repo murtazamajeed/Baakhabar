@@ -36,7 +36,7 @@ def color_for(category):
 def stylesheet(name):
     p = PALETTES.get(name, PALETTES["dark"])
     return f"""
-* {{ font-family: "Segoe UI", "Inter", sans-serif; font-size: 10pt;
+* {{ font-family: "Segoe UI", "Inter", sans-serif; font-size: 11pt;
      color: {p['text']}; }}
 QMainWindow, QWidget#Root {{ background: {p['bg']}; }}
 QWidget#Page {{ background: {p['bg']}; }}
@@ -48,7 +48,7 @@ QFrame#Sidebar {{ background: {p['sidebar']}; border: none; }}
 QLabel#Brand {{ color: white; font-size: 15pt; font-weight: 700; }}
 QLabel#BrandSub {{ color: #8fa3c7; font-size: 8.5pt; }}
 QListWidget#Nav {{ background: transparent; border: none; outline: none; }}
-QListWidget#Nav::item {{ color: #b8c4dc; padding: 11px 14px; margin: 2px 8px;
+QListWidget#Nav::item {{ color: #b8c4dc; padding: 13px 16px; margin: 2px 8px;
      border-radius: 8px; }}
 QListWidget#Nav::item:hover {{ background: rgba(255,255,255,0.06); }}
 QListWidget#Nav::item:selected {{ background: {p['accent']}; color: white; }}
@@ -72,7 +72,7 @@ QLabel#CardTitle {{ color: {p['muted']}; font-size: 8.5pt; font-weight: 700;
 QLabel#StatValue {{ font-size: 22pt; font-weight: 700; }}
 QLabel#StatSub {{ color: {p['muted']}; font-size: 8.5pt; }}
 QLabel#Muted {{ color: {p['muted']}; }}
-QLabel#Big {{ font-size: 24pt; font-weight: 700; color: {p['accent']}; }}
+QLabel#Big {{ font-size: 26pt; font-weight: 700; color: {p['accent']}; }}
 QLabel#Good {{ color: {p['success']}; font-weight: 600; }}
 QLabel#Warn {{ color: {p['warning']}; font-weight: 600; }}
 QFrame#DropZone {{ background: {p['card_alt']}; border: 2px dashed {p['border']};
@@ -88,6 +88,15 @@ QPushButton:disabled {{ color: {p['muted']}; background: {p['card']}; }}
 QPushButton#Primary {{ background: {p['accent']}; color: white; border: none; }}
 QPushButton#Primary:hover {{ background: {p['accent_hover']}; }}
 QPushButton#Primary:disabled {{ background: {p['accent_soft']}; color: {p['muted']}; }}
+QPushButton#Link {{ background: transparent; border: none;
+     color: {p['accent']}; padding: 6px 10px; }}
+QPushButton#Link:hover {{ text-decoration: underline; }}
+QTabWidget::pane {{ border: none; }}
+QTabBar::tab {{ background: transparent; color: {p['muted']};
+     padding: 8px 18px; font-weight: 600; border: none;
+     border-bottom: 2px solid transparent; }}
+QTabBar::tab:selected {{ color: {p['text']};
+     border-bottom: 2px solid {p['accent']}; }}
 QPushButton#Danger {{ background: {p['danger']}; color: white; border: none; }}
 
 QCheckBox {{ spacing: 6px; }}

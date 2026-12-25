@@ -1,4 +1,4 @@
-"""Settings page (all values saved immediately to app_data/settings.json)."""
+"""Settings page: General, Alerts, Sounds and About."""
 
 import os
 import subprocess
@@ -6,18 +6,19 @@ import sys
 
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QDoubleSpinBox,
                                QFormLayout, QGridLayout, QHBoxLayout,
-                               QLineEdit, QMessageBox, QPushButton,
-                               QScrollArea, QSpinBox, QVBoxLayout, QWidget)
+                               QLineEdit, QListWidget, QMessageBox,
+                               QPushButton, QScrollArea, QSpinBox, QTabWidget,
+                               QVBoxLayout, QWidget)
 
-from .. import config
+from .. import APP_NAME, APP_VERSION, config
 from ..config import pretty
 from ..live import list_input_devices
 from .widgets import card, label
+from baakhabar_panns import model_name
 
 
 class SettingsPage(QWidget):
     title = "Settings"
-    subtitle = "Microphone, detection, alerts and your details"
 
     def __init__(self, app):
         super().__init__()
@@ -26,118 +27,138 @@ class SettingsPage(QWidget):
         self.setObjectName("Page")
         self._build()
 
-    def _section(self, lay, title):
-        c, cl = card(title)
-        form = QFormLayout()
-        form.setHorizontalSpacing(24)
-        form.setVerticalSpacing(10)
-        cl.addLayout(form)
-        lay.addWidget(c)
-        return form, cl
-
-    def _build(self):
-        outer = QVBoxLayout(self)
-        outer.setContentsMargins(0, 0, 0, 0)
+    def _tab(self, tabs, name):
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
-        outer.addWidget(scroll)
         body = QWidget()
         body.setObjectName("Page")
         scroll.setWidget(body)
         lay = QVBoxLayout(body)
-        lay.setContentsMargins(26, 22, 26, 26)
+        lay.setContentsMargins(4, 16, 4, 8)
         lay.setSpacing(16)
+        tabs.addTab(scroll, name)
+        return lay
 
-        # microphone + live
-        f, _ = self._section(lay, "Microphone & live detection")
+    def _build(self):
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(28, 16, 28, 20)
+        tabs = QTabWidget()
+        outer.addWidget(tabs)
+
+        # ---- general
+        lay = self._tab(tabs, "General")
+        c, cl = card()
+        f = QFormLayout()
+        f.setHorizontalSpacing(24)
+        f.setVerticalSpacing(14)
+        cl.addLayout(f)
+        self.theme_box = QComboBox()
+        self.theme_box.addItem("Dark", "dark")
+        self.theme_box.addItem("Light", "light")
+        self.theme_box.setCurrentIndex(
+            max(0, self.theme_box.findData(self.s.get("theme"))))
+        self.theme_box.currentIndexChanged.connect(
+            lambda _: self.app.set_theme(self.theme_box.currentData()))
+        f.addRow("Look", self.theme_box)
         self.mic = QComboBox()
         self._load_mics()
         self.mic.currentIndexChanged.connect(self._mic_changed)
         f.addRow("Microphone", self.mic)
-        self.window = self._dspin(1, 10, 0.5, "live_window", " s")
-        f.addRow("Audio per prediction", self.window)
-        self.hop = self._dspin(0.5, 5, 0.5, "live_hop", " s")
-        f.addRow("Prediction every", self.hop)
-        self.smooth = self._ispin(1, 10, "live_smooth", " window(s)")
-        f.addRow("Smoothing", self.smooth)
-        f.addRow("", label("Live changes apply the next time you press "
-                           "Start Listening.", "Muted"))
-
-        # recognition
-        f, _ = self._section(lay, "Recognition")
         self.thr = self._dspin(0.1, 0.95, 0.05, "confidence_threshold", "",
                                decimals=2)
-        f.addRow("Confidence threshold", self.thr)
-        f.addRow("", label("Below this the result is marked low confidence "
-                           "and shows '?' instead of a photo.", "Muted"))
-        self.seg = self._dspin(1, 30, 1, "timeline_window", " s")
-        f.addRow("Timeline segment length", self.seg)
-        self.hp = self._ispin(50, 400, "wind_highpass_hz", " Hz")
-        f.addRow("Wind filter cut-off", self.hp)
+        f.addRow("Say 'Not sure' below", self.thr)
+        self.wind = QCheckBox("Reduce wind noise")
+        self.wind.setChecked(self.app.filters.wind())
+        self.wind.toggled.connect(self.app.filters.set_wind)
+        f.addRow("", self.wind)
+        active = set(self.app.filters.groups())
+        for name, cats in self.app.groups.items():
+            cb = QCheckBox(f"Ignore {name.lower()}")
+            cb.setToolTip("Hides: " + ", ".join(pretty(x) for x in cats))
+            cb.setChecked(name in active)
+            cb.toggled.connect(
+                lambda on, n=name: self.app.filters.set_group(n, on))
+            f.addRow("", cb)
+        lay.addWidget(c)
+        row = QHBoxLayout()
+        for text, fn in (("Open data folder", self._open_data),
+                         ("Reset settings", self._reset)):
+            b = QPushButton(text)
+            b.clicked.connect(fn)
+            row.addWidget(b)
+        row.addStretch(1)
+        lay.addLayout(row)
+        lay.addStretch(1)
 
-        # alerts
-        f, cl = self._section(lay, "Alerts (Live Monitor)")
-        self.alerts_on = self._check("alerts_enabled", "Enable alerts")
-        f.addRow("", self.alerts_on)
-        self.alert_sound = self._check("alert_sound", "Play a beep")
-        f.addRow("", self.alert_sound)
-        self.alert_flash = self._check(
-            "alert_flash", "Flash the whole screen (for deaf or hard of "
-            "hearing users)")
-        f.addRow("", self.alert_flash)
-        self.alert_conf = self._dspin(0.3, 0.99, 0.05, "alert_min_confidence",
-                                      "", decimals=2)
-        f.addRow("Minimum confidence", self.alert_conf)
-        self.cool = self._ispin(0, 300, "alert_cooldown_s", " s")
-        f.addRow("Repeat the same alert after", self.cool)
+        # ---- alerts
+        lay = self._tab(tabs, "Alerts")
+        c, cl = card()
+        for attr, key, text in (
+                ("alerts_on", "alerts_enabled", "Alerts on"),
+                ("alert_sound", "alert_sound", "Beep"),
+                ("alert_flash", "alert_flash",
+                 "Flash the whole screen (for deaf or hard of hearing)")):
+            setattr(self, attr, self._check(key, text))
+            cl.addWidget(getattr(self, attr))
         cl.addWidget(label("Alert me for:", "Muted"))
         grid = QGridLayout()
         grid.setHorizontalSpacing(18)
         chosen = set(self.s.get("alert_categories") or [])
         self.alert_boxes = {}
-        for i, c in enumerate(sorted(self.app.classes())):
-            cb = QCheckBox(pretty(c))
-            cb.setChecked(c in chosen)
+        for i, name in enumerate(sorted(self.app.classes())):
+            cb = QCheckBox(pretty(name))
+            cb.setChecked(name in chosen)
             cb.toggled.connect(self._alerts_changed)
-            self.alert_boxes[c] = cb
-            grid.addWidget(cb, i // 5, i % 5)
+            self.alert_boxes[name] = cb
+            grid.addWidget(cb, i // 2, i % 2)
         cl.addLayout(grid)
+        lay.addWidget(c)
+        lay.addStretch(1)
 
-        # taught sounds
+        # ---- sounds
+        lay = self._tab(tabs, "Sounds")
         t_card, tl = card("Sounds you taught")
         self.taught = QVBoxLayout()
         tl.addLayout(self.taught)
         lay.addWidget(t_card)
+        a_card, al = card("All sounds")
+        search = QLineEdit()
+        search.setPlaceholderText("Search a sound...")
+        al.addWidget(search)
+        self.sound_list = QListWidget()
+        self.sound_list.setMinimumHeight(260)
+        self.sound_list.addItems(sorted(pretty(x) for x in self.app.classes()))
+        search.textChanged.connect(self._filter_sounds)
+        al.addWidget(self.sound_list)
+        lay.addWidget(a_card)
 
-        # profile
-        f, _ = self._section(lay, "Project details (shown in About)")
-        for key, name in (("user_name", "Your name"),
-                          ("institution", "University / institution"),
-                          ("supervisor", "Supervisor")):
-            e = QLineEdit(self.s.get(key) or "")
-            e.editingFinished.connect(
-                lambda k=key, w=e: self.s.set(k, w.text().strip()))
-            f.addRow(name, e)
-
-        # data
-        d_card, dl = card("Data")
-        row = QHBoxLayout()
-        for text, fn, obj in (("Open data folder", self._open_data, None),
-                              ("Reset all settings", self._reset, None),
-                              ("Clear history", self._clear_history,
-                               "Danger")):
-            b = QPushButton(text)
-            if obj:
-                b.setObjectName(obj)
-            b.clicked.connect(fn)
-            row.addWidget(b)
-        row.addStretch(1)
-        dl.addLayout(row)
-        dl.addWidget(label(f"Settings, history, recordings and exports are "
-                           f"stored in {config.APP_DATA}", "Muted",
-                           wrap=True))
-        lay.addWidget(d_card)
+        # ---- about
+        lay = self._tab(tabs, "About")
+        c, cl = card()
+        cl.addWidget(label(f"{APP_NAME}  v{APP_VERSION}", "Big"))
+        who = self.s.get("user_name")
+        for text in (
+                "Tells you which everyday sound it hears, from the "
+                "microphone or an audio file.",
+                f"Developed by {who}" if who else "",
+                f"Model: {model_name()} (pretrained on AudioSet) with "
+                "Logistic Regression.",
+                self.app.headline_text(),
+                "Data: ESC-50 (K. J. Piczak, CC BY-NC 3.0), FSD50K "
+                "(E. Fonseca et al., Creative Commons), PANNs (Q. Kong et "
+                "al.). Photo credits: assets/category_images/credits.csv",
+                "Limits: it can be wrong, it follows the loudest sound, and "
+                "it does not catch every unfamiliar sound."):
+            if text:
+                cl.addWidget(label(text, None, wrap=True))
+        lay.addWidget(c)
         lay.addStretch(1)
+
+    def _filter_sounds(self, text):
+        text = text.strip().lower()
+        for i in range(self.sound_list.count()):
+            item = self.sound_list.item(i)
+            item.setHidden(text not in item.text().lower())
 
     # ---------------------------------------------------------- helpers
     def _dspin(self, lo, hi, step, key, suffix, decimals=1):
@@ -176,10 +197,6 @@ class SettingsPage(QWidget):
 
     def _mic_changed(self, _i):
         self.s.set("mic_device", self.mic.currentData())
-        self.app._mic_name = None
-        live = self.app.pages.get("Live Monitor")
-        if hasattr(live, "load_devices"):
-            live.load_devices()
 
     def showEvent(self, e):
         self._load_taught()
@@ -193,8 +210,8 @@ class SettingsPage(QWidget):
         counts = self.app.engine.custom.counts()
         if not counts:
             self.taught.addWidget(label(
-                "None yet. Use 'Teach this sound' on Analyze File or Live "
-                "Monitor.", "Muted", wrap=True))
+                "None yet. Use 'Teach this sound' on Listen or File.",
+                "Muted", wrap=True))
         for key, n in counts.items():
             b = QPushButton(f"Forget {pretty(key)}  ({n} example(s))")
             b.clicked.connect(lambda _=False, k=key: self._forget(k))
@@ -234,13 +251,4 @@ class SettingsPage(QWidget):
             return
         self.s.reset()
         self.app.set_theme(self.s.get("theme"))
-        self.app.toast("Settings reset - reopen the app to refresh all pages")
-
-    def _clear_history(self):
-        if QMessageBox.question(self, "Clear history",
-                                "Delete ALL saved analyses?") \
-                != QMessageBox.Yes:
-            return
-        self.app.history.clear()
-        self.app.history_changed()
-        self.app.toast("History cleared")
+        self.app.toast("Settings reset - reopen the app to see all of them")

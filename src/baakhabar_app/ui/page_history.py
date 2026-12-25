@@ -4,7 +4,6 @@ import time
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (QAbstractItemView, QComboBox, QFileDialog,
                                QHBoxLayout, QHeaderView, QLineEdit,
                                QMessageBox, QPushButton, QTableWidget,
@@ -15,12 +14,11 @@ from ..config import pretty
 from .dialogs import ReportDialog, save_file
 from .widgets import card, label
 
-COLS = ["Time", "Source", "Sound", "Confidence", "Top 3", "File", "Note"]
+COLS = ["Time", "Sound", "Confidence", "From"]
 
 
 class HistoryPage(QWidget):
     title = "History"
-    subtitle = "Every analysis from audio files and live monitoring"
 
     def __init__(self, app):
         super().__init__()
@@ -31,25 +29,19 @@ class HistoryPage(QWidget):
 
     def _build(self):
         lay = QVBoxLayout(self)
-        lay.setContentsMargins(26, 22, 26, 26)
+        lay.setContentsMargins(28, 24, 28, 24)
         lay.setSpacing(16)
         bar_card, bl = card()
         row = QHBoxLayout()
         self.search = QLineEdit()
-        self.search.setPlaceholderText("Search sound, file name or note...")
+        self.search.setPlaceholderText("Search a sound or file name...")
         self.search.textChanged.connect(self.refresh)
-        self.source = QComboBox()
-        for text, val in (("All sources", None), ("Files", "file"),
-                          ("Live", "live")):
-            self.source.addItem(text, val)
-        self.source.currentIndexChanged.connect(self.refresh)
         self.period = QComboBox()
         for text, days in (("All time", None), ("Today", 0),
                            ("Last 7 days", 7), ("Last 30 days", 30)):
             self.period.addItem(text, days)
         self.period.currentIndexChanged.connect(self.refresh)
         row.addWidget(self.search, 3)
-        row.addWidget(self.source, 1)
         row.addWidget(self.period, 1)
         bl.addLayout(row)
         lay.addWidget(bar_card)
@@ -63,17 +55,16 @@ class HistoryPage(QWidget):
         self.table.setSelectionMode(QAbstractItemView.ExtendedSelection)
         self.table.setAlternatingRowColors(True)
         self.table.horizontalHeader().setSectionResizeMode(
-            5, QHeaderView.Stretch)
+            QHeaderView.Stretch)
         self.table.cellDoubleClicked.connect(lambda r, c: self.open_selected())
         tl.addWidget(self.table)
         brow = QHBoxLayout()
         self.count_lbl = label("", "Muted")
         brow.addWidget(self.count_lbl, 1)
         for text, fn, name in (("Daily report", self.report, None),
-                               ("Open in Analyzer", self.open_selected, None),
                                ("Delete selected", self.delete_selected, None),
-                               ("Export CSV", self.export_csv, None),
-                               ("Clear all", self.clear_all, "Danger")):
+                               ("Export", self.export_csv, None),
+                               ("Clear all", self.clear_all, None)):
             b = QPushButton(text)
             if name:
                 b.setObjectName(name)
@@ -89,27 +80,20 @@ class HistoryPage(QWidget):
             since = (datetime.now() - timedelta(days=days)).strftime(
                 "%Y-%m-%d 00:00:00")
         self.rows = self.app.history.list(search=self.search.text().strip(),
-                                          source=self.source.currentData(),
                                           since=since, limit=2000)
         self.table.setRowCount(len(self.rows))
         for i, r in enumerate(self.rows):
-            vals = [r["ts"], r["source"].title(),
-                    pretty(r["category"] or "-"),
+            vals = [r["ts"], pretty(r["category"] or "-"),
                     "-" if r["confidence"] is None
-                    else f"{r['confidence']:.1%}",
-                    ", ".join(f"{pretty(c)} {p:.0%}" for c, p in r["top"][:3]),
-                    Path(r["path"]).name if r["path"] else "",
-                    r["note"] or ""]
+                    else f"{r['confidence']:.0%}",
+                    Path(r["path"]).name if r["path"] else "Microphone"]
             for j, v in enumerate(vals):
                 item = QTableWidgetItem(v)
-                if j == 3:
-                    item.setTextAlignment(Qt.AlignCenter)
-                if j == 5 and r["path"]:
-                    item.setToolTip(r["path"])
+                if r["path"]:
+                    item.setToolTip(f"Double-click to open\n{r['path']}")
                 self.table.setItem(i, j, item)
         total = self.app.history.count()
-        self.count_lbl.setText(f"Showing {len(self.rows)} of {total} "
-                               f"saved analyses")
+        self.count_lbl.setText(f"{len(self.rows)} of {total} saved")
 
     def report(self):
         ReportDialog(self.app, self).exec()
