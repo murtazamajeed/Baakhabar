@@ -2,7 +2,7 @@
 
 import numpy as np
 import pyqtgraph as pg
-from PySide6.QtCore import QRectF, Qt
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (QAbstractItemView, QHBoxLayout, QHeaderView,
                                QTableWidget, QTableWidgetItem,
                                QVBoxLayout, QWidget)
@@ -105,32 +105,6 @@ class StatsPage(QWidget):
         charts.addWidget(ho_card)
         lay.addLayout(charts)
 
-        cm_card, ml = card("Confusion matrix - ESC-50 test (hover a cell)")
-        self.cm_plot = _plot_widget()
-        self.cm_plot.setFixedHeight(460)
-        self.cm_plot.hideAxis("bottom")
-        self.cm_plot.hideAxis("left")
-        self.cm_plot.setAspectLocked(True)
-        self.cm_img = pg.ImageItem()
-        self.cm_plot.addItem(self.cm_img)
-        self.cm_info = label("Rows = true sound, columns = predicted sound. "
-                             "A bright diagonal means correct answers.",
-                             "Muted", wrap=True)
-        self.labels, self.cm = stats.confusion_matrix()
-        if self.cm is not None:
-            norm = self.cm / np.maximum(self.cm.sum(axis=1, keepdims=True), 1)
-            # flip vertically so row 0 is drawn at the top
-            self.cm_img.setImage(norm[::-1], levels=(0, 1))
-            lut = pg.ColorMap([0, 1], [pg.mkColor(pal()["card_alt"]),
-                                       pg.mkColor(pal()["accent"])])
-            self.cm_img.setLookupTable(lut.getLookupTable(0, 1, 256))
-            n = len(self.labels)
-            self.cm_img.setRect(QRectF(0, 0, n, n))
-            self.cm_plot.scene().sigMouseMoved.connect(self._cm_hover)
-        ml.addWidget(self.cm_plot)
-        ml.addWidget(self.cm_info)
-        lay.addWidget(cm_card)
-
         tab_card, tl = card("Accuracy of every category (click a header to "
                             "sort)")
         per = stats.per_class()
@@ -220,17 +194,3 @@ class StatsPage(QWidget):
                       for i, m in enumerate(d["model"])]])
         self.cv_plot.setYRange(0, 1, padding=0.02)
         self.cv_plot.setXRange(-0.6, len(d) - 0.4, padding=0)
-
-    def _cm_hover(self, pos):
-        if self.cm is None:
-            return
-        pt = self.cm_plot.getPlotItem().vb.mapSceneToView(pos)
-        n = len(self.labels)
-        col, row = int(pt.x()), n - 1 - int(pt.y())
-        if 0 <= col < n and 0 <= row < n and pt.x() >= 0 and pt.y() >= 0:
-            total = self.cm[row].sum()
-            v = self.cm[row, col]
-            self.cm_info.setText(
-                f"True: {pretty(self.labels[row])}   →   predicted: "
-                f"{pretty(self.labels[col])}   =   {v} of {total} clips"
-                + ("  (correct)" if row == col else ""))

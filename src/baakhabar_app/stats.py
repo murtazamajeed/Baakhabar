@@ -11,7 +11,6 @@ PANNS = OUTPUTS / "panns_v1"
 GUI_SUMMARY = PANNS / "gui_accuracy_summary.json"
 HELDOUT = PANNS / "heldout" / "heldout_metrics.csv"
 CV = PANNS / "cv_model_comparison.csv"
-ESC_CM = PANNS / "heldout" / "ESC50_fold5_test_confusion_matrix.csv"
 ESC_REPORT = PANNS / "heldout" / "ESC50_fold5_test_class_report.csv"
 
 
@@ -67,20 +66,6 @@ def headline():
 
 def cv_table():
     return _safe(lambda: pd.read_csv(CV), pd.DataFrame())
-
-
-def confusion_matrix():
-    """(labels, matrix) of ESC-50 fold-5 test, or (None, None)."""
-    path = (MN40_DIR / "esc50_confusion_matrix.csv" if backend() == "mn40"
-            else ESC_CM)
-    df = _safe(lambda: pd.read_csv(path, index_col=0))
-    if df is None:
-        return None, None
-    labels = [c.replace("pred_", "") for c in df.columns]
-    rows = [r.replace("true_", "") for r in df.index]
-    df.index, df.columns = rows, labels
-    df = df.reindex(index=labels, columns=labels, fill_value=0)
-    return labels, df.to_numpy()
 
 
 def per_class():
