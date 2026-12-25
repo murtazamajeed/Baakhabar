@@ -7,6 +7,7 @@ from PySide6.QtCore import QThreadPool, QTimer, Qt, Signal
 from PySide6.QtGui import QColor, QFont, QIcon, QPainter, QPixmap
 from PySide6.QtWidgets import (QApplication, QFrame, QHBoxLayout, QLabel,
                                QListWidget, QListWidgetItem, QMainWindow,
+                               QPushButton,
                                QSplashScreen, QStackedWidget,
                                QVBoxLayout, QWidget)
 
@@ -21,11 +22,12 @@ from . import theme
 from .page_analyze import AnalyzePage
 from .page_categories import CategoriesPage
 from .page_history import HistoryPage
+from .page_home import HomePage
 from .page_live import LivePage
 from .page_settings import SettingsPage
 from .widgets import FilterState, Task, label
 
-NAV = ["Listen", "File", "History", "Categories", "Settings"]
+NAV = ["Listen", "History", "Categories", "Settings"]
 
 
 class MainWindow(QMainWindow):
@@ -97,12 +99,18 @@ class MainWindow(QMainWindow):
         hl.addStretch(1)
         self.pill = label("Loading model...", "Pill")
         self.pill.setProperty("state", "busy")
+        self.theme_btn = QPushButton()
+        self.theme_btn.clicked.connect(lambda: self.set_theme(
+            "light" if theme.CURRENT == "dark" else "dark"))
+        self._label_theme_button()
+        hl.addWidget(self.theme_btn)
         hl.addWidget(self.pill)
         right.addWidget(header)
 
         self.stack = QStackedWidget()
         self.analyze_page = AnalyzePage(self)
-        self.pages = {"Listen": LivePage(self), "File": self.analyze_page,
+        self.home = HomePage(self, LivePage(self), self.analyze_page)
+        self.pages = {"Listen": self.home,
                       "History": HistoryPage(self),
                       "Categories": CategoriesPage(self),
                       "Settings": SettingsPage(self)}
@@ -131,11 +139,16 @@ class MainWindow(QMainWindow):
             return
         theme.CURRENT = name
         self.settings.set("theme", name)
+        self._label_theme_button()
         QApplication.instance().setStyleSheet(theme.stylesheet(name))
         for w in self.findChildren(QWidget):
             if hasattr(w, "apply_theme"):
                 w.apply_theme()
             w.update()
+
+    def _label_theme_button(self):
+        self.theme_btn.setText("Light mode" if theme.CURRENT == "dark"
+                               else "Dark mode")
 
     def go(self, name):
         if name in NAV:
@@ -201,7 +214,7 @@ class MainWindow(QMainWindow):
                 f"FSD50K {h['fsd_accuracy']:.1%}.")
 
     def open_in_analyzer(self, path):
-        self.go("File")
+        self.go("Listen")
         self.analyze_page.open_file(path)
 
     def flash_window(self):

@@ -48,3 +48,5 @@ Tkinter app's unknown-sound display.
 - 2026-12-25: MN40 weights downloaded on the laptop; app screens simplified
   to Listen, File, History, Categories, Settings; event log on Listen and model
   results under About (branch `feat/simple-ui`).
+- 2026-12-26: confusion matrix removed; microphone and file joined on the
+  Listen screen; dark/light button at the top.

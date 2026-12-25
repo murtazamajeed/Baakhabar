@@ -120,8 +120,8 @@ class LivePage(QWidget):
         self.photo = PhotoView(QSize(220, 160))
         self.photo.setVisible(False)
         nl.addWidget(self.photo, 0, Qt.AlignHCenter)
-        self.now_name = label("Press Start", "Big", wrap=True)
-        self.now_detail = label("The app will tell you what it hears.",
+        self.now_name = label("Ready when you are", "Big", wrap=True)
+        self.now_detail = label("Start listening, open a file, or drag one here.",
                                 "Muted", wrap=True)
         for w in (self.now_name, self.now_detail):
             w.setAlignment(Qt.AlignCenter)
@@ -132,7 +132,6 @@ class LivePage(QWidget):
         self.start_btn.setObjectName("Primary")
         self.start_btn.setMinimumHeight(54)
         self.start_btn.clicked.connect(self.toggle)
-        nl.addWidget(self.start_btn)
         fix = QHBoxLayout()
         fix.addStretch(1)
         self.teach_btn = QPushButton("Teach this sound")
@@ -173,8 +172,7 @@ class LivePage(QWidget):
     # ------------------------------------------------------------ control
     def toggle(self):
         if self.session and self.session.is_running():
-            self.start_btn.setEnabled(False)
-            self.session.stop()
+            self.stop()
             return
         if not self.app.engine.ready:
             QMessageBox.information(self, "Model loading",
@@ -200,6 +198,11 @@ class LivePage(QWidget):
         # QObject queues the slot to the GUI thread.
         self.session.start(lambda chunk, sr: b.audio.emit((chunk, sr)),
                            b.result.emit, b.error.emit, b.stopped.emit)
+
+    def stop(self):
+        if self.session and self.session.is_running():
+            self.start_btn.setEnabled(False)
+            self.session.stop()
 
     def teach(self):
         if self.last_sound:       # taken now; listening goes on meanwhile
@@ -339,7 +342,7 @@ class LivePage(QWidget):
         self.start_btn.setText("Start listening")
         self.start_btn.setObjectName("Primary")
         self._repolish(self.start_btn)
-        self._show_none("Press Start", "Stopped.")
+        self._show_none("Ready when you are", "Stopped.")
         self.meter.set_db(None)
         self.banner.setVisible(False)
 

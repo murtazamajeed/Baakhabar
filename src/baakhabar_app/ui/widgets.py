@@ -1,4 +1,4 @@
-"""Reusable widgets: cards, waveform, timeline, photo, drop zone ..."""
+"""Reusable widgets: cards, waveform, timeline, photo ..."""
 
 import time
 import traceback
@@ -233,63 +233,6 @@ class FilterState(QObject):
     def set_wind(self, on):
         self.settings.set("wind_filter", bool(on))
         self.changed.emit()
-
-
-# ------------------------------------------------------------ drop zone
-class DropZone(QFrame):
-    fileDropped = Signal(str)
-    browseClicked = Signal()
-
-    def __init__(self):
-        super().__init__()
-        self.setObjectName("DropZone")
-        self.setAcceptDrops(True)
-        self.setMinimumHeight(150)
-        self.setCursor(Qt.PointingHandCursor)
-        lay = QVBoxLayout(self)
-        lay.setAlignment(Qt.AlignCenter)
-        icon = label("♫", None)
-        self.icon = icon
-        icon.setStyleSheet(f"font-size: 34pt; color: {pal()['accent']};")
-        icon.setAlignment(Qt.AlignCenter)
-        t = label("Drop an audio file here", None)
-        t.setStyleSheet("font-size: 12pt; font-weight: 600;")
-        t.setAlignment(Qt.AlignCenter)
-        s = label("or click to browse  •  WAV, MP3, FLAC, OGG", "Muted")
-        s.setAlignment(Qt.AlignCenter)
-        for w in (icon, t, s):
-            lay.addWidget(w)
-
-    def compact(self):
-        """Smaller once a file is open."""
-        self.icon.hide()
-        self.setMinimumHeight(76)
-        self.setMaximumHeight(76)
-
-    def apply_theme(self):
-        self.icon.setStyleSheet(f"font-size: 34pt; color: {pal()['accent']};")
-
-    def _hover(self, on):
-        self.setProperty("hover", "true" if on else "false")
-        self.style().unpolish(self)
-        self.style().polish(self)
-
-    def mousePressEvent(self, _):
-        self.browseClicked.emit()
-
-    def dragEnterEvent(self, e):
-        if e.mimeData().hasUrls():
-            e.acceptProposedAction()
-            self._hover(True)
-
-    def dragLeaveEvent(self, _):
-        self._hover(False)
-
-    def dropEvent(self, e):
-        self._hover(False)
-        urls = e.mimeData().urls()
-        if urls:
-            self.fileDropped.emit(urls[0].toLocalFile())
 
 
 # ----------------------------------------------------- waveform / spec
