@@ -1,13 +1,16 @@
-"""Listen page: one button, what is heard now, and recent sounds."""
+"""Listen page: one button, what is heard now, and the event log."""
 
+import csv
 import math
 import time
+from collections import Counter
 
 import numpy as np
 from PySide6.QtCore import QObject, QRectF, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QPainter
-from PySide6.QtWidgets import (QApplication, QHBoxLayout, QListWidget,
-                               QListWidgetItem, QMessageBox, QPushButton,
+from PySide6.QtWidgets import (QAbstractItemView, QApplication, QFileDialog,
+                               QHBoxLayout, QHeaderView, QMessageBox,
+                               QPushButton, QTableWidget, QTableWidgetItem,
                                QVBoxLayout, QWidget)
 
 from .. import config
@@ -15,7 +18,7 @@ from ..alerts import AlertManager
 from ..config import pretty
 from baakhabar_extra import TAUGHT, UNKNOWN
 from baakhabar_panns import PANNS_SR
-from .dialogs import FlashAlert, teach_sound, wrong_answer
+from .dialogs import FlashAlert, save_file, teach_sound, wrong_answer
 from ..engine import filter_ranking
 from ..live import LiveSession
 from . import theme
@@ -83,6 +86,7 @@ class LivePage(QWidget):
         self.setObjectName("Page")
         self.session = None
         self.alerts = AlertManager(app.settings)
+        self.counts = Counter()
         self.last_logged = None
         self.last_sound = None      # (audio, what the app said)
         self.flash = None
@@ -143,12 +147,28 @@ class LivePage(QWidget):
         nl.addLayout(fix)
         lay.addWidget(now)
 
-        recent, rl = card("Recently heard")
-        self.recent = QListWidget()
-        self.recent.setSelectionMode(QListWidget.NoSelection)
-        self.recent.setMinimumHeight(130)
-        rl.addWidget(self.recent)
-        lay.addWidget(recent, 1)
+        log_card, ll = card("Event log")
+        self.table = QTableWidget(0, 4)
+        self.table.setHorizontalHeaderLabels(["Time", "Sound", "Confidence",
+                                              "Alert"])
+        self.table.verticalHeader().setVisible(False)
+        self.table.setEditTriggers(QAbstractItemView.NoEditTriggers)
+        self.table.setSelectionBehavior(QAbstractItemView.SelectRows)
+        self.table.setAlternatingRowColors(True)
+        self.table.horizontalHeader().setSectionResizeMode(
+            1, QHeaderView.Stretch)
+        self.table.setMinimumHeight(170)
+        ll.addWidget(self.table)
+        brow = QHBoxLayout()
+        self.summary = label("", "Muted", wrap=True)
+        brow.addWidget(self.summary, 1)
+        for text, fn in (("Export log", self.export_log),
+                         ("Clear log", self.clear_log)):
+            b = QPushButton(text)
+            b.clicked.connect(fn)
+            brow.addWidget(b)
+        ll.addLayout(brow)
+        lay.addWidget(log_card, 1)
 
     # ------------------------------------------------------------ control
     def toggle(self):
@@ -266,13 +286,19 @@ class LivePage(QWidget):
         self.last_logged = None
 
     def _log(self, ts, cat, conf, alert):
-        text = f"{ts}    {pretty(cat)}" + ("    ALERT" if alert else "")
-        item = QListWidgetItem(text)
-        if alert:
-            item.setForeground(QColor(pal()["danger"]))
-        self.recent.insertItem(0, item)
-        while self.recent.count() > 50:
-            self.recent.takeItem(self.recent.count() - 1)
+        self.counts[cat] += 1
+        self.table.insertRow(0)
+        vals = [ts, pretty(cat), "-" if cat == UNKNOWN else f"{conf:.0%}",
+                "ALERT" if alert else ""]
+        for j, v in enumerate(vals):
+            item = QTableWidgetItem(v)
+            if alert:
+                item.setForeground(QColor(pal()["danger"]))
+            self.table.setItem(0, j, item)
+        if self.table.rowCount() > 500:
+            self.table.removeRow(self.table.rowCount() - 1)
+        self.summary.setText("This session: " + ", ".join(
+            f"{pretty(c)} x{n}" for c, n in self.counts.most_common(4)))
         self.app.history.add("live", cat, None if cat == UNKNOWN else conf,
                              [] if cat == UNKNOWN else [(cat, conf)],
                              note="alert" if alert else None)
@@ -315,6 +341,35 @@ class LivePage(QWidget):
         self._repolish(self.start_btn)
         self._show_none("Press Start", "Stopped.")
         self.meter.set_db(None)
+        self.banner.setVisible(False)
+
+    def export_log(self):
+        if self.table.rowCount() == 0:
+            self.app.toast("The log is empty")
+            return
+        config.EXPORTS_DIR.mkdir(parents=True, exist_ok=True)
+        default = config.EXPORTS_DIR / time.strftime("live_log_%Y%m%d_%H%M.csv")
+        path, _ = QFileDialog.getSaveFileName(self, "Export event log",
+                                              str(default), "*.csv")
+        if not path:
+            return
+
+        def write():
+            with open(path, "w", newline="", encoding="utf-8") as f:
+                w = csv.writer(f)
+                w.writerow(["time", "sound", "confidence", "alert"])
+                for i in range(self.table.rowCount() - 1, -1, -1):
+                    w.writerow([self.table.item(i, j).text()
+                                for j in range(4)])
+
+        if save_file(self, write):
+            self.app.toast("Log exported")
+
+    def clear_log(self):
+        """Empties this list only; History keeps everything."""
+        self.table.setRowCount(0)
+        self.counts.clear()
+        self.summary.setText("")
         self.banner.setVisible(False)
 
     def shutdown(self):

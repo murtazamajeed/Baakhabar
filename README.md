@@ -201,10 +201,11 @@ PySide6 + pyqtgraph, dark or light, data stored in `app_data/`
 
 | Page | What it does |
 |---|---|
-| Listen | One Start button, the sound heard now, alerts, recently heard |
+| Listen | One Start button, the sound heard now, alerts, event log with export |
 | File | Open a recording: it is analysed at once. Play it, see the answer, save a PDF report |
 | History | Search, open a file again, delete, export, daily report |
-| Settings | Tabs: General, Alerts, Sounds, About |
+| Categories | The sounds with photos and tested accuracy, search and group filter |
+| Settings | Tabs: General, Alerts, Taught, About (includes model results) |
 
 ## Background filters (GUI)
 

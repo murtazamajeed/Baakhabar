@@ -46,4 +46,5 @@ Tkinter app's unknown-sound display.
   Code review and fixes in pull request #1.
 - 2026-12-25: set up on Windows laptop with CNN14.
 - 2026-12-25: MN40 weights downloaded on the laptop; app screens simplified
-  to Listen, File, History, Settings (branch `feat/simple-ui`).
+  to Listen, File, History, Categories, Settings; event log on Listen and model
+  results under About (branch `feat/simple-ui`).

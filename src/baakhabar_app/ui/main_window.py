@@ -19,12 +19,13 @@ from ..engine import Engine
 from ..history import History
 from . import theme
 from .page_analyze import AnalyzePage
+from .page_categories import CategoriesPage
 from .page_history import HistoryPage
 from .page_live import LivePage
 from .page_settings import SettingsPage
 from .widgets import FilterState, Task, label
 
-NAV = ["Listen", "File", "History", "Settings"]
+NAV = ["Listen", "File", "History", "Categories", "Settings"]
 
 
 class MainWindow(QMainWindow):
@@ -103,6 +104,7 @@ class MainWindow(QMainWindow):
         self.analyze_page = AnalyzePage(self)
         self.pages = {"Listen": LivePage(self), "File": self.analyze_page,
                       "History": HistoryPage(self),
+                      "Categories": CategoriesPage(self),
                       "Settings": SettingsPage(self)}
         for name in NAV:
             self.stack.addWidget(self.pages[name])
