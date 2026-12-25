@@ -1,4 +1,4 @@
-"""Reusable widgets: cards, gauges, bar lists, waveform, spectrogram ..."""
+"""Reusable widgets: cards, waveform, timeline, photo, drop zone ..."""
 
 import time
 import traceback
@@ -7,9 +7,9 @@ import numpy as np
 import pyqtgraph as pg
 from PySide6.QtCore import (QObject, QPointF, QRectF, QRunnable, QSize, Qt,
                             QTimer, Signal)
-from PySide6.QtGui import QColor, QFont, QPainter, QPen, QPixmap
-from PySide6.QtWidgets import (QCheckBox, QFrame, QGridLayout, QHBoxLayout,
-                               QLabel, QSizePolicy, QToolTip, QVBoxLayout,
+from PySide6.QtGui import QColor, QFont, QPainter, QPixmap
+from PySide6.QtWidgets import (QFrame,
+                               QLabel, QToolTip, QVBoxLayout,
                                QWidget)
 
 from .. import config
@@ -74,134 +74,6 @@ def label(text="", obj=None, wrap=False):
         w.setObjectName(obj)
     w.setWordWrap(wrap)
     return w
-
-
-class StatCard(QFrame):
-    def __init__(self, title, value="--", sub="", accent=None,
-                 accent_role=None):
-        super().__init__()
-        self.setObjectName("Card")
-        lay = QVBoxLayout(self)
-        lay.setContentsMargins(18, 14, 18, 14)
-        lay.setSpacing(2)
-        t = label(title.upper(), "CardTitle")
-        self.value = label(value, "StatValue")
-        self.accent_role = accent_role
-        if accent_role:
-            accent = pal()[accent_role]
-        if accent:
-            self.value.setStyleSheet(f"color: {accent};")
-        self.sub = label(sub, "StatSub", wrap=True)
-        lay.addWidget(t)
-        lay.addWidget(self.value)
-        lay.addWidget(self.sub)
-
-    def apply_theme(self):
-        if self.accent_role:
-            self.value.setStyleSheet(f"color: {pal()[self.accent_role]};")
-
-    def set(self, value, sub=None):
-        self.value.setText(value)
-        if sub is not None:
-            self.sub.setText(sub)
-
-
-# --------------------------------------------------------------- gauges
-class ConfidenceGauge(QWidget):
-    """Circular gauge 0..1 with the percentage in the middle."""
-
-    def __init__(self, size=150, threshold=0.5):
-        super().__init__()
-        self.value = None
-        self.caption = "confidence"
-        self.threshold = threshold
-        self.setFixedSize(size, size)
-
-    def set_value(self, value, caption="confidence"):
-        self.value = value
-        self.caption = caption
-        self.update()
-
-    def paintEvent(self, _):
-        p = QPainter(self)
-        p.setRenderHint(QPainter.Antialiasing)
-        c = pal()
-        side = min(self.width(), self.height()) - 16
-        rect = QRectF((self.width() - side) / 2, (self.height() - side) / 2,
-                      side, side)
-        pen = QPen(QColor(c["card_alt"]), 12)
-        pen.setCapStyle(Qt.RoundCap)
-        p.setPen(pen)
-        p.drawArc(rect, 225 * 16, -270 * 16)
-        if self.value is not None:
-            v = float(np.clip(self.value, 0, 1))
-            color = (c["success"] if v >= 0.75 else
-                     c["accent"] if v >= self.threshold else c["warning"])
-            pen.setColor(QColor(color))
-            p.setPen(pen)
-            p.drawArc(rect, 225 * 16, int(-270 * 16 * v))
-            p.setPen(QColor(c["text"]))
-            f = QFont(self.font())
-            f.setPointSizeF(side / 6.5)
-            f.setBold(True)
-            p.setFont(f)
-            p.drawText(rect, Qt.AlignCenter, f"{v:.0%}")
-        p.setPen(QColor(c["muted"]))
-        f = QFont(self.font())
-        f.setPointSizeF(8)
-        p.setFont(f)
-        p.drawText(QRectF(rect.left(), rect.center().y() + side * 0.18,
-                          rect.width(), 20), Qt.AlignHCenter, self.caption)
-
-
-class TopBars(QWidget):
-    """Horizontal probability bars: [(category, probability), ...]."""
-
-    def __init__(self, rows=5, row_height=30, label_width=150):
-        super().__init__()
-        self.items = []
-        self.rows = rows
-        self.row_h = row_height
-        self.label_w = label_width
-        self.setMinimumHeight(rows * row_height + 4)
-        self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
-
-    def set_items(self, items):
-        self.items = list(items)[: self.rows]
-        self.update()
-
-    def paintEvent(self, _):
-        p = QPainter(self)
-        p.setRenderHint(QPainter.Antialiasing)
-        c = pal()
-        w = self.width()
-        bar_x = self.label_w
-        bar_w = max(40, w - self.label_w - 64)
-        for i in range(self.rows):
-            y = i * self.row_h + 4
-            p.setPen(Qt.NoPen)
-            p.setBrush(QColor(c["card_alt"]))
-            p.drawRoundedRect(QRectF(bar_x, y + 6, bar_w, self.row_h - 14),
-                              6, 6)
-            if i >= len(self.items):
-                continue
-            name, prob = self.items[i]
-            color = QColor(c["accent"] if i == 0 else theme.color_for(name))
-            if i:
-                color.setAlpha(170)
-            p.setBrush(color)
-            p.drawRoundedRect(QRectF(bar_x, y + 6,
-                                     max(4, bar_w * float(prob)),
-                                     self.row_h - 14), 6, 6)
-            p.setPen(QColor(c["text"]))
-            f = QFont(self.font())
-            f.setBold(i == 0)
-            p.setFont(f)
-            p.drawText(QRectF(0, y, self.label_w - 10, self.row_h - 2),
-                       Qt.AlignVCenter | Qt.AlignLeft, pretty(name))
-            p.setPen(QColor(c["muted"] if i else c["text"]))
-            p.drawText(QRectF(bar_x + bar_w + 8, y, 56, self.row_h - 2),
-                       Qt.AlignVCenter | Qt.AlignLeft, f"{prob:.1%}")
 
 
 class TimelineBar(QWidget):
@@ -363,49 +235,6 @@ class FilterState(QObject):
         self.changed.emit()
 
 
-class FilterPanel(QFrame):
-    def __init__(self, state, groups, note=""):
-        super().__init__()
-        self.setObjectName("Card")
-        self.state = state
-        lay = QVBoxLayout(self)
-        lay.setContentsMargins(18, 12, 18, 12)
-        lay.setSpacing(8)
-        lay.addWidget(label("BACKGROUND FILTERS", "CardTitle"))
-        grid = QGridLayout()
-        grid.setHorizontalSpacing(18)
-        grid.addWidget(label("Ignore:", "Muted"), 0, 0)
-        self.boxes = {}
-        for i, (name, cats) in enumerate(groups.items()):
-            cb = QCheckBox(name)
-            cb.setToolTip("Hides: " + ", ".join(pretty(c) for c in cats))
-            cb.toggled.connect(lambda on, n=name: self.state.set_group(n, on))
-            self.boxes[name] = cb
-            grid.addWidget(cb, 0, i + 1)
-        self.wind = QCheckBox(f"Reduce wind rumble "
-                              f"(cut below {state.settings.get('wind_highpass_hz')} Hz)")
-        self.wind.setToolTip("High-pass filter before analysis. May weaken "
-                             "low sounds such as thunder or engines.")
-        self.wind.toggled.connect(self.state.set_wind)
-        grid.addWidget(self.wind, 1, 1, 1, 4)
-        if note:
-            grid.addWidget(label(note, "Muted"), 1, 5, 1, 3)
-        grid.setColumnStretch(len(groups) + 1, 1)
-        lay.addLayout(grid)
-        state.changed.connect(self.refresh)
-        self.refresh()
-
-    def refresh(self):
-        active = set(self.state.groups())
-        for name, cb in self.boxes.items():
-            cb.blockSignals(True)
-            cb.setChecked(name in active)
-            cb.blockSignals(False)
-        self.wind.blockSignals(True)
-        self.wind.setChecked(self.state.wind())
-        self.wind.blockSignals(False)
-
-
 # ------------------------------------------------------------ drop zone
 class DropZone(QFrame):
     fileDropped = Signal(str)
@@ -430,6 +259,12 @@ class DropZone(QFrame):
         s.setAlignment(Qt.AlignCenter)
         for w in (icon, t, s):
             lay.addWidget(w)
+
+    def compact(self):
+        """Smaller once a file is open."""
+        self.icon.hide()
+        self.setMinimumHeight(76)
+        self.setMaximumHeight(76)
 
     def apply_theme(self):
         self.icon.setStyleSheet(f"font-size: 34pt; color: {pal()['accent']};")
@@ -530,60 +365,6 @@ class WaveformView(QWidget):
             return
         pt = self.plot.getPlotItem().vb.mapSceneToView(ev.scenePos())
         self.seekRequested.emit(float(np.clip(pt.x(), 0, self.duration)))
-
-
-def _spectrogram_lut():
-    for name in ("inferno", "magma", "CET-L3"):
-        try:
-            return pg.colormap.get(name).getLookupTable(0.0, 1.0, 256)
-        except Exception:
-            continue
-    # fallback: black -> purple -> orange -> yellow
-    stops = np.array([[0, 0, 4], [87, 16, 110], [188, 55, 84],
-                      [249, 142, 9], [252, 255, 164]], dtype=float)
-    x = np.linspace(0, len(stops) - 1, 256)
-    lut = np.stack([np.interp(x, np.arange(len(stops)), stops[:, k])
-                    for k in range(3)], axis=1)
-    return lut.astype(np.ubyte)
-
-
-class SpectrogramView(QWidget):
-    def __init__(self, height=170):
-        super().__init__()
-        lay = QVBoxLayout(self)
-        lay.setContentsMargins(0, 0, 0, 0)
-        self.plot = _plot_widget()
-        self.plot.setFixedHeight(height)
-        self.plot.getAxis("left").setWidth(42)
-        self.plot.setLabel("bottom", "time (s)")
-        lay.addWidget(self.plot)
-        self.img = pg.ImageItem()
-        self.img.setLookupTable(_spectrogram_lut())
-        self.plot.addItem(self.img)
-        self.head = pg.InfiniteLine(pos=0, angle=90, movable=False,
-                                    pen=pg.mkPen("#ffffff", width=1))
-        self.plot.addItem(self.head)
-
-    def set_spectrogram(self, s_db, duration, fmax):
-        from ..spectrogram import _mel
-        n_mels = s_db.shape[0]
-        self.img.setImage(s_db, levels=(-80, 0), autoLevels=False)
-        self.img.setRect(QRectF(0, 0, duration, n_mels))
-        top = _mel(fmax)
-        ticks = [(n_mels * _mel(f) / top, (f"{f // 1000}k" if f >= 1000
-                                           else str(f)))
-                 for f in (100, 500, 1000, 2000, 4000, 8000, 16000)
-                 if f <= fmax]
-        self.plot.getAxis("left").setTicks([ticks])
-        self.plot.setXRange(0, duration, padding=0)
-        self.plot.setYRange(0, n_mels, padding=0)
-        self.set_position(0)
-
-    def set_position(self, t):
-        self.head.setPos(t)
-
-    def apply_theme(self):
-        self.plot.setBackground(pal()["plot_bg"])
 
 
 # --------------------------------------------------------------- player

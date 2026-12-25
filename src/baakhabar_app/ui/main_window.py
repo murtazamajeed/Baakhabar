@@ -7,10 +7,10 @@ from PySide6.QtCore import QThreadPool, QTimer, Qt, Signal
 from PySide6.QtGui import QColor, QFont, QIcon, QPainter, QPixmap
 from PySide6.QtWidgets import (QApplication, QFrame, QHBoxLayout, QLabel,
                                QListWidget, QListWidgetItem, QMainWindow,
-                               QPushButton, QSplashScreen, QStackedWidget,
+                               QSplashScreen, QStackedWidget,
                                QVBoxLayout, QWidget)
 
-from .. import APP_NAME, APP_VERSION, config, stats
+from .. import APP_NAME, stats
 from ..categories import EXTRA_NAMES
 from baakhabar_extra import TAUGHT, UNKNOWN  # noqa: E402
 from baakhabar_panns import model_name  # noqa: E402
@@ -18,38 +18,13 @@ from ..config import Settings, pretty
 from ..engine import Engine
 from ..history import History
 from . import theme
-from .page_about import AboutPage
 from .page_analyze import AnalyzePage
-from .page_categories import CategoriesPage
-from .page_dashboard import DashboardPage
 from .page_history import HistoryPage
 from .page_live import LivePage
 from .page_settings import SettingsPage
-from .page_stats import StatsPage
 from .widgets import FilterState, Task, label
 
-NAV = [  # (name, icon)
-    ("Dashboard", "▣"), ("Analyze File", "♫"),
-    ("Live Monitor", "◉"), ("History", "⏲"),
-    ("Model Stats", "≡"), ("Categories", "▦"),
-    ("Settings", "⚙"), ("About", "ⓘ"),
-]
-
-
-class PlaceholderPage(QWidget):
-    def __init__(self, title, text):
-        super().__init__()
-        self.setObjectName("Page")
-        self.title, self.subtitle = title, "Coming in the next update"
-        lay = QVBoxLayout(self)
-        lay.setAlignment(Qt.AlignCenter)
-        big = label(title, "Big")
-        big.setAlignment(Qt.AlignCenter)
-        t = label(text, "Muted", wrap=True)
-        t.setAlignment(Qt.AlignCenter)
-        t.setMaximumWidth(560)
-        lay.addWidget(big)
-        lay.addWidget(t)
+NAV = ["Listen", "File", "History", "Settings"]
 
 
 class MainWindow(QMainWindow):
@@ -66,13 +41,11 @@ class MainWindow(QMainWindow):
         self.groups = BACKGROUND_GROUPS
         self.headline = stats.headline()
         self.per_class = stats.per_class()
-        self._mic_name = None
 
-        self.setWindowTitle(f"{APP_NAME}  •  Environmental Sound "
-                            f"Recognition")
+        self.setWindowTitle(APP_NAME)
         self.setWindowIcon(QIcon(app_pixmap(64)))
-        self.resize(1360, 860)
-        self.setMinimumSize(1100, 700)
+        self.resize(1100, 760)
+        self.setMinimumSize(900, 620)
         self._build()
         self.load_engine()
 
@@ -87,7 +60,7 @@ class MainWindow(QMainWindow):
 
         side = QFrame()
         side.setObjectName("Sidebar")
-        side.setFixedWidth(232)
+        side.setFixedWidth(190)
         sl = QVBoxLayout(side)
         sl.setContentsMargins(0, 22, 0, 16)
         logo = QLabel()
@@ -98,22 +71,16 @@ class MainWindow(QMainWindow):
         bt = QVBoxLayout()
         bt.setSpacing(0)
         bt.addWidget(label("Baakhabar", "Brand"))
-        bt.addWidget(label("Sound recognition", "BrandSub"))
         brand_row.addLayout(bt)
         brand_row.addStretch(1)
         sl.addLayout(brand_row)
         sl.addSpacing(22)
         self.nav = QListWidget()
         self.nav.setObjectName("Nav")
-        for name, icon in NAV:
-            item = QListWidgetItem(f"  {icon}    {name}")
-            self.nav.addItem(item)
+        for name in NAV:
+            self.nav.addItem(QListWidgetItem(name))
         self.nav.currentRowChanged.connect(self._nav_changed)
         sl.addWidget(self.nav, 1)
-        foot = label(f"v{APP_VERSION}  •  {self.settings.get('user_name')}",
-                     "SidebarFoot")
-        foot.setContentsMargins(22, 0, 0, 0)
-        sl.addWidget(foot)
         h.addWidget(side)
 
         right = QVBoxLayout()
@@ -121,58 +88,24 @@ class MainWindow(QMainWindow):
         right.setSpacing(0)
         header = QFrame()
         header.setObjectName("Header")
-        header.setFixedHeight(76)
+        header.setFixedHeight(64)
         hl = QHBoxLayout(header)
-        hl.setContentsMargins(26, 10, 26, 10)
-        tv = QVBoxLayout()
-        tv.setSpacing(0)
+        hl.setContentsMargins(28, 8, 28, 8)
         self.page_title = label("", "PageTitle")
-        self.page_sub = label("", "PageSub")
-        tv.addWidget(self.page_title)
-        tv.addWidget(self.page_sub)
-        hl.addLayout(tv)
+        hl.addWidget(self.page_title)
         hl.addStretch(1)
-        self.theme_btn = QPushButton()
-        self.theme_btn.setToolTip("Switch between light and dark mode")
-        self.theme_btn.setCursor(Qt.PointingHandCursor)
-        self.theme_btn.clicked.connect(self.toggle_theme)
-        self._update_theme_button()
-        hl.addWidget(self.theme_btn)
-        hl.addSpacing(12)
-        self.pill = label("⏳  Loading model", "Pill")
+        self.pill = label("Loading model...", "Pill")
         self.pill.setProperty("state", "busy")
         hl.addWidget(self.pill)
         right.addWidget(header)
 
         self.stack = QStackedWidget()
-        self.pages = {}
-        self.dashboard = DashboardPage(self)
         self.analyze_page = AnalyzePage(self)
-        built = {"Dashboard": self.dashboard,
-                 "Analyze File": self.analyze_page,
-                 "Live Monitor": LivePage(self),
-                 "History": HistoryPage(self),
-                 "Model Stats": StatsPage(self),
-                 "Categories": CategoriesPage(self),
-                 "Settings": SettingsPage(self),
-                 "About": AboutPage(self)}
-        texts = {
-            "Live Monitor": "Live waveform, spectrogram, intensity meter, "
-                            "live detection with photos, alerts and "
-                            "session recording.",
-            "History": "Search, reopen, delete and export every analysis.",
-            "Model Stats": "Model comparison, confusion matrix and accuracy "
-                           "of every category.",
-            "Categories": "Gallery of all 50 categories with photos and "
-                          "accuracy.",
-            "Settings": "Theme, microphone, live settings, thresholds, "
-                        "alerts and your details.",
-            "About": "Project information, credits and licences.",
-        }
-        for name, _ in NAV:
-            page = built.get(name) or PlaceholderPage(name, texts[name])
-            self.pages[name] = page
-            self.stack.addWidget(page)
+        self.pages = {"Listen": LivePage(self), "File": self.analyze_page,
+                      "History": HistoryPage(self),
+                      "Settings": SettingsPage(self)}
+        for name in NAV:
+            self.stack.addWidget(self.pages[name])
         right.addWidget(self.stack, 1)
         h.addLayout(right, 1)
 
@@ -186,20 +119,11 @@ class MainWindow(QMainWindow):
         self.nav.setCurrentRow(0)
 
     def _nav_changed(self, row):
-        name = NAV[row][0]
-        page = self.pages[name]
-        self.stack.setCurrentWidget(page)
-        self.page_title.setText(page.title)
-        self.page_sub.setText(page.subtitle)
+        name = NAV[row]
+        self.stack.setCurrentWidget(self.pages[name])
+        self.page_title.setText(self.pages[name].title)
 
     # ------------------------------------------------------------ theme
-    def _update_theme_button(self):
-        self.theme_btn.setText("☀  Light mode" if theme.CURRENT == "dark"
-                               else "☾  Dark mode")
-
-    def toggle_theme(self):
-        self.set_theme("light" if theme.CURRENT == "dark" else "dark")
-
     def set_theme(self, name):
         if name not in theme.PALETTES:
             return
@@ -210,13 +134,10 @@ class MainWindow(QMainWindow):
             if hasattr(w, "apply_theme"):
                 w.apply_theme()
             w.update()
-        self._update_theme_button()
-        self.toast(f"{name.title()} mode")
 
     def go(self, name):
-        names = [n for n, _ in NAV]
-        if name in names:
-            self.nav.setCurrentRow(names.index(name))
+        if name in NAV:
+            self.nav.setCurrentRow(NAV.index(name))
 
     # ----------------------------------------------------------- engine
     def load_engine(self):
@@ -234,15 +155,13 @@ class MainWindow(QMainWindow):
 
     def _engine_done(self, ok):
         if ok:
-            self._set_pill(f"●  Model ready  ({self.engine.load_seconds:.1f} s)",
-                           "ok")
+            self._set_pill("Ready", "ok")
+            self.pill.setToolTip(f"{model_name()}, loaded in "
+                                 f"{self.engine.load_seconds:.1f} s")
         else:
-            self._set_pill("✖  Model failed to load", "error")
+            self._set_pill("Model failed to load", "error")
             self.toast(f"Model error: {self.engine.error}", 9000)
-        if self.analyze_page.analyze_btn.isEnabled():
-            self.analyze_page.analyze_btn.setText("Analyze Audio")
-        if self.stack.currentWidget() is self.dashboard:
-            self.dashboard.refresh()
+        self.analyze_page.engine_ready(ok)
         self.engineFinished.emit(ok)
 
     def _set_pill(self, text, state):
@@ -279,27 +198,17 @@ class MainWindow(QMainWindow):
         return (f"Tested accuracy: ESC-50 {h['esc_accuracy']:.1%}, "
                 f"FSD50K {h['fsd_accuracy']:.1%}.")
 
-    def microphone_name(self):
-        if self._mic_name is None:
-            try:
-                import sounddevice as sd
-                dev = self.settings.get("mic_device")
-                info = sd.query_devices(dev, kind="input")
-                self._mic_name = f"✔ {info['name']}"
-            except Exception as exc:
-                self._mic_name = f"✖ not available ({exc.__class__.__name__})"
-        return self._mic_name
-
     def open_in_analyzer(self, path):
-        self.go("Analyze File")
+        self.go("File")
         self.analyze_page.open_file(path)
 
     def flash_window(self):
         QApplication.alert(self, 3000)
 
     def history_changed(self):
-        if self.stack.currentWidget() is self.dashboard:
-            self.dashboard.refresh()
+        page = self.pages.get("History")
+        if page is not None and self.stack.currentWidget() is page:
+            page.refresh()
 
     def toast(self, text, ms=3500):
         self.toast_lbl.setText(text)
