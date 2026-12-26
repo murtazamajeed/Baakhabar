@@ -4,28 +4,38 @@ Notes for whoever works on the project next. Updated after each work session.
 This repository is public, so keep personal details out of this file.
 
 ## What it is
-Environmental sound recognition from audio files and a live microphone.
-Main app: `python src/baakhabar_gui.py` (PySide6). Also a CLI
-(`src/predict_audio_panns.py`, `src/live_detect.py`) and an older Tkinter app
-(`src/app.py`).
+One desktop app with two independent systems: sound recognition (working) and
+camera object detection (planned). Main app: `python src/baakhabar_gui.py`
+(PySide6). Also a CLI (`src/predict_audio_panns.py`, `src/live_detect.py`) and
+an older Tkinter app (`src/app.py`).
 
-## Models
+Details: [sound](docs/sound/README.md), [vision](docs/vision/README.md).
+
+## Sound: status
+Working.
 - **MN40** (EfficientAT), used when its weights are installed
   (`src/download_mn40.py`). Classifier: `data/processed/mn40/`.
 - **PANNs CNN14** otherwise, or with `BAAKHABAR_MODEL=cnn14`. Train once with
   `src/train_final_panns.py`.
+- Extra sounds beyond the 50 ESC-50 categories, "unknown sound", alerts with a
+  full-screen flash, teaching a new sound, "Wrong answer" clips saved in
+  `app_data/corrections/`, daily sound report, history and exports.
+- Tested on Linux, offscreen, with a fake microphone (both models). Not tested
+  by the developer assistant: Windows, a real microphone, and the Tkinter app's
+  unknown-sound display.
 
-Setup, results and limits are in `README.md`.
+## Vision: status
+Nothing built, trained or measured yet. Plan first.
 
-## Features
-Extra sounds beyond the 50 ESC-50 categories, "unknown sound", alerts with a
-full-screen flash, teaching a new sound, "Wrong answer" clips saved in
-`app_data/corrections/`, daily sound report, history and exports.
-
-## Tested / not tested
-Tested on Linux, offscreen, with a fake microphone (both models).
-Not tested by the developer assistant: Windows, a real microphone, and the
-Tkinter app's unknown-sound display.
+## Decisions
+- One app and one window; separate code and documentation for each system.
+  Sound code must not depend on vision code.
+- The current GUI stays; a Camera page is added to it.
+- The camera model will be trained by this project (owner's decision,
+  2026-12-26), with separate training, validation and test images. Pretrained
+  models may be used.
+- Unfamiliar objects are to be shown as "Unknown object" where possible.
+- No vision figure is published before it is measured.
 
 ## Open work
 1. Weak sounds reported in real use: single-rotor helicopter, washing machine,
@@ -38,20 +48,27 @@ Tkinter app's unknown-sound display.
 5. Not built, offered for the current GUI: warning when microphone data stops;
    show the alert before the (blocking) beep.
 
+## Issues across both systems
+- The sound model tells PyTorch to use all CPU cores
+  (`src/baakhabar_panns.py`). Running the camera model at the same time may slow
+  both; measure it.
+- `torchvision` is not in `requirements.txt`. Any version added must match the
+  installed PyTorch without breaking the sound models.
+
 ## Supervisor's suggestions
-- **Lighter model: compared, not switched.** Same recipe for each (logistic
-  regression on 2,479 clean ESC-50 and FSD50K clips, no noisy copies), so the
-  figures differ from the app's. Speed is for a 5 s clip on 2 server CPU cores.
-
-  | Model | Parameters | ESC-50 test (400) | FSD50K (393) | Time |
-  |---|---|---|---|---|
-  | mn10_as | 4.9 M | 91.5% | 80.7% | 33 ms |
-  | mn20_as | 17.9 M | 94.8% | 87.0% | 39 ms |
-  | mn40_as_ext | 68.4 M | 95.5% | 89.8% | 90 ms |
-
-  Not measured: noisy or microphone audio, the extra sounds.
+- Lighter model: compared, not switched. Figures:
+  [results.md](docs/sound/results.md#lighter-models).
 - Hugging Face model: not started (the site was blocked where this was done).
 - Kaggle GPU training: not started (needs the owner's Kaggle account).
+
+## Working rules
+1. Do not guess. If something is not in the repository, say so and ask.
+2. Show a plan and get approval before changing code.
+3. Work on a branch, open a pull request, and ask before merging.
+4. Keep the interface simple; never show the same thing in two places.
+5. Explain in simple Roman Urdu.
+6. Update this file after each work session, without personal details.
+7. Report honestly what was tested and what was not.
 
 ## Log
 - 2026-12-23: project published as Baakhabar (renamed from SoundSense AI).
@@ -66,3 +83,5 @@ Tkinter app's unknown-sound display.
   which they are shown.
 - 2026-12-26: a full GUI redesign was tried as pictures and dropped. The GUI
   stays as of pull request #6; pull request #7 (plan only) is not to be merged.
+- 2026-12-26: documentation split into `docs/sound/` and `docs/vision/` (branch
+  `docs/separate-sound-vision-documentation`). No code changed.
