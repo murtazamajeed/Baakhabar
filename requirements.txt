@@ -14,5 +14,6 @@ panns_inference==0.1.1
 sounddevice          # live microphone detection
 PySide6              # professional desktop GUI (src/baakhabar_gui.py)
 pyqtgraph
+onnxruntime          # camera object detection (MIT)
 requests              # src/download_category_images.py
 Pillow                # category photos

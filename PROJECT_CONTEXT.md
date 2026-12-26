@@ -5,7 +5,7 @@ This repository is public, so keep personal details out of this file.
 
 ## What it is
 One desktop app with two independent systems: sound recognition (working) and
-camera object detection (planned). Main app: `python src/baakhabar_gui.py`
+camera object detection (first version). Main app: `python src/baakhabar_gui.py`
 (PySide6). Also a CLI (`src/predict_audio_panns.py`, `src/live_detect.py`) and
 an older Tkinter app (`src/app.py`).
 
@@ -25,7 +25,13 @@ Working.
   unknown-sound display.
 
 ## Vision: status
-Nothing built, trained or measured yet. Plan first.
+First version built: Camera page, D-FINE Nano (pretrained on COCO, 80 objects)
+through ONNX Runtime. Code: `src/baakhabar_app/vision/` and
+`ui/page_camera.py`. Tests: `python -m unittest discover tests`.
+- Tested on Linux with a simulated camera, alone and with the sound model.
+- Not tested: Windows, a real camera. No model trained by this project yet.
+- The app downloads the model from the GitHub release `vision-model-1`. Until
+  that release is published, the download fails with a message.
 
 ## Decisions
 - One app and one window; separate code and documentation for each system.
@@ -41,8 +47,8 @@ Nothing built, trained or measured yet. Plan first.
 1. Weak sounds reported in real use: single-rotor helicopter, washing machine,
    rain confused with train. Wrongly heard clips are needed.
 2. Choose a license. ESC-50 is for non-commercial use.
-3. **Next (owner's decision, 2026-12-26):** start the camera feature: camera
-   access and naming the objects seen. Nothing built yet; plan first.
+3. Camera: try it on the owner's Windows laptop and note the speed. Then train
+   on household objects (Open Images, on the owner's Kaggle account).
 4. The accuracy figures in `data/processed/mn40/summary.json` predate the
    current classifier (saved test data: ESC-50 95.25%, FSD50K 89.31%).
 5. Not built, offered for the current GUI: warning when microphone data stops;
@@ -50,10 +56,9 @@ Nothing built, trained or measured yet. Plan first.
 
 ## Issues across both systems
 - The sound model tells PyTorch to use all CPU cores
-  (`src/baakhabar_panns.py`). Running the camera model at the same time may slow
-  both; measure it.
-- `torchvision` is not in `requirements.txt`. Any version added must match the
-  installed PyTorch without breaking the sound models.
+  (`src/baakhabar_panns.py`). The camera model is limited to half of them.
+  Together, each sound answer took longer but still came every second in the test
+  ([results](docs/vision/results.md)). Not measured on the laptop.
 
 ## Supervisor's suggestions
 - Lighter model: compared, not switched. Figures:
@@ -85,3 +90,4 @@ Nothing built, trained or measured yet. Plan first.
   stays as of pull request #6; pull request #7 (plan only) is not to be merged.
 - 2026-12-26: documentation split into `docs/sound/` and `docs/vision/` (branch
   `docs/separate-sound-vision-documentation`). No code changed.
+- 2026-12-26: first camera version (branch `feat/camera-object-detection`).

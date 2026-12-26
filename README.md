@@ -5,7 +5,7 @@ or an audio file, and alerts you to important ones. It is made with people who
 are deaf or hard of hearing in mind.
 
 - **Sound recognition:** working. [Documentation](docs/sound/README.md)
-- **Camera object detection:** planned, not built yet.
+- **Camera object detection:** first version, not yet tried with a real camera.
   [Documentation](docs/vision/README.md)
 
 It is a research prototype and can miss sounds. Do not rely on it in place of a
@@ -24,6 +24,9 @@ pip install -r requirements.txt
 python src/download_mn40.py          # label file + 274 MB weights, once
 python src/baakhabar_gui.py
 ```
+
+The first time you start the camera, the app asks before it downloads its object
+detection model (15 MB).
 
 If you use a virtual environment, first run `.\.venv\Scripts\Activate.ps1`.
 
@@ -54,4 +57,6 @@ curl.exe -L -o "$HOME\panns_data\Cnn14_mAP=0.431.pth" "https://zenodo.org/record
 - [Results](docs/sound/results.md) and [limitations](docs/sound/limitations.md)
 - [Licences](docs/sound/licences.md): ESC-50 is for non-commercial use, and
   Baakhabar itself has no licence yet.
+- Camera: [results](docs/vision/results.md), [limitations](docs/vision/limitations.md),
+  [privacy](docs/vision/privacy.md), [licences](docs/vision/licences.md)
 - [Project status](PROJECT_CONTEXT.md)
