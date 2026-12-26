@@ -20,6 +20,7 @@ from ..engine import Engine
 from ..history import History
 from . import theme
 from .page_analyze import AnalyzePage
+from .page_camera import CameraPage
 from .page_categories import CategoriesPage
 from .page_history import HistoryPage
 from .page_home import HomePage
@@ -27,7 +28,7 @@ from .page_live import LivePage
 from .page_settings import SettingsPage
 from .widgets import FilterState, Task, label
 
-NAV = ["Listen", "History", "Categories", "Settings"]
+NAV = ["Listen", "Camera", "History", "Categories", "Settings"]
 
 
 class MainWindow(QMainWindow):
@@ -111,6 +112,7 @@ class MainWindow(QMainWindow):
         self.analyze_page = AnalyzePage(self)
         self.home = HomePage(self, LivePage(self), self.analyze_page)
         self.pages = {"Listen": self.home,
+                      "Camera": CameraPage(self),
                       "History": HistoryPage(self),
                       "Categories": CategoriesPage(self),
                       "Settings": SettingsPage(self)}

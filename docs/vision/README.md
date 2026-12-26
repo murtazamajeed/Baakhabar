@@ -1,48 +1,39 @@
 # Camera object detection documentation
 
-**Status: planned. Nothing is built, trained or measured yet.**
+**Status: first version built. Tested with a simulated camera only.** It uses a
+ready-made pretrained model. This project has not trained a vision model yet.
 
-## Goal
+The Camera page is part of the same Baakhabar app. The user starts the camera,
+and the app draws a box around each object and names it. If it sees something
+but is not sure what it is, it says "Unknown object".
 
-A Camera page in the same Baakhabar app. The user starts the camera, and the
-app draws a box around each object and names it. If it sees something but is
-not sure what it is, it says "Unknown object".
+| File | Content |
+|---|---|
+| [architecture.md](architecture.md) | How the camera page works inside |
+| [model.md](model.md) | The model, where it comes from, how it was chosen |
+| [results.md](results.md) | What was measured, and how |
+| [limitations.md](limitations.md) | What it cannot do, and what is not tested |
+| [privacy.md](privacy.md) | What happens to camera pictures |
+| [licences.md](licences.md) | Model, dataset and package licences |
 
-## Decided
+`data.md` and `training.md` will be added when this project trains a model.
 
-- One application and one window. The camera has its own code and
-  documentation, separate from the sound system.
-- Everything runs on the user's computer. Images are not saved or uploaded.
-- The model will be trained by this project, with separate training,
-  validation and test images. Ready-made pretrained models may be used.
+## Objects
 
-## Still to be decided in the implementation plan
+The model names the 80 COCO categories, such as person, cat, dog, bottle, cup,
+chair, book, laptop, TV and mobile phone.
 
-- Which pretrained model to start from, and its licence.
-- Which objects to train, and from which datasets. Each dataset's licence is
-  checked and recorded before use.
-- Where training runs.
-- How "Unknown object" is decided and tested. It will not catch every
-  unfamiliar object.
+## Next: training
 
-## Rules for results
+Decided: the project will train the model on its own list of household objects,
+with separate training, validation and test images. Planned source: Open Images.
+It has no category for keys, so keys are left for later.
 
 - Test images are never used for training or for choosing settings. Images from
   the same video or session stay in one split.
-- A figure is written here only after this project has measured it, with the
-  model, hardware, test data, and whether a real camera was used. Published
-  figures from others are labelled as such.
+- Each dataset's licence is checked and recorded before use.
 
-| Measurement | Result |
-|---|---|
-| Detection quality (precision, recall, mAP) | Not yet measured. |
-| Speed (inference time, frames per second) | Not yet measured. |
-| CPU and memory use, alone and with sound running | Not yet measured. |
+## Not in this version
 
-## Not in the first version
-
-Face recognition, saving camera images, object history, object alerts and
-object tracking.
-
-Separate files (architecture, model, data, training, results, limitations,
-privacy, licences) will be added here with the implementation.
+Choosing between cameras, face recognition, saving pictures, object history,
+object alerts and object tracking.
