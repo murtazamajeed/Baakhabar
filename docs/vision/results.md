@@ -16,11 +16,29 @@ camera.
 | Sound and camera | 5.0 | 137 ms | 139 ms | 45% | 1,476 MB |
 | Camera only | 5.0 | 148 ms | - | 42% | 1,476 MB |
 
-- 5 detections per second is the limit set in the code.
+- The limit in the code was 5 detections per second when this was measured.
 - With both running, a sound answer still came every second (longest gap 1.01 s).
 - The window's longest delay was 10 ms with both running.
 - Opening the model took 0.3 s.
 - Memory includes the sound model, which stays loaded.
+
+## Faster detection, 2026-12-27
+
+The limit was raised from 5 to 10 detections per second. Same model, input and
+method as above, on a server with 2 CPU cores at 2.10 GHz, so compare only
+within this table.
+
+| Sound and camera together | Limit 5 | Limit 10 |
+|---|---|---|
+| Detections per second | 5.0 | 9.8 |
+| Time per detection | 104 ms | 101 ms |
+| Time per sound answer | 104 ms | 119 ms |
+| Longest gap between sound answers | 1.04 s | 1.01 s |
+| CPU (all cores) | 34% | 57% |
+
+A slower computer will not reach 10 per second.
+
+## Not measured
 
 | Not measured | |
 |---|---|

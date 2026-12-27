@@ -29,7 +29,10 @@ First version built: Camera page, D-FINE Nano (pretrained on COCO, 80 objects)
 through ONNX Runtime. Code: `src/baakhabar_app/vision/` and
 `ui/page_camera.py`. Tests: `python -m unittest discover tests`.
 - Tested on Linux with a simulated camera, alone and with the sound model.
-- Not tested: Windows, a real camera. No model trained by this project yet.
+- The owner ran it on a Windows laptop with its camera: it works, but it was
+  slow to react and gave wrong names for a key ("scissors") and a wallet ("mobile
+  phone"). The model has no category for either. Speed there was not measured.
+- No model trained by this project yet.
 - The app downloads the model from the GitHub release `vision-model-1`. Until
   that release is published, the download fails with a message.
 
@@ -47,8 +50,9 @@ through ONNX Runtime. Code: `src/baakhabar_app/vision/` and
 1. Weak sounds reported in real use: single-rotor helicopter, washing machine,
    rain confused with train. Wrongly heard clips are needed.
 2. Choose a license. ESC-50 is for non-commercial use.
-3. Camera: try it on the owner's Windows laptop and note the speed. Then train
-   on household objects (Open Images, on the owner's Kaggle account).
+3. Camera: train on everyday objects, including keys and wallets. Planned
+   sources: Open Images and LVIS. No Kaggle account is available, so a small
+   training on CPU comes first.
 4. The accuracy figures in `data/processed/mn40/summary.json` predate the
    current classifier (saved test data: ESC-50 95.25%, FSD50K 89.31%).
 5. Not built, offered for the current GUI: warning when microphone data stops;
@@ -91,3 +95,5 @@ through ONNX Runtime. Code: `src/baakhabar_app/vision/` and
 - 2026-12-26: documentation split into `docs/sound/` and `docs/vision/` (branch
   `docs/separate-sound-vision-documentation`). No code changed.
 - 2026-12-26: first camera version (branch `feat/camera-object-detection`).
+- 2026-12-27: camera checks the picture up to 10 times per second instead of 5
+  (branch `feat/faster-camera`).

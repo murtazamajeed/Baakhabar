@@ -10,7 +10,7 @@ from PySide6.QtGui import QImage
 
 from .detector import INPUT_SIZE
 
-MIN_INTERVAL = 0.2       # at most 5 detections per second
+MIN_INTERVAL = 0.1       # at most 10 detections per second
 
 
 def to_rgb(image):

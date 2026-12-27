@@ -1,6 +1,6 @@
 # Camera object detection documentation
 
-**Status: first version built. Tested with a simulated camera only.** It uses a
+**Status: first version built. Measured with a simulated camera only.** It uses a
 ready-made pretrained model. This project has not trained a vision model yet.
 
 The Camera page is part of the same Baakhabar app. The user starts the camera,
@@ -26,8 +26,8 @@ chair, book, laptop, TV and mobile phone.
 ## Next: training
 
 Decided: the project will train the model on its own list of household objects,
-with separate training, validation and test images. Planned source: Open Images.
-It has no category for keys, so keys are left for later.
+with separate training, validation and test images. Planned sources: Open Images,
+and LVIS for keys and wallets.
 
 - Test images are never used for training or for choosing settings. Images from
   the same video or session stay in one split.
