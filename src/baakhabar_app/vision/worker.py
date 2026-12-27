@@ -8,22 +8,19 @@ import numpy as np
 from PySide6.QtCore import QThread, Qt, Signal
 from PySide6.QtGui import QImage
 
-from .detector import INPUT_SIZE
-
 MIN_INTERVAL = 0.1       # at most 10 detections per second
 
 
-def to_rgb(image):
+def to_rgb(image, size):
     """QImage to the uint8 array the detector takes. The picture is stretched
     to a square, as in the model's own preparation; boxes are fractions of the
     picture, so they still fit the original."""
-    img = image.scaled(INPUT_SIZE, INPUT_SIZE, Qt.IgnoreAspectRatio,
+    img = image.scaled(size, size, Qt.IgnoreAspectRatio,
                        Qt.SmoothTransformation)
     img = img.convertToFormat(QImage.Format_RGB888)
     raw = np.frombuffer(img.constBits(), np.uint8, img.sizeInBytes())
     rows = raw.reshape(img.height(), img.bytesPerLine())
-    return rows[:, :INPUT_SIZE * 3].reshape(
-        INPUT_SIZE, INPUT_SIZE, 3).copy()
+    return rows[:, :size * 3].reshape(size, size, 3).copy()
 
 
 class DetectionWorker(QThread):
@@ -63,7 +60,8 @@ class DetectionWorker(QThread):
                 frame, self._frame = self._frame, None
             t0 = time.monotonic()
             try:
-                found = self.detector.detect(to_rgb(frame))
+                found = self.detector.detect(
+                    to_rgb(frame, self.detector.size))
             except Exception:
                 traceback.print_exc()      # text only, never the picture
                 self.failed.emit()

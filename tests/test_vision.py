@@ -90,6 +90,9 @@ class FakeSession:
     def __init__(self, names=NAMES):
         self.meta = {"names": json.dumps(names)} if names else {}
 
+    def get_inputs(self):
+        return [types.SimpleNamespace(shape=[1, 3, 512, 512])]
+
     def get_modelmeta(self):
         return types.SimpleNamespace(custom_metadata_map=self.meta)
 
@@ -102,11 +105,11 @@ class FakeSession:
 class DetectorTest(unittest.TestCase):
     def test_input_and_output(self):
         s = FakeSession()
-        rgb = np.zeros((640, 640, 3), np.uint8)
+        rgb = np.zeros((512, 512, 3), np.uint8)
         rgb[..., 0] = 255
         out = Detector(session=s).detect(rgb)
         x = s.feed["images"]
-        self.assertEqual((x.shape, x.dtype), ((1, 3, 640, 640), np.float32))
+        self.assertEqual((x.shape, x.dtype), ((1, 3, 512, 512), np.float32))
         self.assertEqual((x[0, 0].min(), x[0, 1].max()), (1, 0))
         self.assertEqual(out, [Detection("cup", .8, (.1, .2, .3, .4))])
         with self.assertRaises(ValueError):
@@ -128,8 +131,8 @@ class DetectorTest(unittest.TestCase):
                 Detector(p)
 
     def test_picture_conversion(self):
-        rgb = to_rgb(picture(333, 77, "#010203"))
-        self.assertEqual(rgb.shape, (640, 640, 3))
+        rgb = to_rgb(picture(333, 77, "#010203"), 512)
+        self.assertEqual(rgb.shape, (512, 512, 3))
         self.assertEqual(rgb[5, 7].tolist(), [1, 2, 3])
 
 
@@ -153,6 +156,8 @@ class ModelFileTest(unittest.TestCase):
 
 
 class SlowDetector:
+    size = 64
+
     def __init__(self, delay=0.05, error=False):
         self.delay, self.error, self.seen = delay, error, []
 

@@ -3,11 +3,13 @@
 - Tried once on a Windows laptop with its own camera: it runs, but no figures
   were measured there. Not tested: unplugging a real camera, and denied camera
   permission.
-- Keys and wallets are not among its 80 objects. In that try it called a key
-  "scissors" and a wallet "mobile phone".
-- It knows 80 kinds of object. Others are missed, shown as "Unknown object", or
-  given a wrong name. In one test photo it called part of the scene a
-  toothbrush.
+- In that try, with the original model, a key was called "scissors" and a wallet
+  "mobile phone". The trained model has not been tried on the laptop yet.
+- Keys: 6 of 9 close-up test photos were right. A key far away or in a crowded
+  picture is usually missed.
+- A phone is sometimes called a wallet (5 of 42 test pictures).
+- It knows 83 kinds of object. Others are missed, shown as "Unknown object", or
+  given a wrong name.
 - "Unknown object" only means a low score. How often it is right:
   Not yet measured.
 - Small, dark, blurred or partly hidden objects are expected to be harder. This

@@ -14,7 +14,7 @@
    second are shown.
 2. The worker keeps only the newest picture and detects at most 10 times per
    second. Older pictures are dropped, so no queue builds up.
-3. The picture is stretched to 640 x 640 and scaled to 0-1, as in the model's
+3. The picture is stretched to the model's own size (512 x 512) and scaled to 0-1, as in the model's
    own preparation.
 4. The model gives labels, boxes and scores. Boxes are fractions of the
    picture, so they fit at any window size.
