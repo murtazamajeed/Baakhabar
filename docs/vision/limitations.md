@@ -1,7 +1,10 @@
 # Camera limitations
 
-- **Not tested:** Windows, a real camera, a camera unplugged for real, and
-  Windows camera permission.
+- Tried once on a Windows laptop with its own camera: it runs, but no figures
+  were measured there. Not tested: unplugging a real camera, and denied camera
+  permission.
+- Keys and wallets are not among its 80 objects. In that try it called a key
+  "scissors" and a wallet "mobile phone".
 - It knows 80 kinds of object. Others are missed, shown as "Unknown object", or
   given a wrong name. In one test photo it called part of the scene a
   toothbrush.

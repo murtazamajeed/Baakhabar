@@ -12,7 +12,7 @@
 
 1. The camera format closest to 640 x 480 is chosen. At most 15 pictures per
    second are shown.
-2. The worker keeps only the newest picture and detects at most 5 times per
+2. The worker keeps only the newest picture and detects at most 10 times per
    second. Older pictures are dropped, so no queue builds up.
 3. The picture is stretched to 640 x 640 and scaled to 0-1, as in the model's
    own preparation.

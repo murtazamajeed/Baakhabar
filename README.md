@@ -5,7 +5,7 @@ or an audio file, and alerts you to important ones. It is made with people who
 are deaf or hard of hearing in mind.
 
 - **Sound recognition:** working. [Documentation](docs/sound/README.md)
-- **Camera object detection:** first version, not yet tried with a real camera.
+- **Camera object detection:** first version.
   [Documentation](docs/vision/README.md)
 
 It is a research prototype and can miss sounds. Do not rely on it in place of a
