@@ -1,21 +1,22 @@
 # Vision model
 
-**D-FINE Nano, trained on COCO by its authors.** Baakhabar uses it unchanged.
+**D-FINE Nano, trained further by this project** on everyday photos to add keys,
+wallets and glasses ([training.md](training.md)). It names 83 objects.
 
 | | |
 |---|---|
-| Project | <https://github.com/Peterande/D-FINE> |
-| Source version | commit `c09540b2475cc6eff45b1e1322bbb28eea19bb26` |
-| Original checkpoint | `dfine_n_coco.pth`, <https://github.com/Peterande/storage/releases/download/dfinev1.0/dfine_n_coco.pth> |
-| Checkpoint SHA-256 | `41973938d2784d38a9836990d805b8392855ebf611aba55f0f7add90e110744c` |
-| File the app uses | `dfine_n_coco.onnx`, 15 MB, from this repository's release `vision-model-1` |
-| ONNX SHA-256 | `0a2da44dc17a6db152eb29905640fd649376b2f1810b0a2451732bd8f535d2b6` |
+| File the app uses | `baakhabar_objects_1.onnx`, 15 MB, from this repository's release `vision-model-2` |
+| SHA-256 | `78ac883083c968c7b035db9c6adc8fe4c7465579d67454c799620bcbea12813c` |
+| Picture size | 512 x 512 |
 | Stored at | `app_data/models/` (not in git) |
+| Started from | `dfine_n_coco.pth`, <https://github.com/Peterande/storage/releases/download/dfinev1.0/dfine_n_coco.pth> |
+| Its SHA-256 | `41973938d2784d38a9836990d805b8392855ebf611aba55f0f7add90e110744c` |
+| D-FINE source | <https://github.com/Peterande/D-FINE>, commit `c09540b2475cc6eff45b1e1322bbb28eea19bb26` |
 
-The authors publish a PyTorch file. `src/export_vision_model.py` converted it to
-ONNX with PyTorch 2.15.0; the weights are unchanged. On one random input, the
-scores of both versions differed by at most 0.0000013. The object names are
-stored inside the ONNX file in the model's own output order.
+`src/export_vision_model.py` converts the trained PyTorch file to ONNX. The object
+names are stored inside the ONNX file, and the app reads the names and the picture
+size from it. The first version of the Camera page used the original model
+without further training.
 
 ## Why this model
 

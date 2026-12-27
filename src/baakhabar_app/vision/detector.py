@@ -8,7 +8,6 @@ import numpy as np
 
 from .model_file import MODEL_PATH
 
-INPUT_SIZE = 640
 NAME_FROM = 0.50        # at least this score: show the name
 UNKNOWN_FROM = 0.35     # between the two: something is there, name unsure
 UNKNOWN = "unknown_object"
@@ -74,6 +73,7 @@ class Detector:
         if session is None:
             session = self._open(path)
         self.session = session
+        self.size = int(session.get_inputs()[0].shape[2])   # square picture
         try:
             meta = session.get_modelmeta().custom_metadata_map
             self.names = list(json.loads(meta["names"]))
@@ -103,8 +103,8 @@ class Detector:
                                 "opened.") from exc
 
     def detect(self, rgb):
-        """rgb: uint8 array, INPUT_SIZE x INPUT_SIZE x 3."""
-        if rgb.shape != (INPUT_SIZE, INPUT_SIZE, 3) or rgb.dtype != np.uint8:
+        """rgb: uint8 array, self.size x self.size x 3."""
+        if rgb.shape != (self.size, self.size, 3) or rgb.dtype != np.uint8:
             raise ValueError(f"unexpected image {rgb.shape} {rgb.dtype}")
         x = rgb.transpose(2, 0, 1)[None].astype(np.float32) / 255.0
         labels, boxes, scores = self.session.run(

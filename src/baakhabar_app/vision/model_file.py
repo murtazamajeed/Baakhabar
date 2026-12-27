@@ -6,13 +6,14 @@ from pathlib import Path
 
 from ..config import APP_DATA
 
-# D-FINE Nano (Apache-2.0), exported by src/export_vision_model.py from the
-# official checkpoint. See docs/vision/model.md.
+# D-FINE Nano (Apache-2.0), trained further by this project and exported by
+# src/export_vision_model.py. See docs/vision/model.md.
+FILE_NAME = "baakhabar_objects_1.onnx"
 URL = ("https://github.com/murtazamajeed/Baakhabar/releases/download/"
-       "vision-model-1/dfine_n_coco.onnx")
-SHA256 = "0a2da44dc17a6db152eb29905640fd649376b2f1810b0a2451732bd8f535d2b6"
+       "vision-model-2/" + FILE_NAME)
+SHA256 = "78ac883083c968c7b035db9c6adc8fe4c7465579d67454c799620bcbea12813c"
 SIZE_MB = 15
-MODEL_PATH = APP_DATA / "models" / "dfine_n_coco.onnx"
+MODEL_PATH = APP_DATA / "models" / FILE_NAME
 
 
 class ModelFileError(Exception):
