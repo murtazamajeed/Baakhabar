@@ -12,6 +12,8 @@ NAME_FROM = 0.50        # at least this score: show the name
 UNKNOWN_FROM = 0.35     # between the two: something is there, name unsure
 UNKNOWN = "unknown_object"
 MAX_OBJECTS = 20
+BIRDS = {"chicken", "duck", "goose", "swan", "eagle", "owl", "parrot",
+         "sparrow", "penguin"}
 
 
 class DetectorError(Exception):
@@ -60,7 +62,29 @@ def select(labels, boxes, scores, names):
                for k in kept):
             continue
         kept.append(Detection(name, score, box))
-    return kept
+    out = []
+    for k in kept:
+        if k.name == "bird":
+            k = _kind_of_bird(k, labels, boxes, scores, names)
+        if k.name not in BIRDS or not any(
+                o.name == k.name and _iou(o.box, k.box) > 0.5 for o in out):
+            out.append(k)
+    return out
+
+
+def _kind_of_bird(bird, labels, boxes, scores, names):
+    """The model often gives "bird" and "duck" for one bird. Show the kind when
+    its own score is high enough for a name, even if "bird" scores more."""
+    best = bird
+    for i in np.flatnonzero(scores >= NAME_FROM):
+        if not 0 <= labels[i] < len(names) or not np.isfinite(boxes[i]).all():
+            continue
+        name, box = names[int(labels[i])], tuple(
+            float(v) for v in np.clip(boxes[i], 0, 1))
+        if name in BIRDS and _iou(box, bird.box) > 0.6 and (
+                best is bird or scores[i] > best.score):
+            best = Detection(name, float(scores[i]), bird.box)
+    return best
 
 
 def threads():

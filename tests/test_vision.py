@@ -80,6 +80,23 @@ class SelectTest(unittest.TestCase):
         self.assertEqual([d.name for d in out], [UNKNOWN, "cup"])
         self.assertEqual(out[1].box, (0, 0, .1, 1))
 
+    def test_kind_of_bird_beats_bird(self):
+        names = ["bird", "duck", "swan", "cup"]
+        a, b = (0, 0, .5, .5), (0, 0, .5, .48)
+        c = (0, 0, .5, .32)                         # overlap 0.64
+
+        def out(*rows):
+            lab, box, sc = zip(*rows)
+            return [(d.name, round(d.score, 2)) for d in select(
+                np.array(lab), np.array(box, float), np.array(sc), names)]
+        self.assertEqual(out((0, a, .8), (1, b, .6), (2, b, .55)),
+                         [("duck", .6)])
+        self.assertEqual(out((0, a, .8), (1, b, .45)), [("bird", .8)])
+        self.assertEqual(out((0, a, .8), (3, b, .7)), [("bird", .8)])
+        self.assertEqual(out((0, a, .8), (1, (.6, .6, .9, .9), .7)),
+                         [("bird", .8), ("duck", .7)])
+        self.assertEqual(out((0, a, .8), (1, c, .6)), [("duck", .6)])
+
     def test_empty_and_mismatch(self):
         self.assertEqual(select(np.zeros((1, 0)), np.zeros((1, 0, 4)),
                                 np.zeros((1, 0)), NAMES), [])
