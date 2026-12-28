@@ -1,12 +1,12 @@
 # Vision model
 
 **D-FINE Nano, trained further by this project** on everyday photos to add keys,
-wallets and glasses ([training.md](training.md)). It names 83 objects.
+wallets, glasses and 62 more ([training.md](training.md)). It names 145 objects.
 
 | | |
 |---|---|
-| File the app uses | `baakhabar_objects_1.onnx`, 15 MB, from this repository's release `vision-model-2` |
-| SHA-256 | `78ac883083c968c7b035db9c6adc8fe4c7465579d67454c799620bcbea12813c` |
+| File the app uses | `baakhabar_objects_2.onnx`, 15 MB, from this repository's release `vision-model-3` |
+| SHA-256 | `6038890099317336932e4e4143a8b4831370c5039faa569cd420c53e5d34ef49` |
 | Picture size | 512 x 512 |
 | Stored at | `app_data/models/` (not in git) |
 | Started from | `dfine_n_coco.pth`, <https://github.com/Peterande/storage/releases/download/dfinev1.0/dfine_n_coco.pth> |

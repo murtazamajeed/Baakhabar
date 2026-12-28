@@ -21,14 +21,25 @@ but is not sure what it is, it says "Unknown object".
 
 ## Objects
 
-83: the 80 COCO categories (such as person, cat, dog, bottle, cup, chair, book,
-laptop, TV, mobile phone, scissors and remote) plus key, wallet and glasses.
+145:
+
+- the 80 COCO categories, such as person, cat, dog, bottle, cup, chair, book,
+  laptop, TV, mobile phone, scissors and remote
+- key, wallet and glasses
+- chicken, duck, goose, swan, eagle, owl, parrot, sparrow, penguin, goat, camel,
+  monkey, lion, tiger, rabbit, squirrel, lizard, snake, fish, butterfly, bee,
+  spider, tree, flower, house, street light, flag, helicopter, door, window,
+  stairs, lamp, mirror, pillow, curtain, shelf, cupboard, candle, box, plate,
+  kettle, jug, frying pan, washing machine, fan, light bulb, picture frame, bin,
+  ladder, tap, shoe, hat, watch, pen, headphones, camera, coin, tablet, printer,
+  guitar, drum, piano
+
+How well each new one works: [results.md](results.md).
 
 ## Next
 
-- Try the trained model on the laptop.
-- More kinds of object (birds, trees, home items), which needs a longer training.
-  Test photos are never used for training or for choosing settings.
+- Try the current model on the laptop.
+- Improve the weak objects with more photos and a longer training.
 
 ## Not in this version
 
