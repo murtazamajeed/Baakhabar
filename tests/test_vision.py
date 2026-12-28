@@ -28,6 +28,7 @@ from baakhabar_app.ui import page_camera, theme  # noqa: E402
 from baakhabar_app.vision import camera, detector, model_file  # noqa: E402
 from baakhabar_app.vision.detector import (UNKNOWN, Detection,  # noqa: E402
                                            Detector, DetectorError, select)
+from baakhabar_app.vision.steady import Steady  # noqa: E402
 from baakhabar_app.vision.worker import DetectionWorker, to_rgb  # noqa: E402
 
 app = QApplication.instance() or QApplication([])
@@ -84,6 +85,59 @@ class SelectTest(unittest.TestCase):
                                 np.zeros((1, 0)), NAMES), [])
         with self.assertRaises(ValueError):
             select(np.zeros(2), np.zeros((1, 4)), np.zeros(2), NAMES)
+
+
+class SteadyTest(unittest.TestCase):
+    BOX = (.2, .2, .6, .6)
+
+    def run_names(self, seq, step=.1):
+        s, out = Steady(), []
+        for k, item in enumerate(seq):
+            found = [] if item is None else [Detection(*item, self.BOX)]
+            out.append([d.name for d in s.update(found, k * step)])
+        return out
+
+    def test_name_is_shown_at_once(self):
+        self.assertEqual(self.run_names([("cup", .55)]), [["cup"]])
+
+    def test_one_wrong_picture_does_not_change_the_name(self):
+        out = self.run_names([("cup", .6)] * 4 + [("vase", .7)]
+                             + [(UNKNOWN, .4)] + [("cup", .6)] * 2)
+        self.assertEqual(out, [["cup"]] * 8)
+
+    def test_a_really_new_name_wins_soon(self):
+        out = self.run_names([("cup", .6)] * 10 + [("vase", .7)] * 6)
+        self.assertEqual(out[9], ["cup"])
+        self.assertEqual(out[13], ["vase"])       # within 4 pictures
+        self.assertEqual(out[15], ["vase"])
+
+    def test_unknown_waits_and_a_name_replaces_it(self):
+        u = (UNKNOWN, .4)
+        self.assertEqual(self.run_names([u, u, u, u, ("cup", .55)]),
+                         [[], [], [UNKNOWN], [UNKNOWN], ["cup"]])
+
+    def test_short_gap_is_bridged_and_a_long_one_is_not(self):
+        c = ("cup", .6)
+        out = self.run_names([c, c, None, None, c] + [None] * 5)
+        self.assertEqual(out[:5], [["cup"]] * 5)
+        self.assertEqual(out[-1], [])
+
+    def test_moving_object_has_one_box(self):
+        s = Steady()
+        for k in range(8):
+            x = .1 * k
+            out = s.update([Detection("cup", .7, (x, .3, x + .2, .5))],
+                           k * .1)
+            self.assertEqual(len(out), 1)
+            self.assertAlmostEqual(out[0].box[0], x)
+
+    def test_two_objects_stay_two(self):
+        s = Steady()
+        a, b = (0, 0, .3, .3), (.5, .5, .9, .9)
+        for k in range(4):
+            out = s.update([Detection("cup", .7, a),
+                            Detection("cup", .6, b)], k * .1)
+        self.assertEqual([d.box for d in out], [a, b])
 
 
 class FakeSession:
