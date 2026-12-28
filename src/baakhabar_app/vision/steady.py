@@ -10,7 +10,7 @@ import time
 from .detector import MAX_OBJECTS, UNKNOWN, Detection, _iou
 
 KEEP = 0.7            # how much an older picture's vote still counts
-SWITCH = 1.3          # a new name must be this much stronger than the old one
+SWITCH = 2.0          # a new name must be this much stronger than the old one
 UNKNOWN_AFTER = 3     # pictures before an unknown object is shown
 HOLD_SECONDS = 0.35   # an object that is missed this briefly stays
 

@@ -5,8 +5,8 @@ wallets, glasses and 62 more ([training.md](training.md)). It names 145 objects.
 
 | | |
 |---|---|
-| File the app uses | `baakhabar_objects_2.onnx`, 15 MB, from this repository's release `vision-model-3` |
-| SHA-256 | `6038890099317336932e4e4143a8b4831370c5039faa569cd420c53e5d34ef49` |
+| File the app uses | `baakhabar_objects_3.onnx`, 15 MB, from this repository's release `vision-model-4` |
+| SHA-256 | `6492bfbe43f423a5d79d92cb8a120decfbb63e9b8071f8f9fa0fd1f3fd1d1c7a` |
 | Picture size | 512 x 512 |
 | Stored at | `app_data/models/` (not in git) |
 | Started from | `dfine_n_coco.pth`, <https://github.com/Peterande/storage/releases/download/dfinev1.0/dfine_n_coco.pth> |

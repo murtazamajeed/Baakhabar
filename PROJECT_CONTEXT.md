@@ -31,10 +31,11 @@ project: 145 objects, including key, wallet, birds, animals and home items. Code
 `training/vision/`. Tests: `python -m unittest discover tests`.
 - The original model ran on a Windows laptop with its camera, but was slow to
   react and called a key "scissors" and a wallet "mobile phone".
-- In the test, 54% of photos of the 62 newest objects were named right; some objects
+- In the test, 64% of photos of the 62 newest objects were named right; some objects
   are weak ([results](docs/vision/results.md)). Not yet tried on the laptop.
-- The app downloads the model from the GitHub release `vision-model-3`. Until that
-  release is published, copy `baakhabar_objects_2.onnx` to `app_data/models/`.
+- The last few pictures vote on each name (`vision/steady.py`), so names jump less.
+- The app downloads the model from the GitHub release `vision-model-4`. Until that
+  release is published, copy `baakhabar_objects_3.onnx` to `app_data/models/`.
 
 ## Decisions
 - One app and one window; separate code and documentation for each system.
@@ -50,11 +51,11 @@ project: 145 objects, including key, wallet, birds, animals and home items. Code
 1. Weak sounds reported in real use: single-rotor helicopter, washing machine,
    rain confused with train. Wrongly heard clips are needed.
 2. Choose a license. ESC-50 is for non-commercial use.
-3. Camera: try the current model on the laptop; publish the release; then improve the
-   weak objects.
+3. Camera: try the current model on the laptop; publish the release. Still weak:
+   window, stairs, tree, door, lizard.
 4. The accuracy figures in `data/processed/mn40/summary.json` predate the
    current classifier (saved test data: ESC-50 95.25%, FSD50K 89.31%).
-5. Not built, offered for the current GUI: warning when microphone data stops;
+5. Sound work is on hold (owner, 2026-12-28). Not built, offered for the current GUI: warning when microphone data stops;
    show the alert before the (blocking) beep.
 
 ## Issues across both systems
@@ -100,3 +101,5 @@ project: 145 objects, including key, wallet, birds, animals and home items. Code
   `feat/trained-camera-model`).
 - 2026-12-28: camera model trained for 62 more objects (branch
   `feat/more-camera-objects`).
+- 2026-12-28: weak camera objects trained again, steadier names (branch
+  `feat/steadier-camera`).

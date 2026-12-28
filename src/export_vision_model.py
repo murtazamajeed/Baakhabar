@@ -6,7 +6,7 @@ D-FINE source folder and its requirements, plus the `onnx` package:
 
     git clone https://github.com/Peterande/D-FINE
     (official checkpoint: see CHECKPOINT_URL)
-    python src/export_vision_model.py D-FINE baakhabar_objects_2.pth out.onnx
+    python src/export_vision_model.py D-FINE baakhabar_objects_3.pth out.onnx
 """
 
 import hashlib

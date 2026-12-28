@@ -3,7 +3,70 @@
 Everything here was measured by this project on a Linux server with stored photos
 or a **simulated camera**, not on the owner's laptop and not with a real camera.
 
-## Current model: 62 more objects, 2026-12-28
+## Current model: weak objects trained again (round 5), 2026-12-28
+
+Same test photos as round 4 below. None was used for training or for choosing a
+setting or pass. But the round 4 test showed which objects were weak, and those got
+the new photos, so this is no longer a completely fresh test.
+"Right" means the app would show that name on the object.
+
+**One change in counting, for both models:** people sometimes gave one object two
+names, such as duck and goose, or jug and kettle. Either name is now right. That
+alone moves round 4 from 837 to 889.
+
+| Test photos | Round 4 | Now |
+|---|---|---|
+| **62 newer objects (1,537 photos): right** | 889 (58%) | **991 (64%)** |
+| - wrong name | 384 | 303 |
+| - "Unknown object" | 156 | 104 |
+| - nothing shown | 89 | 78 |
+| - only "bird" for a kind of bird | 19 | 61 |
+| 14 everyday objects, Open Images (255) | 181 | 178 |
+| Key close-ups (9) | 5 | 6 |
+| Wallet close-ups (17) | 11 | 12 |
+| Mobile phone, cut from photos (42) | 27 | 28 |
+| Cup, cut from photos (60) | 42 | 41 |
+| Bottle, cut from photos (60) | 40 | 42 |
+| Book, cut from photos (60) | 31 | 27 |
+| Whole crowded photos (1,007), mAP 50-95 of the 80 old objects | 0.417 | 0.413 |
+| "Key" or "wallet" shown on 27 key rings without a key | never | 2 times |
+
+Most improved (of 25): parrot 9 to 19, house 11 to 19, drum 7 to 15, snake 16 to 23, rabbit 15 to 22, lamp 7 to 14, guitar 4 to 11, tablet 16 to 22, spider 12 to 18, sparrow 15 to 20, cupboard 9 to 14, stairs 4 to 9, lion 19 to 23, goat 18 to 22.
+
+Got worse by 2 or more (of 25): duck 22 to 9, goose 16 to 7, shoe 16 to 11, swan 15 to 11, squirrel 13 to 11, ladder 18 to 16, printer 18 to 16, picture frame 19 to 17, eagle 21 to 19.
+
+| Right now | Objects (right / photos) |
+|---|---|
+| 70% or more | helicopter 25/25, lion 23/25, snake 23/25, flower 23/25, tablet 22/25, coin 22/25, goat 22/25, rabbit 22/25, bin 21/25, camera 21/25, penguin 20/25, jug 20/25, kettle 20/25, sparrow 20/25, washing machine 19/25, watch 19/25, pen 19/25, eagle 19/25, parrot 19/25, hat 19/25, house 19/25, candle 18/25, mirror 18/25, flag 18/25, spider 18/25, monkey 18/25 |
+| 50% to 70% | tiger 17/25, owl 17/25, picture frame 17/25, printer 16/25, fan 16/25, ladder 16/25, frying pan 16/25, pillow 16/25, curtain 16/25, box 16/25, butterfly 16/25, drum 15/25, piano 15/25, tap 7/12, camel 14/25, lamp 14/25, chicken 14/25, plate 14/25, cupboard 14/25, light bulb 13/25, street light 13/25, bee 13/25, headphones 13/25, shelf 13/25 |
+| 30% to 50% | swan 11/25, squirrel 11/25, guitar 11/25, fish 11/25, shoe 11/25, door 10/25, lizard 10/25, stairs 9/25, duck 9/25, tree 9/25 |
+| Less than 30% | goose 7/25, window 4/25 |
+
+Duck, goose and swan are now often only called "bird". People had given many of
+these training photos two or three of the names, so such birds were taught as
+"bird".
+
+### Steadier names
+
+Since this version the last few pictures vote on each name. Simulation: 150 test
+photos, each shaken for 2 seconds (20 pictures) with changing brightness and noise.
+
+| | Every picture alone | Pictures vote |
+|---|---|---|
+| Name of the main object changes, in 2 seconds | 2.67 times | 1.03 times |
+| Pictures with the right name | 61.1% | 63.0% |
+| Pictures with a wrong name | 24.6% | 26.0% |
+| "Unknown object" boxes per picture | 1.48 | 0.97 |
+
+A name appears at once. When one object is swapped for another in the same place,
+the new name takes 4 pictures (0.4 seconds at 10 per second). The settings were
+chosen on validation photos.
+
+**Speed**, simulated camera, 2 CPU cores at 2.10 GHz: 88 ms per detection and 9.9
+detections per second with sound running; a sound answer still came every second
+(longest gap 1.03 s); CPU 53%.
+
+## Round 4 model: 62 more objects, 2026-12-28
 
 Test photos from Open Images' own test part, one main object each, not used for
 training or choosing settings. "Right" means the app would show that name on the
@@ -23,7 +86,7 @@ Swans and geese are mostly called "duck"; tablets are often called "cell phone".
 
 **Objects it already knew**, compared with the model before (round 3)
 
-| Test photos | Round 3 | Now |
+| Test photos | Round 3 | Round 4 |
 |---|---|---|
 | 14 everyday objects, Open Images (255 photos) | 169 right | 181 right |
 | Key close-ups (9) | 6 | 5 |
