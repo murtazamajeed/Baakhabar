@@ -4,7 +4,7 @@
 |---|---|---|
 | D-FINE code | Apache-2.0 | Copyright (c) 2024 The D-FINE Authors |
 | D-FINE Nano COCO checkpoint | Apache-2.0 | The D-FINE README shows Apache-2.0 for the project. It warns separately about Objects365 checkpoints; this one is trained on COCO only |
-| `baakhabar_objects_1.onnx` | Apache-2.0, following D-FINE | Changed: trained further by this project on the pictures below |
+| `baakhabar_objects_2.onnx` | Apache-2.0, following D-FINE | Changed: trained further by this project on the pictures below |
 | COCO | Annotations CC BY 4.0 | COCO does not own the images; they keep their own terms. No COCO image is distributed here |
 | LVIS v1 | Not confirmed: its website could not be opened | Labels only, on COCO images. Check before any commercial use |
 | Open Images | Labels CC BY 4.0; images listed as CC BY 2.0 | No image is distributed here. The hand-drawn boxes in `training/vision/` are this project's own |

@@ -23,4 +23,17 @@ No pictures are stored in this repository.
 - For the last round, 26 key pictures (single keys and small bunches) were cut
   out of training photos and pasted on other training photos.
 
+## Round 4: 62 more objects
+
+11,934 more Open Images photos: 9,432 for training, 710 for validation and 1,792
+for the test, each from Open Images' own part of that name. For each new object
+there are up to 130 training and 25 test photos in which it is large.
+
+- Not everything in a photo has a label. Where a common thing (a tree, a door) was
+  not checked by people, an answer with that name counted only a little as wrong
+  during training.
+- The round 3 model added labels for old objects. 2,972 doubtful ones were removed.
+- About 1,400 photos from the earlier rounds were mixed into each pass, so that old
+  objects are not forgotten.
+
 Pinterest, YouTube and Objects365 were not used because of their terms.

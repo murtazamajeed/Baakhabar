@@ -26,15 +26,15 @@ Working.
 
 ## Vision: status
 Working: Camera page, D-FINE Nano through ONNX Runtime, trained further by this
-project to add key, wallet and glasses (83 objects). Code:
+project: 145 objects, including key, wallet, birds, animals and home items. Code:
 `src/baakhabar_app/vision/` and `ui/page_camera.py`. Training scripts:
 `training/vision/`. Tests: `python -m unittest discover tests`.
 - The original model ran on a Windows laptop with its camera, but was slow to
   react and called a key "scissors" and a wallet "mobile phone".
-- The trained model names 6 of 9 key photos and 13 of 17 wallet photos in the test
-  ([results](docs/vision/results.md)). Not yet tried on the laptop.
-- The app downloads the model from the GitHub release `vision-model-2`. Until that
-  release is published, copy `baakhabar_objects_1.onnx` to `app_data/models/`.
+- In the test, 54% of photos of the 62 newest objects were named right; some objects
+  are weak ([results](docs/vision/results.md)). Not yet tried on the laptop.
+- The app downloads the model from the GitHub release `vision-model-3`. Until that
+  release is published, copy `baakhabar_objects_2.onnx` to `app_data/models/`.
 
 ## Decisions
 - One app and one window; separate code and documentation for each system.
@@ -50,9 +50,8 @@ project to add key, wallet and glasses (83 objects). Code:
 1. Weak sounds reported in real use: single-rotor helicopter, washing machine,
    rain confused with train. Wrongly heard clips are needed.
 2. Choose a license. ESC-50 is for non-commercial use.
-3. Camera: try the trained model on the laptop; publish the release; then more
-   objects (birds, trees, home items). That training is too long for a small CPU
-   server and needs a GPU or several sessions.
+3. Camera: try the current model on the laptop; publish the release; then improve the
+   weak objects.
 4. The accuracy figures in `data/processed/mn40/summary.json` predate the
    current classifier (saved test data: ESC-50 95.25%, FSD50K 89.31%).
 5. Not built, offered for the current GUI: warning when microphone data stops;
@@ -99,3 +98,5 @@ project to add key, wallet and glasses (83 objects). Code:
   (branch `feat/faster-camera`).
 - 2026-12-27: camera model trained for keys, wallets and glasses (branch
   `feat/trained-camera-model`).
+- 2026-12-28: camera model trained for 62 more objects (branch
+  `feat/more-camera-objects`).
