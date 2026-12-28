@@ -36,4 +36,17 @@ there are up to 130 training and 25 test photos in which it is large.
 - About 1,400 photos from the earlier rounds were mixed into each pass, so that old
   objects are not forgotten.
 
+## Round 5: weak objects again
+
+9,979 more photos from Open Images' training part; the validation and test photos
+stayed the same.
+
+- 7,351 photos, mostly of the names that were weak in round 4.
+- 2,628 photos without people, because most earlier photos of guitars, pianos and
+  headphones showed a person using them.
+- In 2,202 places people had given one bird two or three of the names duck, goose
+  and swan. These were taught as "bird". 403 other second names were removed.
+- The round 4 model, and for the second part the model after pass 3, added labels
+  for other objects. Doubtful ones were not used.
+
 Pinterest, YouTube and Objects365 were not used because of their terms.

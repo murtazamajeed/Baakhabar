@@ -39,9 +39,9 @@ How well each new one works: [results.md](results.md).
 ## Next
 
 - Try the current model on the laptop.
-- Improve the weak objects with more photos and a longer training.
+- Improve window, stairs, tree, door and lizard, which are still weak.
 
 ## Not in this version
 
 Choosing between cameras, face recognition, saving pictures, object history,
-object alerts and object tracking.
+object alerts and following single objects over time.

@@ -8,6 +8,8 @@ import numpy as np
 from PySide6.QtCore import QThread, Qt, Signal
 from PySide6.QtGui import QImage
 
+from .steady import Steady
+
 MIN_INTERVAL = 0.1       # at most 10 detections per second
 
 
@@ -31,6 +33,7 @@ class DetectionWorker(QThread):
         super().__init__(parent)
         self.detector = detector
         self.interval = interval
+        self.steady = Steady()         # starts empty with every camera start
         self._cond = threading.Condition()
         self._frame = None
         self._stopping = False
@@ -60,8 +63,8 @@ class DetectionWorker(QThread):
                 frame, self._frame = self._frame, None
             t0 = time.monotonic()
             try:
-                found = self.detector.detect(
-                    to_rgb(frame, self.detector.size))
+                found = self.steady.update(self.detector.detect(
+                    to_rgb(frame, self.detector.size)))
             except Exception:
                 traceback.print_exc()      # text only, never the picture
                 self.failed.emit()
