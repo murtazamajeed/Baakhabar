@@ -8,10 +8,10 @@ from ..config import APP_DATA
 
 # D-FINE Nano (Apache-2.0), trained further by this project and exported by
 # src/export_vision_model.py. See docs/vision/model.md.
-FILE_NAME = "baakhabar_objects_3.onnx"
+FILE_NAME = "baakhabar_objects_4.onnx"
 URL = ("https://github.com/murtazamajeed/Baakhabar/releases/download/"
-       "vision-model-4/" + FILE_NAME)
-SHA256 = "6492bfbe43f423a5d79d92cb8a120decfbb63e9b8071f8f9fa0fd1f3fd1d1c7a"
+       "vision-model-5/" + FILE_NAME)
+SHA256 = "7befda82f1f9e2cd6b7c9890015de3464734eacdba26c6556c48a3004d3a4cf8"
 SIZE_MB = 15
 MODEL_PATH = APP_DATA / "models" / FILE_NAME
 

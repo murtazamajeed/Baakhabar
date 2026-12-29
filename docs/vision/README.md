@@ -39,7 +39,8 @@ How well each new one works: [results.md](results.md).
 ## Next
 
 - Try the current model on the laptop.
-- Improve window, stairs, tree, door and lizard, which are still weak.
+- Improve window, door, tree and stairs, which are still weak, and key, for which few
+  free photos were found.
 
 ## Not in this version
 

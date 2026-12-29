@@ -3,7 +3,53 @@
 Everything here was measured by this project on a Linux server with stored photos
 or a **simulated camera**, not on the owner's laptop and not with a real camera.
 
-## Current model: weak objects trained again (round 5), 2026-12-28
+## Current model: more of the network trained (round 6), 2026-12-29
+
+Same test photos and same counting as round 5 below. None was used for training.
+Earlier tests showed which objects were weak, and the test result of the last pass
+(1,095 right) was seen before the final mix was chosen on validation photos, so this
+is not a completely fresh test.
+
+| Test photos | Round 5 | Round 5 model, new bird rule | Now |
+|---|---|---|---|
+| **62 newer objects (1,537 photos): right** | 991 (64%) | 1,019 (66%) | **1,088 (71%)** |
+| - wrong name | 303 | 333 | 282 |
+| - "Unknown object" | 104 | 104 | 97 |
+| - nothing shown | 78 | 78 | 68 |
+| - only "bird" for a kind of bird | 61 | 3 | 2 |
+| 14 everyday objects, Open Images (255) | 178 | 178 | 185 |
+| Key close-ups (9) | 6 | 6 | 5 |
+| Wallet close-ups (17) | 12 | 12 | 12 |
+| Mobile phone, cut from photos (42) | 28 | 28 | 29 |
+| Cup, cut from photos (60) | 41 | 41 | 40 |
+| Bottle, cut from photos (60) | 42 | 42 | 42 |
+| Book, cut from photos (60) | 27 | 27 | 26 |
+| Whole crowded photos (1,007), mAP 50-95 of the 80 old objects | 0.413 | 0.413 | 0.410 |
+| "Key" or "wallet" shown on 27 key rings without a key | 2 times | 2 times | 1 time |
+
+**New bird rule:** the model often answers both "bird" and "duck" for one bird. The
+app now shows the kind when its own score is at least 0.50. More birds are named
+right, but some get a wrong kind instead of only "bird".
+
+Most improved (of 25): duck 9 to 20, swan 11 to 19, shoe 11 to 17, lizard 10 to 16, goose 7 to 13, printer 16 to 21, chicken 14 to 19, fish 11 to 16, sparrow 20 to 24, monkey 18 to 22, curtain 16 to 20, piano 15 to 19, squirrel 11 to 15, eagle 19 to 22.
+
+Got worse by 2 or more (of 25): drum 15 to 11, door 10 to 8, snake 23 to 21.
+
+| Right now | Objects (right / photos) |
+|---|---|
+| 70% or more | helicopter 25/25, coin 24/25, sparrow 24/25, rabbit 23/25, flower 23/25, penguin 22/25, lion 22/25, eagle 22/25, camera 22/25, monkey 22/25, tablet 21/25, printer 21/25, bin 21/25, goat 21/25, snake 21/25, watch 20/25, picture frame 20/25, pen 20/25, curtain 20/25, duck 20/25, candle 19/25, washing machine 19/25, jug 19/25, swan 19/25, kettle 19/25, flag 19/25, chicken 19/25, piano 19/25, house 19/25, fan 18/25, ladder 18/25, mirror 18/25, butterfly 18/25, spider 18/25, parrot 18/25, hat 18/25 |
+| 50% to 70% | tiger 17/25, camel 17/25, frying pan 17/25, owl 17/25, box 17/25, shoe 17/25, headphones 16/25, pillow 16/25, lizard 16/25, fish 16/25, light bulb 15/25, bee 15/25, squirrel 15/25, shelf 15/25, tap 7/12, lamp 14/25, cupboard 14/25, street light 13/25, goose 13/25, plate 13/25, guitar 13/25 |
+| 30% to 50% | drum 11/25, stairs 10/25, tree 10/25, door 8/25 |
+| Less than 30% | window 5/25 |
+
+Some test photos count odd things: car windows as "window" and lorry doors as "door".
+The model is no longer taught those.
+
+**Speed**, simulated camera, 2 CPU cores at 2.10 GHz: 93 ms per detection and 9.8
+detections per second with sound running; a sound answer still came every second
+(longest gap 1.02 s); CPU 56%.
+
+## Round 5 model: weak objects trained again, 2026-12-28
 
 Same test photos as round 4 below. None was used for training or for choosing a
 setting or pass. But the round 4 test showed which objects were weak, and those got

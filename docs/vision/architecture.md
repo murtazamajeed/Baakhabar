@@ -21,7 +21,8 @@
    picture, so they fit at any window size.
 5. Score 0.50 or more: the name is shown. From 0.35 to 0.50: "Unknown object".
    Below that: nothing. Repeated boxes for one object are removed.
-6. The last few pictures vote on each name, so that it does not jump. A name is
+6. If the model answers both "bird" and a kind of bird for one bird, the kind is shown.
+7. The last few pictures vote on each name, so that it does not jump. A name is
    shown at once; "Unknown object" only after 3 pictures. An object that is missed
    stays for up to 0.35 seconds. Only names and boxes are remembered, in memory,
    until the camera stops.
