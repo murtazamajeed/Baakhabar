@@ -49,4 +49,11 @@ stayed the same.
 - The round 4 model, and for the second part the model after pass 3, added labels
   for other objects. Doubtful ones were not used.
 
+## Round 6
+
+4,300 more photos from Open Images' training part, without people, of the names that
+were still weak. Photos with vehicles were left out for door and window, and labels
+of car windows and vehicle doors were removed from earlier photos. The round 5 model
+added labels for other objects. Validation and test photos stayed the same.
+
 Pinterest, YouTube and Objects365 were not used because of their terms.

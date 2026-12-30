@@ -5,14 +5,14 @@
   permission.
 - In that try, with the original model, a key was called "scissors" and a wallet
   "mobile phone". The trained model has not been tried on the laptop yet.
-- Ducks, geese and swans are often only called "bird". There is no way to tell all
-  birds apart: it knows chicken, duck, goose, swan, eagle, owl, parrot, sparrow and
-  penguin, and calls others "bird".
-- Keys: 6 of 9 close-up test photos were right. A key far away or in a crowded
+- Birds: it knows chicken, duck, goose, swan, eagle, owl, parrot, sparrow and penguin,
+  and mixes some of them up. Another bird can be given one of these names. How often
+  has not been measured.
+- Keys: 5 of 9 close-up test photos were right. A key far away or in a crowded
   picture is usually missed.
-- A phone is sometimes called a wallet (6 of 42 test pictures).
-- It knows 145 kinds of object, some of them badly: windows were right in 4 of 25
-  test photos, stairs and trees in 9, doors and lizards in 10. Others are missed,
+- A phone is sometimes called a wallet (5 of 42 test pictures).
+- It knows 145 kinds of object, some of them badly: windows were right in 5 of 25
+  test photos, doors in 8, trees in 10, stairs in 10. Others are missed,
   shown as "Unknown object", or given a wrong name.
 - When one object is swapped for another in the same place, the old name stays for
   about 0.4 seconds.
